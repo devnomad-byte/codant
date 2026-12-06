@@ -1,0 +1,84 @@
+# Contributor: Timo Teräs <timo.teras@iki.fi>
+# Contributor: Celeste <cielesti@protonmail.com>
+# Maintainer: omni <omni+alpine@hack.org>
+maintainer="omni <omni+alpine@hack.org>"
+pkgname=bubblewrap
+pkgver=0.13.1
+pkgrel=0
+pkgdesc="Unprivileged sandboxing tool"
+url="https://github.com/containers/bubblewrap"
+arch="all"
+license="LGPL-2.1-or-later"
+# check: Requires unprivileged user namespaces (not available in CI)
+options="!check"
+makedepends="
+	docbook-xsl
+	libcap-dev
+	libcap-static
+	muon
+	"
+checkdepends="
+	cmd:findmnt
+	cmd:getpcaps
+	python3
+	"
+subpackages="
+	$pkgname-static
+	$pkgname-doc
+	$pkgname-bash-completion
+	$pkgname-zsh-completion
+	"
+source="$pkgname-$pkgver.tar.gz::https://github.com/containers/bubblewrap/archive/v$pkgver.tar.gz
+	busybox.patch
+	python-for-tests.patch
+	"
+
+# secfixes:
+#   0.10.0-r0:
+#     - CVE-2024-42472
+#   0.4.1-r0:
+#     - CVE-2020-5291
+#   0:
+#     - CVE-2026-41163
+
+build() {
+	_linuxltsver="6.18.0"
+
+	abuild-muon \
+		-Dassume_kernel="$_linuxltsver" \
+		-Dman=disabled \
+		-Dtests=false \
+		-Dc_link_args="$LDFLAGS -static" \
+		-Dprefer_static=true \
+		output-static
+	ninja -C output-static
+
+	abuild-muon \
+		-Dassume_kernel="$_linuxltsver" \
+		-Dman=enabled \
+		-Dtests="$(want_check && echo true || echo false)" \
+		output
+	ninja -C output
+}
+
+check() {
+	BWRAP_MUST_WORK=1 muon -C output test
+}
+
+package() {
+	DESTDIR="$pkgdir" muon -C output install
+}
+
+static() {
+	pkgdesc="$pkgdesc (static binary)"
+	depends=""
+
+	install -Dvm755 "$builddir"/output-static/bwrap \
+		"$subpkgdir"/usr/bin/bwrap.static
+}
+
+sha512sums="
+7408191b0a73c8bce6192e39ea00a3cb9470ac4593e6167c67e4639dd382d04def540c43c55cb027669b799cec0f7aa21f7e9e1e6a88079b1962ed4154333d0d  bubblewrap-0.13.1.tar.gz
+92b57e2a58153ef5d2aa4f7cff7eff7b872631069d30ed6ca965b66c702eae0af9fd88225d740f699b18938b99c09fcb5dd2d3315a5402331bfc58887e111e8c  busybox.patch
+b8a4b212823f8f24011b45250b090961526fbf7c7448088725310212cfdfe30a8f819858cd4d714e22d6b501b870dcbfe22a5758ee5a86160d765a887605a566  python-for-tests.patch
+"

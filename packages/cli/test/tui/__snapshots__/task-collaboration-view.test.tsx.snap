@@ -1,0 +1,71 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`keeps the task plan visible and pageable in a 24-column terminal > 24x10 ASCII 1`] = `
+"Task | Plan
+Task: 5125d2e3-79c1-45d
+2-a929-c747be356144
+w File results | h Hist
+ory
+
+> Enter a task or /help
+Esc back | PgUp/PgDn"
+`;
+
+exports[`keeps the task plan visible and pageable in a 24-column terminal > 24x10 Chinese 1`] = `
+"任务 · plan
+任务：5125d2e3-79c1-45d
+2-a929-c747be356144
+w 文件成果（写入 / 候选
+ / 交付） · h 执行历史
+
+> 输入任务草稿或 /help
+Esc返回·PgUp/PgDn·s概览"
+`;
+
+exports[`renders ASCII task plan and compaction states with original source text > ASCII task plan from source 1`] = `
+"Task | Plan
+Task: 5125d2e3-79c1-45d2-a929-c747be356144
+w File results | h History
+Task plan and context | Source separate from the current session
+r reload | s summary | Up/Down, PgUp/PgDn, Home/End read all content
+Compacted view adopted: 8 -> 0 model messages. Original history is retained.
+e Evidence for compaction, its source and any failure
+Full task ID: 5125d2e3-79c1-45d2-a929-c747be356144
+Task plan query finished.
+Observing this task. Closing this view stops observation without cancelling the task.
+Plan | Current confirmed | Revision 1
+Source: Task 5125d2e3-79c1-45d2-a929-c747be356144 | Plan task 5125d2e3-79c1-45d2-a929-c747be356144
+原说明，保持原文
+[x] 完成一步
+[~] Step in progress
+[ ] 待确认事项
+Matched host confirmation and tool result in the fixed history snapshot.
+
+> Enter a task or /help
+Esc back | PgUp/PgDn | s summary | r reload | Up/Down | Home/End"
+`;
+
+exports[`renders the real Ink message view at 40 columns and never promotes inconsistent fragments 1`] = `
+"Task | Collaboration
+Task: 5125d2e3-79c1-45d2-a929-c747be356
+144
+w File results | h History
+Read-only task query
+Source: task-store-journal v1 | History
+ through seq 182
+Collaboration messages and receipts | 1
+ pages scanned | 1 fragments
+
+Root task fact | Included in model requ
+est (understanding and completion uncon
+firmed) | Message a9c6a3cc-d2d0-492f-9e
+1d-c56eb6774be6
+appendEvidence v1 | task.collaborationE
+vidence | seq 85/0 | Owner 5125d2e3-79c
+1-45d2-a929-c747be356144
+Original record: complete | Showing 0..
+263/263 | Last fragment
+
+> Enter a task or /help
+Esc back | n/p pages | e evidence"
+`;

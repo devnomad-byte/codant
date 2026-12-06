@@ -1,0 +1,32 @@
+{
+  "component": "Bun",
+  "version": "1.4.3",
+  "upstreamSource": {
+    "bun": "https://github.com/oven-sh/bun/tree/c6da4a4d3010e5553438c60f6bd76d981976867c",
+    "webkit": "https://github.com/oven-sh/WebKit/tree/0c06faadf65bf8e8c8ad3a5a8aca83e1e9ed653f",
+    "tinycc": "https://github.com/oven-sh/tinycc/tree/05f0fafaa3be31e31d7b4b5c17dc60f62c991171"
+  },
+  "materials": [
+    {
+      "file": "LICENSE.md",
+      "source": "https://raw.githubusercontent.com/oven-sh/bun/bun-v1.4.3/LICENSE.md",
+      "sha256": "056696884250b0d682365260cf1487a6501b1665a343ec60e23a1e647043c572"
+    },
+    {
+      "file": "JavaScriptCore-COPYING.LIB",
+      "source": "https://raw.githubusercontent.com/oven-sh/WebKit/0c06faadf65bf8e8c8ad3a5a8aca83e1e9ed653f/Source/JavaScriptCore/COPYING.LIB",
+      "sha256": "5094ecb9c9dcd0eadc34f3c11511d9b5535063032bc150164ecd1a5d5a445547"
+    },
+    {
+      "file": "TinyCC-COPYING",
+      "source": "https://raw.githubusercontent.com/oven-sh/tinycc/05f0fafaa3be31e31d7b4b5c17dc60f62c991171/COPYING",
+      "sha256": "512d2d21b6b3384ba64781abb0208a1b87740bc31e2df48e2b206ddb7e4d5779"
+    },
+    {
+      "file": "TinyCC-tcc.h.patch",
+      "source": "https://raw.githubusercontent.com/oven-sh/bun/c6da4a4d3010e5553438c60f6bd76d981976867c/patches/tinycc/tcc.h.patch",
+      "sha256": "5233fc1dd66f8738a8656b220d4bc3713a83594124dac6a12837ed5a9c277254"
+    }
+  ],
+  "note": "Upstream Bun 1.4.3 reference materials only. A local build record is self-reported and does not establish an official binary, complete third-party notices, or LGPL relinking compliance."
+}

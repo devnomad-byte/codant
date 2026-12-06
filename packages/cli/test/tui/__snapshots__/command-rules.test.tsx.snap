@@ -1,0 +1,201 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fences a late remember receipt after authoritative closure without blocking or clearing the next Ink card 1`] = `
+{
+  "closed": "codant | Workspace fixture
+Model connection unavailable
+Last check succeeded | /status
+     #    #   #          #   #  #           #  #   #          #   #    #
+  ##  ##    #####    ##   #    # ###    ##   #    # ###    ##  ##    #####
+   ################   ################   ################   ################
+  #### # #  ######   #### # #  ######   #### # #  ######   #### # #  ######
+     ##  #   ##         ##   #  ##          #   #  #           #  #   #
+
+                                      #               #
+                                      #               #
+                       ####  ###   ####  ###  ####  #####
+                      #     #   # #   #     # #   #   #
+                      #     #   # #   #  #### #   #   #
+                      #     #   # #   # #   # #   #   # #
+                       ####  ###   ####  #### #   #    #
+
+
+
+
+-------------------------------------------------------------------------------
+> 原草稿保留
+Ctrl+N new line | Ctrl+G help | /mode permissions | Ctrl+P paste | Ctrl+R check",
+  "next": "Approval required
+Approval next
+bash -> /fixture/physical/sub
+Execution identity unavailable
+\\u{539f}\\u{5ba1}\\u{6279}\\u{9884}\\u{89c8}
+
+
+
+
+
+
+
+
+
+
+
+
+
+  Approve once
+  Approve for this session
+> Deny
+  Abort
+Up/Down select | Enter confirm | Esc deny | Ctrl+E draft",
+  "pending": "Approval required
+Approval first
+Remember only this exact command, workspace and directory across sessions. Revo
+ke with /rules.
+Command fixture command --name '\\u{5b8c}\\u{6574}\\u{547d}\\u{4ee4}'
+Workspace /fixture/logical
+Physical workspace /fixture/physical
+Working directory /fixture/physical/sub
+bash -> /fixture/physical/sub
+Execution identity unavailable
+\\u{539f}\\u{5ba1}\\u{6279}\\u{9884}\\u{89c8}
+
+
+
+
+
+
+  Approve once
+  Approve for this session
+> Deny
+  Abort
+  Remember this exact command in this workspace
+Up/Down select | Enter confirm | Esc deny | Ctrl+E draft",
+}
+`;
+
+exports[`fences a late respond receipt after authoritative closure without blocking or clearing the next Ink card 1`] = `
+{
+  "closed": "codant | Workspace fixture
+Model connection unavailable
+Last check succeeded | /status
+     #    #   #          #   #  #           #  #   #          #   #    #
+  ##  ##    #####    ##   #    # ###    ##   #    # ###    ##  ##    #####
+   ################   ################   ################   ################
+  #### # #  ######   #### # #  ######   #### # #  ######   #### # #  ######
+     ##  #   ##         ##   #  ##          #   #  #           #  #   #
+
+                                      #               #
+                                      #               #
+                       ####  ###   ####  ###  ####  #####
+                      #     #   # #   #     # #   #   #
+                      #     #   # #   #  #### #   #   #
+                      #     #   # #   # #   # #   #   # #
+                       ####  ###   ####  #### #   #    #
+
+
+
+
+-------------------------------------------------------------------------------
+> 原草稿保留
+Ctrl+N new line | Ctrl+G help | /mode permissions | Ctrl+P paste | Ctrl+R check",
+  "next": "Approval required
+Approval next
+bash -> /fixture/physical/sub
+Execution identity unavailable
+\\u{539f}\\u{5ba1}\\u{6279}\\u{9884}\\u{89c8}
+
+
+
+
+
+
+
+
+
+
+
+
+
+  Approve once
+  Approve for this session
+> Deny
+  Abort
+Up/Down select | Enter confirm | Esc deny | Ctrl+E draft",
+  "pending": "Approval required
+Approval first
+Remember only this exact command, workspace and directory across sessions. Revo
+ke with /rules.
+Command fixture command --name '\\u{5b8c}\\u{6574}\\u{547d}\\u{4ee4}'
+Workspace /fixture/logical
+Physical workspace /fixture/physical
+Working directory /fixture/physical/sub
+bash -> /fixture/physical/sub
+Execution identity unavailable
+\\u{539f}\\u{5ba1}\\u{6279}\\u{9884}\\u{89c8}
+
+
+
+
+
+
+  Approve once
+  Approve for this session
+> Deny
+  Abort
+  Remember this exact command in this workspace
+Up/Down select | Enter confirm | Esc deny | Ctrl+E draft",
+}
+`;
+
+exports[`renders two real Ink approval frames with complete scrollable scope and retains deny when the fifth choice arrives 1`] = `
+"待审批 · 1/33 PgUp/PgDn
+审批 view
+持久范围：仅此完整命令与本工作区、实际目录；跨会话有效，可用 /rules 撤销。
+完整命令 arg0 arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8 arg9 COMMAND_END
+工作区 /fixture/logical
+实际工作区 /fixture/physical
+执行目录 /fixture/physical/sub
+bash → /fixture/physical/sub
+执行身份未提供（未知）
+预览
+预览
+预览
+预览
+预览
+预览
+预览
+预览
+  本次批准
+  本会话自动
+▶ 拒绝
+  中止
+  在本工作区记住此完整命令
+↑↓ 选择 · Enter 确认 · Esc 拒绝 · Ctrl+E 输入"
+`;
+
+exports[`renders two real Ink approval frames with complete scrollable scope and retains deny when the fifth choice arrives 2`] = `
+"待审批 · 19/33 PgUp/PgDn
+审批 view
+预览
+预览
+预览
+预览
+预览
+预览
+预览
+预览
+预览
+预览
+预览
+预览
+预览
+预览
+PREVIEW_END
+  本次批准
+  本会话自动
+  拒绝
+  中止
+▶ 在本工作区记住此完整命令
+↑↓ 选择 · Enter 确认 · Esc 拒绝 · Ctrl+E 输入"
+`;

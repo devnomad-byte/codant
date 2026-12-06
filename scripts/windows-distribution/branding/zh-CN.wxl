@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="zh-cn" Codepage="936" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="WelcomeEulaDlgTitle" Value="{\WixUI_Font_Title}欢迎使用 Codant 码蚁" />
+  <String Id="WelcomeEulaDlgInstall" Value="安装码蚁(&amp;I)" />
+  <String Id="CodantRepairReadyTitle" Value="{\CodantProgressTitle}准备修复 Codant 码蚁" />
+  <String Id="CodantRepairReadyBody" Value="{\CodantProgressBody}Windows Installer 将检查并恢复程序文件。&#13;&#10;你的配置和会话历史保存在 .codant 中。" />
+  <String Id="ProgressDlgTitleInstalling" Value="{\WixUI_Font_Title}正在安装码蚁" />
+  <String Id="ProgressDlgTextInstalling" Value="正在准备命令行程序和本地运行组件。完成后，在 CMD 中输入 codant 即可启动。" />
+  <String Id="ProgressDlgTitleRepairing" Value="{\WixUI_Font_Title}正在修复码蚁" />
+  <String Id="ProgressDlgTextRepairing" Value="正在恢复程序组件；你的配置与历史记录会保留。" />
+  <String Id="ProgressDlgTitleRemoving" Value="{\WixUI_Font_Title}正在卸载码蚁程序" />
+  <String Id="ProgressDlgTextRemoving" Value="正在移除程序和命令入口；.codant 中的用户数据会保留。" />
+  <String Id="ExitDialogTitle" Value="{\WixUI_Font_Bigger}安装完成，开始协作。" />
+  <String Id="ExitDialogDescription" Value="码蚁的命令入口已就绪。重新打开 CMD，输入 codant 即可启动。" />
+  <String Id="FatalErrorDescription1" Value="安装或修复未完成。请保留原安装包和诊断日志，以便定位原因。" />
+  <String Id="FatalErrorDescription2" Value="诊断日志：[MsiLogFileLocation]&#13;&#10;若未显示路径，请在 %TEMP% 中查找最新的 MSI*.LOG。" />
+</WixLocalization>

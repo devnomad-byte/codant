@@ -1,0 +1,153 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DDD09 Root keeps hosted search inside the same model draft without duplicate text 1`] = `
+"codant | Workspace fixture
+Session model selection unavailable | event-session
+Session mode confirm (unconfirmed)
+Turn permissions unconfirmed
+Last check succeeded | /status
+  该计划能力需要新版daemon，请升级并重新连接。
+  BEFORE
+- 🔍 搜索：fixture · 已发起
++ 🔍 搜索：fixture · 1 条结果
+  AFTER
+> QUESTION
+-------------------------------------------------------------------------------
+Shared queue unavailable | local pending only
+> Enter a task or /help
+Ctrl+N new line | Ctrl+G help | /mode permissions | Ctrl+P paste | Ctrl+R check"
+`;
+
+exports[`DDD09 Root keeps the original request busy after compact failure (reason=auto) 1`] = `
+"码蚁 / codant · 工作区 fixture
+会话选模未协商 · event-session
+会话模式 confirm（未实时确认）
+当前轮次权限：未确认
+◐ 正在处理… · 0s · Ctrl+C 退出客户端
+codant
+
+· 已开新会话
+· 🗒 计划来源尚未确认
+  该计划能力需要新版daemon，请升级并重新连接。
+· 上下文压缩失败（第 1 次）：COMPACT_FAILED
+───────────────────────────────────────────────────────────────────────────────
+当前连接未提供完整共享队列能力
+> QUESTION
+Ctrl+N 换行 · Ctrl+G 帮助 · /mode 权限 · Ctrl+P 粘贴模式 · Ctrl+R 探测"
+`;
+
+exports[`DDD09 Root keeps the original request busy after compact failure (reason=undefined) 1`] = `
+"码蚁 / codant · 工作区 fixture
+会话选模未协商 · event-session
+会话模式 confirm（未实时确认）
+当前轮次权限：未确认
+◐ 正在处理… · 0s · Ctrl+C 退出客户端
+codant
+
+· 已开新会话
+· 🗒 计划来源尚未确认
+  该计划能力需要新版daemon，请升级并重新连接。
+· 上下文压缩失败（第 1 次）：COMPACT_FAILED
+───────────────────────────────────────────────────────────────────────────────
+当前连接未提供完整共享队列能力
+> QUESTION
+Ctrl+N 换行 · Ctrl+G 帮助 · /mode 权限 · Ctrl+P 粘贴模式 · Ctrl+R 探测"
+`;
+
+exports[`DDD09 Root reports missing process events during a failed turn 1`] = `
+"码蚁 / codant · 工作区 fixture
+会话选模未协商 · confirm · event-session
+◐ 正在执行 read_file · 0s · Ctrl+C 退出客户端
+codant
+
+· 已开新会话
+· 🗒 计划来源尚未确认
+  该计划能力需要新版daemon，请升级并重新连接。
+· （部分过程事件未收到；请在任务结束后查看状态或会话历史）
+  PARTIAL
+· [工具] read_file…
+───────────────────────────────────────────────────────────────────────────────
+当前连接未提供完整共享队列能力
+> QUESTION
+Ctrl+N 换行 · Ctrl+G 帮助 · /mode 权限 · Ctrl+P 粘贴模式 · Ctrl+R 探测"
+`;
+
+exports[`DDD09 Root seals interrupted text and tools before its marker and ignores late events 1`] = `
+"码蚁 / codant · 工作区 fixture
+fixture-model · confirm · event-session
+最近探测成功 · /status
+· 模型 fixture-model：配置为无需密钥；来源未记录，图片未声明，能力未实测；默认
+  预算8192 tokens，服务窗口未验证
+· 🗒 计划来源尚未确认
+  该计划能力需要新版daemon，请升级并重新连接。
+  BEFORE TOOL
+· [工具] read_file · 已中断
+  LAST PARTIAL
+· ── 轮次已中断（可继续对话）──
+───────────────────────────────────────────────────────────────────────────────
+当前连接未提供完整共享队列能力
+> QUESTION
+Ctrl+N 换行 · Ctrl+G 帮助 · /mode 权限 · Ctrl+P 粘贴模式 · Ctrl+R 探测"
+`;
+
+exports[`DDD09 Root uses RPC authority after partial events (empty completion=false) 1`] = `
+"codant | Workspace fixture
+Session model selection unavailable | event-session
+Session mode confirm (unconfirmed)
+Turn permissions unconfirmed
+Last check succeeded | /status
+- New session opened
+- 🗒 计划来源尚未确认
+  该计划能力需要新版daemon，请升级并重新连接。
+- ── 上下文已压缩 ?→? 条 ──
+  AUTHORITATIVE
+> QUESTION
+-------------------------------------------------------------------------------
+Shared queue unavailable | local pending only
+> Enter a task or /help
+Ctrl+N new line | Ctrl+G help | /mode permissions | Ctrl+P paste | Ctrl+R check"
+`;
+
+exports[`Root retains startup text and image, transfers once, and never clears a later draft 1`] = `
+"码蚁 / codant · 工作区 fixture
+fixture-model · confirm
+◐ 正在切换会话 · 0s · Ctrl+C 退出客户端
+   ################   ################   ################   ################
+  #### # #  ######   #### # #  ######   #### # #  ######   #### # #  ######
+     ##  #   ##         ##   #  ##          #   #  #           #  #   #
+
+                                      #               #
+                                      #               #
+                       ####  ###   ####  ###  ####  #####
+                      #     #   # #   #     # #   #   #
+                      #     #   # #   #  #### #   #   #
+                      #     #   # #   # #   # #   #   # #
+                       ####  ###   ####  #### #   #    #
+
+· 提交需要就绪的原会话及对应操作/附件受理能力，请升级daemon并重新连接，草稿及附
+  件保留
+───────────────────────────────────────────────────────────────────────────────
+待发图片 1/4 · Ctrl+D 移除末张
+1 image.png 1KiB auto
+当前连接未提供完整共享队列能力
+> FIRST DRAFT
+Ctrl+N 换行 · Ctrl+G 帮助 · /mode 权限 · Ctrl+P 粘贴模式 · Ctrl+R 探测"
+`;
+
+exports[`daemon inventory Root distinguishes mcp failures from true empty lists 1`] = `
+"MCP服务器
+daemon返回MCP管理错误；按r核实当前状态、配置和原连接，不自动重发
+
+当前连接未提供完整共享队列能力
+> 输入任务草稿或 /help
+Esc返回 · a操作 · t工具 · Enter详情 · ↑↓选择 · PgUp/PgDn翻页 · r重查 · Home开头"
+`;
+
+exports[`daemon inventory Root distinguishes skills failures from true empty lists 1`] = `
+"技能 · 未确认
+(-32000): INVENTORY_FAILED
+
+当前连接未提供完整共享队列能力
+> /skills
+Esc返回编辑 · ↑↓选择 · Enter详情 · t启停 · PgUp/PgDn翻页 · r刷新 · Home从头"
+`;

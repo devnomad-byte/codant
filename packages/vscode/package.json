@@ -1,0 +1,104 @@
+{
+  "name": "codant-vscode",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Codant 码蚁 VS Code 扩展——七个现场视图与原审批队列，经准确 IDE 桥连接 codant daemon",
+  "engines": {
+    "vscode": "^1.113.0",
+    "node": ">=22.22.1 <23 || >=24 <25"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "受限模式仅支持明确选择本机桥并只读查看历史；会话操作、发送、文件和审批需要信任工作区。",
+      "restrictedConfigurations": [
+        "codant.ideBridgeRecord",
+        "codant.autoConnect"
+      ]
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codant-ant",
+          "title": "Codant 码蚁",
+          "icon": "resources/ant.svg"
+        }
+      ]
+    },
+    "views": {
+      "codant-ant": [
+        {
+          "type": "webview",
+          "id": "codant.panel",
+          "name": "蚁群面板"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codant.focus",
+        "title": "打开蚁群面板",
+        "category": "Codant"
+      },
+      {
+        "command": "codant.selectBridge",
+        "title": "选择 IDE 桥记录",
+        "category": "Codant"
+      },
+      {
+        "command": "codant.interrupt",
+        "title": "中断当前轮",
+        "category": "Codant"
+      },
+      {
+        "command": "codant.newSession",
+        "title": "新会话",
+        "category": "Codant"
+      }
+    ],
+    "configuration": {
+      "title": "Codant",
+      "properties": {
+        "codant.ideBridgeRecord": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "用户明确选定的本机 ide-bridge-UUID.json 记录；仅使用用户全局值，不接受工作区覆盖"
+        },
+        "codant.autoConnect": {
+          "type": "boolean",
+          "default": true,
+          "description": "激活时自动连接 IDE 桥"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "package": "node esbuild.mjs --vsix",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/ws": "^8.5.10",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "ws": "8.21.3"
+  },
+  "dependencies": {
+    "@codant/api": "workspace:*",
+    "koffi": "3.3.1",
+    "ws": "8.21.3"
+  }
+}

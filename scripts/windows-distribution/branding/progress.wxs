@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Fragment>
+    <Property Id="CODANT_REPAIR_REQUESTED" Secure="yes" />
+    <!-- Set only by this package's repair UI, then consume before execution costing. -->
+    <SetProperty Id="CODANT_REPAIR_REQUESTED" Action="CodantResetRepairRequest" Value="0"
+      Before="MaintenanceWelcomeDlg" Sequence="ui" Condition="CODANT_REPAIR_REQUESTED" />
+    <?define CodantRepairCondition = "CODANT_REPAIR_REQUESTED = 1 AND UILevel = 5 AND Installed AND NOT PATCH AND NOT RESUME AND NOT UPGRADINGPRODUCTCODE AND NOT (REMOVE OR ADDLOCAL OR ADDSOURCE OR ADDDEFAULT OR REINSTALL)" ?>
+    <SetProperty Id="REINSTALLMODE" Action="CodantSetRepairMode" Value="ecmus"
+      Before="CodantSetRepairFeatures" Sequence="execute" Condition="$(var.CodantRepairCondition)" />
+    <SetProperty Id="REINSTALL" Action="CodantSetRepairFeatures" Value="ALL"
+      Before="CostInitialize" Sequence="execute" Condition="$(var.CodantRepairCondition)" />
+    <UI>
+      <TextStyle Id="CodantProgressBody" FaceName="Microsoft YaHei UI" Size="9" />
+      <TextStyle Id="CodantProgressTitle" FaceName="Microsoft YaHei UI" Size="10" Bold="yes" />
+      <!-- The repair properties are consumed during costing in the execution sequence. -->
+      <Dialog Id="CodantRepairReadyDlg" Width="370" Height="270" Title="!(loc.VerifyReadyDlg_Title)" TrackDiskSpace="yes">
+        <Control Id="Banner" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="yes" Text="WixUI_Bmp_Banner" />
+        <Control Id="Title" Type="Text" X="20" Y="15" Width="280" Height="18" Transparent="yes" NoPrefix="yes" Text="!(loc.CodantRepairReadyTitle)" />
+        <Control Id="HeaderLine" Type="Line" X="0" Y="44" Width="370" Height="0" />
+        <Control Id="Body" Type="Text" X="20" Y="68" Width="330" Height="58" NoPrefix="yes" Text="!(loc.CodantRepairReadyBody)" />
+        <Control Id="FooterLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+        <Control Id="Repair" Type="PushButton" X="221" Y="243" Width="71" Height="17" Default="yes" Text="!(loc.VerifyReadyDlgRepair)">
+          <Publish Property="CODANT_REPAIR_REQUESTED" Value="1" Order="1" Condition="OutOfDiskSpace &lt;&gt; 1" />
+          <Publish Event="EndDialog" Value="Return" Order="2" Condition="OutOfDiskSpace &lt;&gt; 1" />
+          <Publish Event="NewDialog" Value="VerifyReadyDlg" Order="3" Condition="OutOfDiskSpace = 1" />
+        </Control>
+        <Control Id="Back" Type="PushButton" X="157" Y="243" Width="56" Height="17" Text="!(loc.WixUIBack)">
+          <Publish Event="NewDialog" Value="MaintenanceTypeDlg" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Cancel="yes" Text="!(loc.WixUICancel)">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+      </Dialog>
+      <!-- A push button publishes only the highest-ordered applicable NewDialog event. -->
+      <Publish Dialog="MaintenanceTypeDlg" Control="RepairButton" Event="NewDialog" Value="CodantRepairReadyDlg"
+        Order="100" Condition="Installed AND NOT PATCH AND NOT RESUME AND NOT Preselected AND OutOfDiskSpace &lt;&gt; 1" />
+      <!-- Keep WixUI's sequence anchor, but display this native dialog. MSI owns all progress. -->
+      <Dialog Id="CodantProgressDlg" Width="370" Height="270" Title="!(loc.ProgressDlg_Title)" Modeless="yes">
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Default="yes" Cancel="yes" Text="!(loc.WixUICancel)">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+        <Control Id="Banner" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="yes" Text="WixUI_Bmp_Banner" />
+        <Control Id="Title" Type="Text" X="20" Y="15" Width="280" Height="18" Transparent="yes" NoPrefix="yes" Text="{\CodantProgressTitle}码蚁 · 正在处理程序组件" />
+        <Control Id="HeaderLine" Type="Line" X="0" Y="44" Width="370" Height="0" />
+        <Control Id="PhaseLabel" Type="Text" X="20" Y="58" Width="60" Height="16" Text="{\CodantProgressBody}当前阶段" />
+        <Control Id="Phase" Type="Text" X="80" Y="58" Width="270" Height="26" NoPrefix="yes" Text="{\CodantProgressBody}正在准备…">
+          <Subscribe Event="ActionText" Attribute="Text" />
+        </Control>
+        <Control Id="Progress" Type="ProgressBar" X="20" Y="88" Width="330" Height="12" ProgressBlocks="yes">
+          <Subscribe Event="SetProgress" Attribute="Progress" />
+        </Control>
+        <Control Id="DetailLabel" Type="Text" X="20" Y="112" Width="330" Height="16" Text="{\CodantProgressBody}操作详情 · 文件与路径" />
+        <Control Id="DetailHint" Type="Text" X="20" Y="128" Width="330" Height="16" Text="{\CodantProgressBody}安装器报告文件或路径时，详情将在下方显示。" />
+        <Control Id="Detail" Type="Text" X="20" Y="145" Width="330" Height="41" NoPrefix="yes" Text="{\CodantProgressBody}">
+          <!-- Windows Installer hides the control between actions until it has new data. -->
+          <Subscribe Event="ActionData" Attribute="Text" />
+        </Control>
+        <Control Id="DirectoryLabel" Type="Text" X="20" Y="190" Width="330" Height="16" Text="{\CodantProgressBody}程序安装目录" />
+        <Control Id="Directory" Type="Text" X="20" Y="208" Width="330" Height="24" NoPrefix="yes" Text="[INSTALLFOLDER]" />
+        <Control Id="FooterLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+      </Dialog>
+      <InstallUISequence>
+        <Show Dialog="override ProgressDlg" Before="CodantProgressDlg" Condition="0" />
+        <Show Dialog="CodantProgressDlg" Before="ExecuteAction" />
+      </InstallUISequence>
+    </UI>
+  </Fragment>
+</Wix>

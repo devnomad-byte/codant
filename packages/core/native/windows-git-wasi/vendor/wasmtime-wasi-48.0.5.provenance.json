@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "crate": "wasmtime-wasi",
+  "version": "48.0.5",
+  "source": {
+    "url": "https://static.crates.io/crates/wasmtime-wasi/wasmtime-wasi-48.0.5.crate",
+    "sha256": "1803e99b97392e59866a9f3178ed38f8addb74412facbcb6dc102b2e7420da76",
+    "vendorDirectory": "wasmtime-wasi-48.0.5",
+    "regularFiles": 218,
+    "directoryMembers": 0,
+    "unchangedFiles": 216,
+    "license": "Apache-2.0 WITH LLVM-exception",
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+      }
+    ]
+  },
+  "patch": {
+    "path": "wasmtime-wasi-48.0.5-preopened-dir-handle.patch",
+    "sha256": "eaf83fa5dbe0815d59684225b88986fe3c6bbde6d45d2f725b82e2bc5a5ce462",
+    "files": [
+      {
+        "path": "src/ctx.rs",
+        "beforeSha256": "5df009b47f9791208f70345259143b87cb9fac6e6abd37560db245dd55f4b07f",
+        "afterSha256": "84df5a52420953aa166d7bfad5cad5153a631a79ea6618731e52fb97e2b9b2d0"
+      }
+    ],
+    "semantics": [
+      "Add WasiCtxBuilder::preopened_dir_handle(std::fs::File, guest_path, FsPerms).",
+      "Require handle metadata to describe a directory; propagate inspection errors.",
+      "Transfer the same open handle into the existing Dir constructor and preopen registry without reopening a path.",
+      "Preserve the existing FsPerms to OpenMode mapping and descendant capability checks.",
+      "Leave preopened_dir and the private WASI P1 descriptor table unchanged."
+    ],
+    "callerPreconditions": [
+      "Authorize the exact original directory object before passing its owned File.",
+      "On Windows open with read access and FILE_FLAG_BACKUP_SEMANTICS, excluding FILE_SHARE_DELETE; the caller must retain the upstream directory stability guarantee.",
+      "Codant registers only authorized directory roots with FsPerms::ReadOnly, verifies their disk/object identity, and retains READ_CONTROL for ownership checks."
+    ]
+  },
+  "verification": {
+    "archiveSha256Verified": true,
+    "allArchiveFilesPreserved": true,
+    "allUnpatchedFilesByteIdentical": true,
+    "patchedSourceRustfmtCheck": "passed",
+    "compiledByThisChange": true,
+    "cargoCheck": {
+      "target": "x86_64-pc-windows-msvc",
+      "arguments": "check --locked --offline --lib --jobs 4",
+      "exitCode": 0,
+      "elapsedSeconds": 7.83,
+      "receipt": "host-check-PREOPEN-FIRST.log",
+      "scope": "Changed wasmtime-wasi crate and dependent host library only; no program execution."
+    },
+    "testsOrGuestExecuted": false,
+    "currentCargoCheck": {
+      "target": "x86_64-pc-windows-msvc",
+      "arguments": "check --locked --offline --lib --jobs 4",
+      "receipt": "host-check-CHILD-FIRST.log",
+      "exitCode": 0,
+      "elapsedSeconds": 10.96,
+      "scope": "Changed P1 cleanup and child runtime; no generated program execution."
+    }
+  },
+  "additionalPatches": [
+    {
+      "path": "wasmtime-wasi-48.0.5-poll-cleanup.patch",
+      "sha256": "f4d11a7f48b375e5d2f153835689dd1380b5dbf1cb1ffd97f6dbd4a783b5d5df",
+      "files": [
+        {
+          "path": "src/p1.rs",
+          "beforeSha256": "cc2f159f525adf825114f8482da20fc5624ec6530c59a7308f9ac94632d42fd9",
+          "afterSha256": "cc2f5c92910322b46c6e23027f90e5aa08d51bafd97bb37c6290aa442a0b5df1"
+        }
+      ],
+      "semantics": [
+        "Keep poll_oneoff result until all temporary input/output streams have been asynchronously dropped.",
+        "Release temporary pollables first; preserve the first cleanup failure and continue awaiting every stream.",
+        "Preserve original poll error and attach cleanup failure; never return ready after cleanup failure.",
+        "The execution owner must await the original call through cancellation; this patch does not make dropping in-flight calls safe."
+      ],
+      "verification": {
+        "cargoCheck": {
+          "receipt": "host-check-CHILD-FIRST.log",
+          "exitCode": 0,
+          "elapsedSeconds": 10.96
+        },
+        "independentQuality": "ddd35_compaction Approved",
+        "testsOrGuestExecuted": false,
+        "formatting": "rustfmt; only equivalent wrapping changed after successful compilation, no repeated build/tests."
+      }
+    }
+  ]
+}

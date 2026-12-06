@@ -1,0 +1,61 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DDD02 ASCII status offers a copyable diagnostic at 40 columns 1`] = `
+"codant status
+Daemon state unknown | /status
+Ctrl+R to recheck. In another terminal:
+codant logs list --offline
+Version fixture
+Daemon disconnected
+Turn limits do not grant approval. Tool
+ approvals and sandbox rules still appl
+y.
+Workspace D:/fixture
+
+> 草稿保留
+Esc back to draft | Ctrl+R check again"
+`;
+
+exports[`DDD02 ASCII status offers a copyable diagnostic at 80 columns 1`] = `
+"codant status
+Daemon state unknown | /status
+Ctrl+R to recheck. In another terminal:
+codant logs list --offline
+Version fixture
+Daemon disconnected
+Turn limits do not grant approval. Tool approvals and sandbox rules still apply
+.
+Workspace D:/fixture
+
+> 草稿保留
+Esc back to draft | Ctrl+R check again"
+`;
+
+exports[`DDD02 status probe failure is actionable at 40 columns 1`] = `
+"codant 状态
+探测：无法确认服务状态
+Ctrl+R 重新探测；另一终端查看日志列表：
+codant logs list --offline
+版本 fixture
+与 daemon 的连接已断开
+轮次上限不代表工具已获批准；工具审批与
+沙箱仍独立生效。
+工作目录 D:/fixture
+
+> 草稿保留
+Esc 返回编辑 · Ctrl+R 重探测"
+`;
+
+exports[`DDD02 status probe failure is actionable at 80 columns 1`] = `
+"codant 状态
+探测：无法确认服务状态
+Ctrl+R 重新探测；另一终端查看日志列表：
+codant logs list --offline
+版本 fixture
+与 daemon 的连接已断开
+轮次上限不代表工具已获批准；工具审批与沙箱仍独立生效。
+工作目录 D:/fixture
+
+> 草稿保留
+Esc 返回编辑 · Ctrl+R 重探测"
+`;

@@ -1,0 +1,236 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`keeps narrow frames bounded, preserves approval priority, and removes confirmation after disconnection > approval priority 1`] = `
+"待审批 · 1/3 PgUp/PgDn
+write_file → owned.txt
+审批 approval-first
+  本次批准
+  本会话自动
+▶ 拒绝
+  中止
+↑↓ 选择 · Enter 确认 ·
+Esc 拒绝"
+`;
+
+exports[`keeps narrow frames bounded, preserves approval priority, and removes confirmation after disconnection > disconnected keeps draft 1`] = `
+"模型 · a · 1/30
+连接或会话已变化；原选…
+▶ a · fixture
+
+待发图片 1/4 · Ctrl+D …
+1 original.p… 1KiB auto
+> 原草稿
+Esc·Enter详情·↑↓·i继承"
+`;
+
+exports[`keeps narrow frames bounded, preserves approval priority, and removes confirmation after disconnection > narrow visible confirmation 1`] = `
+"模型完整详情 · 确认
+[Enter] 确认切换当前会
+话
+
+待发图片 1/4 · Ctrl+D …
+1 original.p… 1KiB auto
+> 原草稿
+Esc · End确认 · ↑↓ · r"
+`;
+
+exports[`keeps the actual model while a choice is queued and displays the confirmed failure without retrying it > busy pending keeps original model 1`] = `
+"模型完整详情 · 确认
+当前：a · 全局默认继承
+全局默认：a（本操作不修改）
+范围：只改变当前会话；其它会话、活动子任务与蚁种映射保留。
+等待原轮收束，旧模型继续有效
+已受理，等待原轮次物理收束；当前模型继续有效。
+选择ID：00000000-0000-4000-8000-000000000001
+选择状态：queued
+别名：b
+厂商：fixture
+型号：model-b
+协议：openai-chat-completions
+目的端点：https://fixture.invalid/v1
+配置来源：/RAM/config.toml
+凭证：环境变量 · 未实测
+上下文：128000 · configured（服务未验证）
+模型绑定输出值：后台未提供绑定值，请求值由后台决定
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿
+Esc返回目录 · ↑↓滚动 · PgUp/PgDn翻文 · Home/End首尾 · Enter确认 · r核实"
+`;
+
+exports[`keeps the actual model while a choice is queued and displays the confirmed failure without retrying it > confirmed context failure 1`] = `
+"模型完整详情 · 确认
+当前：a · 全局默认继承
+全局默认：a（本操作不修改）
+范围：只改变当前会话；其它会话、活动子任务与蚁种映射保留。
+会话选择失败，原模型保留；可查看失败原因并重新选择。
+选择ID：00000000-0000-4000-8000-000000000001
+选择状态：failed
+上次失败：context · 原模型保留
+别名：b
+厂商：fixture
+型号：model-b
+协议：openai-chat-completions
+目的端点：https://fixture.invalid/v1
+配置来源：/RAM/config.toml
+凭证：环境变量 · 未实测
+上下文：128000 · configured（服务未验证）
+模型绑定输出值：后台未提供绑定值，请求值由后台决定
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿
+Esc返回目录 · ↑↓滚动 · PgUp/PgDn翻文 · Home/End首尾 · Enter确认 · r核实"
+`;
+
+exports[`pages the actual Ink picker, confirms only the displayed target, keeps the draft and images, and restores inheritance explicitly > applied 1`] = `
+"模型完整详情 · 确认
+当前：b · 本会话
+全局默认：a（本操作不修改）
+范围：只改变当前会话；其它会话、活动子任务与蚁种映射保留。
+会话选择已应用；其它会话及全局默认不变。
+选择ID：00000000-0000-4000-8000-000000000001
+选择状态：applied
+别名：b
+厂商：fixture
+型号：model-b
+协议：openai-chat-completions
+目的端点：https://fixture.invalid/v1
+配置来源：/RAM/config.toml
+凭证：环境变量 · 未实测
+上下文：128000 · configured（服务未验证）
+模型绑定输出值：后台未提供绑定值，请求值由后台决定
+能力：未声明
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿
+Esc返回目录 · ↑↓滚动 · PgUp/PgDn翻文 · Home/End首尾 · Enter确认 · r核实"
+`;
+
+exports[`pages the actual Ink picker, confirms only the displayed target, keeps the draft and images, and restores inheritance explicitly > catalog 1`] = `
+"当前：a · 全局默认继承
+模型目录 · 仅当前会话 · 1/30
+Enter查看目的地 · i恢复继承
+▶ [默认·未实测] a · fixture
+  [未实测] b · fixture
+  [未实测] candidate-02 · fixture
+  [未实测] candidate-03 · fixture
+  [未实测] candidate-04 · fixture
+  [未实测] candidate-05 · fixture
+  [未实测] candidate-06 · fixture
+  [未实测] candidate-07 · fixture
+  [未实测] candidate-08 · fixture
+  [未实测] candidate-09 · fixture
+  [未实测] candidate-10 · fixture
+  [未实测] candidate-11 · fixture
+  [未实测] candidate-12 · fixture
+  [未实测] candidate-13 · fixture
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿
+Esc返回编辑 · ↑↓选择 · Enter详情 · PgUp/PgDn翻页 · i继承 · r核实"
+`;
+
+exports[`pages the actual Ink picker, confirms only the displayed target, keeps the draft and images, and restores inheritance explicitly > closed preserves task and attachment 1`] = `
+"码蚁 / codant · 工作区 /RAM/project
+模型接入尚未开放
+最近探测成功 · /status
+     ▄    ▄   ▄          ▄   ▄  ▄           ▄  ▄   ▄          ▄   ▄    ▄
+  ▀▄  ▀█    █▀▄▄▄    ▀▄   █    █ ▄▄▄    ▀▄   █    █ ▄▄▄    ▀▄  ▀█    █▀▄▄▄
+   ████▄████▄█████▄   ████▄████▄█████▄   ████▄████▄█████▄   ████▄████▄█████▄
+  ▄█▀▀ ▄ ▀  ▄▀▀█▀▀   ▄█▀▀ ▄ ▀  ▄▀▀█▀▀   ▄█▀▀ ▄ ▀  ▄▀▀█▀▀   ▄█▀▀ ▄ ▀  ▄▀▀█▀▀
+     ▀▀  █   ▀▀         ▀▀   █  ▀▀          ▀   █  ▀           ▀  █   ▀
+
+                                      █               █
+                                      █               █
+                       ████  ███   ████  ███  ████  █████
+                      █     █   █ █   █     █ █   █   █
+                      █     █   █ █   █  ████ █   █   █
+                      █     █   █ █   █ █   █ █   █   █ █
+                       ████  ███   ████  ████ █   █    █
+
+  原任务与回答保留
+───────────────────────────────────────────────────────────────────────────────
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿
+Ctrl+N 换行 · Ctrl+G 帮助 · /mode 权限 · Ctrl+P 粘贴模式 · Ctrl+R 探测"
+`;
+
+exports[`pages the actual Ink picker, confirms only the displayed target, keeps the draft and images, and restores inheritance explicitly > detail 1`] = `
+"模型完整详情 · 确认
+当前：a · 全局默认继承
+全局默认：a（本操作不修改）
+范围：只改变当前会话；其它会话、活动子任务与蚁种映射保留。
+请核对目的端点与范围；Enter仅改变当前会话。
+别名：b
+厂商：fixture
+型号：model-b
+协议：openai-chat-completions
+目的端点：https://fixture.invalid/v1
+配置来源：/RAM/config.toml
+凭证：环境变量 · 未实测
+上下文：128000 · configured（服务未验证）
+模型绑定输出值：后台未提供绑定值，请求值由后台决定
+能力：未声明
+来源指纹：bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+仅提交已展示的原目标身份；配置漂移将拒绝，原历史与模型保留。
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿
+Esc返回目录 · ↑↓滚动 · PgUp/PgDn翻文 · Home/End首尾 · Enter确认 · r核实"
+`;
+
+exports[`renders the output value supplied by the daemon without treating it as the provider limit > confirmed daemon output value 1`] = `
+"模型完整详情 · 确认
+当前：a · 全局默认继承
+全局默认：a（本操作不修改）
+范围：只改变当前会话；其它会话、活动子任务与蚁种映射保留。
+请核对目的端点与范围；Enter仅改变当前会话。
+别名：a
+厂商：fixture
+型号：model-a
+协议：openai-chat-completions
+目的端点：https://fixture.invalid/v1
+配置来源：/RAM/config.toml
+凭证：环境变量 · 未实测
+上下文：128000 · configured（服务未验证）
+模型绑定输出值：8192（单次请求可能不同）
+能力：未声明
+来源指纹：aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+仅提交已展示的原目标身份；配置漂移将拒绝，原历史与模型保留。
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿
+Esc返回目录 · ↑↓滚动 · PgUp/PgDn翻文 · Home/End首尾 · Enter确认 · r核实"
+`;
+
+exports[`retains the stable unknown selection across closing and only queries that original ID without another select > unknown retains original selection ID 1`] = `
+"模型完整详情 · 确认
+当前：a · 全局默认继承 · 未确认
+全局默认：a（本操作不修改）
+范围：只改变当前会话；其它会话、活动子任务与蚁种映射保留。
+结果未确认 · r只查询原ID
+原选择结果未确认；按r查询原ID，不重复选择。 原会话选模结果未确认；请按原session
+Id/selectionId查询，勿自动重发选择。
+选择ID：00000000-0000-4000-8000-000000000001
+选择状态：unknown
+别名：b
+厂商：fixture
+型号：model-b
+协议：openai-chat-completions
+目的端点：https://fixture.invalid/v1
+配置来源：/RAM/config.toml
+凭证：环境变量 · 未实测
+上下文：128000 · configured（服务未验证）
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿
+Esc返回目录 · ↑↓滚动 · PgUp/PgDn翻文 · Home/End首尾 · Enter确认 · r核实"
+`;

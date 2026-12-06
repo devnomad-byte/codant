@@ -1,0 +1,83 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="986"
+  height="624"
+  viewBox="0 0 493 312"
+  role="img"
+  aria-label="Codant 码蚁安装向导品牌背景"
+>
+  <title>Codant · 码蚁</title>
+  <!-- Native MSI text and controls occupy the unpainted white area at x >= 164. -->
+  <rect width="493" height="312" fill="#ffffff" />
+  <rect width="164" height="312" fill="#11171d" />
+  <path d="M0 91H164M0 220H164" stroke="#252d35" stroke-width=".6" />
+  <path d="M18 20H38" stroke="#ef383f" stroke-width="3" />
+  <text
+    x="17"
+    y="49"
+    fill="#ffffff"
+    font-family="Segoe UI,Arial,sans-serif"
+    font-size="23"
+    font-weight="700"
+    letter-spacing="1.1"
+  >
+    CODANT
+  </text>
+  <text
+    x="18"
+    y="69"
+    fill="#aab7c3"
+    font-family="Microsoft YaHei,Segoe UI,sans-serif"
+    font-size="12"
+    letter-spacing="3"
+  >
+    码蚁
+  </text>
+  <!-- Viewport trims only transparent margins; the supplied PNG is unchanged. -->
+  <svg
+    x="4"
+    y="106"
+    width="156"
+    height="102"
+    viewBox="0 0 1254 1254"
+    preserveAspectRatio="xMidYMid meet"
+  >
+    <image href="army-ant.png" x="0" y="0" width="1254" height="1254" />
+  </svg>
+  <text
+    x="18"
+    y="243"
+    fill="#f3f6f8"
+    font-family="Microsoft YaHei,Segoe UI,sans-serif"
+    font-size="10.5"
+  >
+    让协作，成为本能。
+  </text>
+  <text
+    x="18"
+    y="260"
+    fill="#aab7c3"
+    font-family="Segoe UI,Arial,sans-serif"
+    font-size="8"
+    letter-spacing="1.2"
+  >
+    CODE. CONNECT. CREATE.
+  </text>
+  <!-- Original vector swarm motif; decoration, never a status indicator. -->
+  <path d="M18 289H146" fill="none" stroke="#39434d" stroke-width=".7" stroke-dasharray="2 4" />
+  <defs>
+    <g id="ant" fill="#ef383f" stroke="#ef383f" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="0" cy="0" rx="2.5" ry="1.8" stroke="none" />
+      <ellipse cx="4.3" cy="0" rx="1.5" ry="1.2" stroke="none" />
+      <circle cx="7.5" cy="0" r="1.8" stroke="none" />
+      <path
+        d="M3-1L1-4M4-1L5-4M5-1L9-3M3 1L1 4M4 1L5 4M5 1L9 3M9-1L11-3M9 1L11 3"
+        fill="none"
+        stroke-width=".75"
+      />
+    </g>
+  </defs>
+  <use href="#ant" transform="translate(27 289)" />
+  <use href="#ant" transform="translate(65 289)" />
+  <use href="#ant" transform="translate(103 289)" />
+</svg>

@@ -1,0 +1,27 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DDD04 approval abort wording renders the retained failure through the existing TUI message view 1`] = `
+"codant | Workspace fixture
+Model connection unavailable
+Last check succeeded | /status
+     #    #   #          #   #  #           #  #   #          #   #    #
+  ##  ##    #####    ##   #    # ###    ##   #    # ###    ##  ##    #####
+   ################   ################   ################   ################
+  #### # #  ######   #### # #  ######   #### # #  ######   #### # #  ######
+     ##  #   ##         ##   #  ##          #   #  #           #  #   #
+
+                                      #               #
+                                      #               #
+                       ####  ###   ####  ###  ####  #####
+                      #     #   # #   #     # #   #   #
+                      #     #   # #   #  #### #   #   #
+                      #     #   # #   # #   # #   #   # #
+                       ####  ###   ####  #### #   #    #
+
+- 轮次失败：审批已中止（Abort，来源未确认）
+
+
+-------------------------------------------------------------------------------
+> Enter a task or /help
+Ctrl+N new line | Ctrl+G help | /mode permissions | Ctrl+P paste | Ctrl+R check"
+`;

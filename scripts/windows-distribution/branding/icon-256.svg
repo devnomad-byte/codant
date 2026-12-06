@@ -1,0 +1,22 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="256"
+  height="256"
+  viewBox="0 0 256 256"
+  role="img"
+  aria-label="Codant 吉祥物图标"
+>
+  <title>Codant mascot</title>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="#11171d" />
+  <path d="M63 60H91" stroke="#ef383f" stroke-width="6" stroke-linecap="round" />
+  <svg
+    x="19"
+    y="75"
+    width="218"
+    height="143"
+    viewBox="0 0 1254 1254"
+    preserveAspectRatio="xMidYMid meet"
+  >
+    <image href="army-ant.png" x="0" y="0" width="1254" height="1254" />
+  </svg>
+</svg>

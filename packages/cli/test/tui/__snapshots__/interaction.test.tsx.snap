@@ -1,0 +1,53 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DDD07 scoped mode > confirms /mode plan only after scoped RPC succeeds 1`] = `
+"码蚁 / codant · 工作区 D:\\mock-workspace
+fixture/model · plan · chat-mock
+最近探测成功 · /status
+     ▀▀  █   ▀▀         ▀▀   █  ▀▀          ▀   █  ▀           ▀  █   ▀
+
+                                      █               █
+                                      █               █
+                       ████  ███   ████  ███  ████  █████
+                      █     █   █ █   █     █ █   █   █
+                      █     █   █ █   █  ████ █   █   █
+                      █     █   █ █   █ █   █ █   █   █ █
+                       ████  ███   ████  ████ █   █    █
+
+· 已开新会话
+· 模型 fixture/model：配置为无需密钥；来源未记录，图片未声明，能力未实测；默认
+  预算8192 tokens，服务窗口未验证
+· 🗒 计划来源尚未确认
+  该计划能力需要新版daemon，请升级并重新连接。
+· 权限模式已切换为 plan。
+───────────────────────────────────────────────────────────────────────────────
+队列状态未确认
+> 输入任务草稿或 /help
+Ctrl+N 换行 · Ctrl+G 帮助 · /mode 权限 · Ctrl+P 粘贴模式 · Ctrl+R 探测"
+`;
+
+exports[`DDD07 scoped mode > keeps confirm and reports the rejected mode without a success message 1`] = `
+"码蚁 / codant · 工作区 D:\\mock-workspace
+fixture/model · confirm · chat-mock
+最近探测成功 · /status
+     ▀▀  █   ▀▀         ▀▀   █  ▀▀          ▀   █  ▀           ▀  █   ▀
+
+                                      █               █
+                                      █               █
+                       ████  ███   ████  ███  ████  █████
+                      █     █   █ █   █     █ █   █   █
+                      █     █   █ █   █  ████ █   █   █
+                      █     █   █ █   █ █   █ █   █   █ █
+                       ████  ███   ████  ████ █   █    █
+
+· 已开新会话
+· 模型 fixture/model：配置为无需密钥；来源未记录，图片未声明，能力未实测；默认
+  预算8192 tokens，服务窗口未验证
+· 🗒 计划来源尚未确认
+  该计划能力需要新版daemon，请升级并重新连接。
+· 模式切换失败：fixture mode rejected
+───────────────────────────────────────────────────────────────────────────────
+队列状态未确认
+> 输入任务草稿或 /help
+Ctrl+N 换行 · Ctrl+G 帮助 · /mode 权限 · Ctrl+P 粘贴模式 · Ctrl+R 探测"
+`;

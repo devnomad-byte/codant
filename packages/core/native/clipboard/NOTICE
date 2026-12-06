@@ -1,0 +1,7 @@
+Codant text clipboard helper, Copyright 2026 Codant contributors.
+Original Codant code is licensed under Apache-2.0; see LICENSE.
+Uses arboard 3.6.1 (1Password contributors, MIT OR Apache-2.0) and
+wl-clipboard-rs 0.9.3 (YaLTeR contributors, MIT OR Apache-2.0).
+The locked dependency inventory is shipped in dependency-licenses.json.
+Design reference: OpenAI Codex clipboard_copy.rs / clipboard_copy/tmux.rs
+(Apache-2.0). No Codex source is compiled into this helper.

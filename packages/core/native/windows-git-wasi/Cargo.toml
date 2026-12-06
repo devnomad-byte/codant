@@ -1,0 +1,36 @@
+[package]
+name = "codant-windows-git-wasi"
+version = "1.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+anyhow = "=1.0.103"
+bytes = "=1.12.1"
+base64 = "=0.22.1"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.149"
+sha2 = "=0.10.9"
+tokio = { version = "=1.53.2", features = ["io-util", "sync", "time", "rt", "macros"] }
+wasmtime = { version = "=48.0.5", default-features = false, features = ["runtime", "std", "async", "cranelift"] }
+wasmtime-wasi = { version = "=48.0.5", default-features = false, features = ["p1"] }
+wasmtime-wasi-io = { version = "=48.0.5", default-features = false, features = ["std"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.52.0", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_System_SystemInformation", "Win32_System_WindowsProgramming", "Wdk_System_SystemServices", "Wdk_Foundation", "Wdk_Storage_FileSystem", "Win32_Globalization", "Win32_System_IO", "Win32_System_Ioctl", "Win32_System_Kernel", "Win32_System_SystemServices", "Win32_System_JobObjects", "Win32_System_Pipes", "Win32_System_Console"] }
+
+[build-dependencies]
+sha2 = "=0.10.9"
+wasmtime = { version = "=48.0.5", default-features = false, features = ["runtime", "std", "async", "cranelift"] }
+
+[profile.dev]
+debug = 0
+
+[patch.crates-io]
+wasmtime-wasi = { path = "vendor/wasmtime-wasi-48.0.5" }
+
+[profile.release]
+panic = "abort"
+lto = "thin"
+strip = "symbols"

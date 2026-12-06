@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders the two actual macOS diagnostic projections without suggesting Windows initialization > installed-runtime-unverified 1`] = `
+"沙箱诊断 · 离线只读，实时状态未确认 · darwin · workspace-write
+数据目录："/Users/fixture/.codant"
+工作区："/Users/fixture/project"
+执行器：verified · 版本 1.0.0 · signed_macos_tree_installed_runtime_authorization_unverified
+目录边界：inspected · canonical_metadata_inspected
+本机初始化：unknown · endpoint_security_runtime_not_probed
+工具网络：unknown · 原出口 未确认 · 策略 未确认
+运行时：unknown · 原 owner 未确认
+执行资源：运行中 未确认 · 保留 未确认 · 已确认关闭 未确认
+原进程树关闭能力：每次执行需要原生闭合证据
+原生平台验证：未验证；诊断结果不等于执行或隔离验收通过。
+下一步：增强助手及签名已核验；运行仍需 macOS 27、Apple ES 授权和原身份接口，由本次执行检查，不运行
+Windows setup。非 root 后代不支持 setuid/setgid 程序；原生能力未验证。
+查看目录与原执行资源：codant sandbox resources 或 TUI /sandbox
+resources。未确认资源保留，历史不按天数自动删除。"
+`;
+
+exports[`renders the two actual macOS diagnostic projections without suggesting Windows initialization > seatbelt-without-helper 1`] = `
+"沙箱诊断 · 离线只读，实时状态未确认 · darwin · workspace-write
+数据目录："/Users/fixture/.codant"
+工作区："/Users/fixture/project"
+执行器：verified · 版本 未确认 · system_seatbelt_present_tree_unavailable
+目录边界：inspected · canonical_metadata_inspected
+本机初始化：not_required · no_privileged_setup
+工具网络：unknown · 原出口 未确认 · 策略 未确认
+运行时：unknown · 原 owner 未确认
+执行资源：运行中 未确认 · 保留 未确认 · 已确认关闭 未确认
+原进程树关闭能力：当前不可用
+原生平台验证：未验证；诊断结果不等于执行或隔离验收通过。
+下一步：Seatbelt 可用，但增强整树助手未安装；增强能力需 macOS 27 和 Apple ES
+授权签名。当前执行后资源保留为 unknown，不能确认全部派生进程已停止。
+查看目录与原执行资源：codant sandbox resources 或 TUI /sandbox
+resources。未确认资源保留，历史不按天数自动删除。"
+`;

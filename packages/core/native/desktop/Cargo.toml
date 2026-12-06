@@ -1,0 +1,53 @@
+[package]
+name = "codant-desktop"
+version = "1.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+base64 = "=0.22.1"
+rand = "=0.8.6"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.149"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "=0.58.0", features = [
+  "Foundation", "Graphics_Capture", "Graphics_DirectX", "Graphics_DirectX_Direct3D11",
+  "Win32_Foundation", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11",
+  "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Dwm",
+  "Win32_Graphics_Gdi", "Win32_Graphics_Imaging", "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage", "Win32_System_LibraryLoader", "Win32_System_Threading",
+  "Win32_System_DataExchange", "Win32_System_Memory", "Win32_System_StationsAndDesktops",
+  "Win32_System_WinRT", "Win32_System_WinRT_Direct3D11", "Win32_System_WinRT_Graphics_Capture",
+  "Win32_UI_HiDpi", "Win32_UI_Accessibility", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"
+] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "=0.6.5"
+block2 = "=0.6.2"
+objc2-foundation = { version = "=0.3.2", default-features = false, features = ["std", "NSArray", "NSEnumerator", "NSData", "NSDate", "NSError", "NSGeometry", "NSObjCRuntime", "NSObject", "NSRunLoop", "NSString", "NSThread"] }
+objc2-app-kit = { version = "=0.3.2", default-features = false, features = ["std", "NSAlert", "NSApplication", "NSBezierPath", "NSButton", "NSColor", "NSEvent", "NSGraphics", "NSImage", "NSImageRep", "NSResponder", "NSView", "NSWindow", "NSWorkspace", "NSRunningApplication", "NSPopUpButton", "NSControl", "NSMenu", "NSPasteboard", "libc", "objc2-core-foundation"] }
+objc2-core-foundation = { version = "=0.3.2", default-features = false, features = ["std", "CFCGTypes", "CFBase", "CFArray", "CFData", "CFDictionary", "CFNumber", "CFString", "objc2"] }
+objc2-core-graphics = { version = "=0.3.2", default-features = false, features = ["std", "CGBitmapContext", "CGColorSpace", "CGContext", "CGImage", "CGEvent", "CGEventSource", "CGEventTypes", "CGRemoteOperation", "objc2"] }
+objc2-screen-capture-kit = { version = "=0.3.2", default-features = false, features = ["std", "SCContentSharingPicker", "SCShareableContent", "SCScreenshotManager", "SCStream", "block2", "objc2-core-foundation", "objc2-core-graphics"] }
+png = "=0.18.1"
+objc2-application-services = { version = "=0.3.2", default-features = false, features = ["std", "HIServices", "AXUIElement", "AXError", "libc", "objc2"] }
+objc2-image-io = { version = "=0.3.2", default-features = false, features = ["std", "CGImageSource", "CGImageProperties", "objc2-core-graphics"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "=5.19.0", default-features = false, features = ["tokio"] }
+tokio = { version = "=1.53.2", default-features = false, features = ["rt", "rt-multi-thread", "net", "time", "macros"] }
+futures-util = { version = "=0.3.34", default-features = false, features = ["std", "async-await"] }
+url = "=2.5.8"
+x11rb = { version = "=0.14.0", default-features = false, features = ["randr", "image", "xtest"] }
+png = "=0.18.1"
+libc = "=0.2.190"
+pipewire = { version = "=0.10.1", features = ["v0_3_44"] }
+atspi = { version = "=0.30.0", default-features = false, features = ["connection", "proxies", "tokio"] }
+gtk4 = { version = "=0.11.5", default-features = false }
+
+[profile.release]
+panic = "abort"
+lto = "thin"
+strip = "symbols"

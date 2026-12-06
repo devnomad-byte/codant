@@ -1,0 +1,61 @@
+// S5 only. Exact released source/fixture bytes; only ROOT may evaluate these NEW groups.
+export const networkGetSourcePins = Object.freeze({
+  "packages/core/src/sandbox/network-access.ts":
+    "2974e3881d2770687ebf3956e6b98bd5ca4349b00ddf3511bb3d399b919b5ba4",
+  "packages/core/src/sandbox/network-policy.ts":
+    "ddbe687b417fc2e96fb8078f87f2712b4594f67ad74fee4efe6cccfcfb00473a",
+  "packages/core/src/sandbox/network-dns.ts":
+    "ec23428dfa47b7c2ba9be774153aa89a300cb22bc1c729df872d766a51fa62ef",
+  "packages/core/src/sandbox/network-proxy.ts":
+    "4c294500187b94b23a9c8ec3bfbdc28a2eec15985212bd14b9db2c59be6b0557",
+  "packages/core/src/sandbox/network-forward.ts":
+    "ee5d3ef4b415bf168fcfbb9a540b2caeb0555b5ef700249499275d88d6b7db12",
+  "packages/core/src/sandbox/proxy-resources.ts":
+    "8a5e7dbde8f988babe9773879b9507b7cd3fd70a65dfdd9148ce8f96eba7b3f9",
+  "packages/core/src/sandbox/sandbox-network.ts":
+    "4308a211d1b69282cd2f9911d9745f81249a6ffe563cfd89223856813877ac08",
+  "packages/core/src/sandbox/linux-network-artifact.ts":
+    "6aca0247e7111545222ece652b1e431cd617528852749d744128439c478453db",
+  "packages/core/src/sandbox/linux-network-source.ts":
+    "417cbac812b0d4e56aeeaf3d99217dfe01f57f323599ebe58e5f7f102b9ee4ee",
+  "packages/core/src/sandbox/network-get.ts":
+    "b871dfb4ee1d4669e28fa7f7c088fee177d660a1e5002876dc6e8556c881b5fa",
+  "packages/core/src/sandbox/network-get-body.ts":
+    "51a767ca05a6318d49c4b0b28ec3306cf1d82e7923048fd717637332f031781a",
+  "packages/core/src/sandbox/network-get-resources.ts":
+    "b38cd429ad96196ba38dd1d14bf18bbae937d913c38880e94a5ff41621b74a1a",
+  "packages/core/src/ant/web-fetch.ts":
+    "ebf34902cab800d2af679a94d8c79e71514fa5cc3f889871621b758c9c9f3244",
+  "packages/core/src/ant/exec-tools.ts":
+    "bc7fc2d5a8011bb748bbf5abdf0ed926c0e229fcbdec332a3b2eed83a7333c0d",
+  "packages/core/src/ant/safe-command.ts":
+    "b303a7f123457fe1d10f3a58b2db87c19e152c925daed0883d2ba5eade47072b",
+  "packages/core/src/ant/worker-tool-execution.ts":
+    "c8c1d905db989c2b35f8f96efeb37776bc72acded26b90fe6a7c20f36bd4c11f",
+  "packages/core/src/ant/web-fetch-action.ts":
+    "4e81ceb5c115633ab9cb6b9602a6ba9d13cc4be569efa29ae61344af3adda61a",
+  "packages/core/src/ant/permission.ts":
+    "cbd2ae51c1e0b3afe3252ca233c030e9739d2596f2f8e53c5636c61bb94657bd",
+  "packages/core/src/ant/tool-read.ts":
+    "bb01d95b634e96c090dd83faf22be162468ea7db2be345e85ce60ebc6ed6b03f",
+  "packages/core/src/ant/file-version.ts":
+    "053a457808fbacf3e86c656abe5a205e148508f10995c1cff4a390c0fe27d0c4",
+  "packages/core/src/ant/tool-step.ts":
+    "95a5c46b32a5fe10c046d056a421cf69a9dcc5876e7ee6e44d6b7f7e44db3e96",
+  "packages/core/src/ant/worker-read-only.ts":
+    "fa5164ae802609fee708fb6946fc675e47ab8666abe075afe0d4ca78f7b60a66",
+});
+export const networkGetFixturePins = Object.freeze({
+  "scripts/test/network-get-current.test.mjs":
+    "f156db0cde20bcfb874ab76a63d4fa455d65288635a3ed337025dc09feb4ca92",
+  "scripts/test/network-fetch-worker-current.test.mjs":
+    "06be2f18fc81f8224280034eaaf23462e40d50dcc5fa8307605cb89021259f2a",
+  "scripts/test/fixtures/network-get-current-ports.mjs":
+    "03be4e21e0df331cbe9e8d0ffabca3b5e8c22675f86515d58d1ec79a3ee681d3",
+  "scripts/test/fixtures/network-get-current-loader.mjs":
+    "e3b91ac5fcb2a2b1a7a0a305637234bbb24eb13dff09cee8c25b55b443a606f6",
+  "scripts/test/fixtures/network-transport-ports.mjs":
+    "ec7498d5a7c3bdb4f82dbe8759ba378b30056148008d02596d4c55d0a27bbe49",
+  "scripts/test/fixtures/network-policy-ports.mjs":
+    "6933bb1cef72393169e1c23abff6113f2f4de57cbfa5c3fc7d7e0e4b71b4d2fc",
+});

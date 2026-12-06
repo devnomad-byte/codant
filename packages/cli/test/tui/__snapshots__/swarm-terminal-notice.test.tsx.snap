@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DDD17 terminal notices distinguish execution end from goal acceptance > cancelled 1`] = `
+"▸ 执行已结束：81fc50c4-99be-4e83-b9b6-db36b0cd9a55
+查看：/ants 81fc50c4-99be-4e83-b9b6-db36b0cd9a55
+▸ 任务失败：81fc50c4-99be-4e83-b9b6-db36b0cd9a55
+查看：/ants 81fc50c4-99be-4e83-b9b6-db36b0cd9a55
+▸ 任务取消：81fc50c4-99be-4e83-b9b6-db36b0cd9a55
+查看：/ants 81fc50c4-99be-4e83-b9b6-db36b0cd9a55"
+`;
+
+exports[`DDD17 terminal notices distinguish execution end from goal acceptance > completed 1`] = `
+"▸ 执行已结束：81fc50c4-99be-4e83-b9b6-db36b0cd9a55
+查看：/ants 81fc50c4-99be-4e83-b9b6-db36b0cd9a55"
+`;
+
+exports[`DDD17 terminal notices distinguish execution end from goal acceptance > failed 1`] = `
+"▸ 执行已结束：81fc50c4-99be-4e83-b9b6-db36b0cd9a55
+查看：/ants 81fc50c4-99be-4e83-b9b6-db36b0cd9a55
+▸ 任务失败：81fc50c4-99be-4e83-b9b6-db36b0cd9a55
+查看：/ants 81fc50c4-99be-4e83-b9b6-db36b0cd9a55"
+`;

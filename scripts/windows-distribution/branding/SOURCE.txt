@@ -1,0 +1,16 @@
+Codant Windows Installer branding
+
+army-ant.png is the original ImageGen cartoon mascot made for Codant.
+
+dialog.svg, banner.svg and icon-*.svg are the editable layout sources.
+The PNG is embedded at render time with its full viewport.
+The small marching-ant motif in dialog.svg is original SVG artwork for Codant.
+
+dialog.bmp: 986x624, with the right two-thirds reserved for native WiX text.
+banner.bmp: 986x116, with the left title area kept white.
+codant.ico: 16, 24, 32, 48, 64, 128 and 256 pixel PNG images in an ICO container.
+PNG siblings are visual previews, not screenshots of the actual installer.
+
+Regenerate with the already installed sharp package:
+node generate.cjs "ABSOLUTE_PATH_TO_SHARP_PACKAGE"
+No dependency download or mutation of the original user image is performed.

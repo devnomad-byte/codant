@@ -1,0 +1,96 @@
+// Exact pre-.14 ConnectionProtocol class from S3h-before-protocol.json.
+// Its unchanged <=.13 constants, schemas and capability projection use actual production modules.
+// Loaded as source data in the closed S5a VM only; no transport or side effects.
+import { z } from "zod";
+import {
+  PROTOCOL_VERSION, ATTACH_PROTOCOL_VERSION, SHUTDOWN_PROTOCOL_VERSION, HISTORY_PROTOCOL_VERSION,
+  MEMORY_PROTOCOL_VERSION, SCHEDULER_PROTOCOL_VERSION, SKILLS_PROTOCOL_VERSION, MCP_PROTOCOL_VERSION,
+  SERVER_VERSION, initializeParamsSchema, initializeCeilingParamsSchema, capabilitiesForProtocol,
+} from "./protocol-initialization.js";
+import { DAILY_PROTOCOL_VERSION } from "./daily-protocol.js";
+import { EXEC_PROTOCOL_VERSION } from "./exec-protocol.js";
+import { IMAGE_PROTOCOL_VERSION } from "./session-input-protocol.js";
+import { NETWORK_PROTOCOL_VERSION } from "./network-protocol.js";
+import { HUNT_PROTOCOL_VERSION, HUNT_PLAN_FIELDS } from "./hunt-protocol.js";
+import { PERMISSION_CEILING_FIELDS } from "./permission-ceiling-protocol.js";
+
+export class ConnectionProtocol {
+  initialized = false;
+  version: string = PROTOCOL_VERSION;
+  #permissionCeilingEnabled = false;
+  get permissionCeilingEnabled(): boolean {
+    return this.#permissionCeilingEnabled;
+  }
+
+  constructor(
+    private readonly deps: {
+      instanceId: string;
+      available(): AvailableCapabilities;
+      connectApprovals(): void;
+      onInitialized(): void;
+      send(value: unknown): boolean;
+      fail(id: string, code: number, message: string): void;
+      failOperation(id: string, error: unknown): void;
+    },
+  ) {}
+
+  initialize(id: string, params: unknown): void {
+    const input = z
+      .union([initializeParamsSchema, initializeCeilingParamsSchema])
+      .safeParse(params);
+    if (!input.success) this.deps.fail(id, -32602, "Invalid params");
+    else if (this.initialized) this.deps.fail(id, -32003, "Already initialized");
+    else if (
+      ![
+        PROTOCOL_VERSION,
+        ATTACH_PROTOCOL_VERSION,
+        SHUTDOWN_PROTOCOL_VERSION,
+        HISTORY_PROTOCOL_VERSION,
+        MEMORY_PROTOCOL_VERSION,
+        SCHEDULER_PROTOCOL_VERSION,
+        SKILLS_PROTOCOL_VERSION,
+        MCP_PROTOCOL_VERSION,
+        EXEC_PROTOCOL_VERSION,
+        IMAGE_PROTOCOL_VERSION,
+        NETWORK_PROTOCOL_VERSION,
+        HUNT_PROTOCOL_VERSION,
+        DAILY_PROTOCOL_VERSION,
+      ].includes(input.data.protocolVersion)
+    )
+      this.deps.fail(id, -32001, "Unsupported protocol version");
+    else {
+      try {
+        this.deps.connectApprovals();
+      } catch (error) {
+        this.deps.failOperation(id, error);
+        return;
+      }
+      this.initialized = true;
+      this.version = input.data.protocolVersion;
+      this.deps.onInitialized();
+      const available = this.deps.available();
+      this.#permissionCeilingEnabled =
+        this.version === DAILY_PROTOCOL_VERSION &&
+        "requestPermissionCeiling" in input.data &&
+        input.data.requestPermissionCeiling === true &&
+        available.permissionCeiling === true;
+      this.deps.send({
+        jsonrpc: "2.0",
+        id,
+        result: {
+          protocolVersion: this.version,
+          serverVersion: SERVER_VERSION,
+          instanceId: this.deps.instanceId,
+          capabilities: capabilitiesForProtocol(this.version, available),
+          ...(this.#permissionCeilingEnabled
+            ? { permissionCeiling: PERMISSION_CEILING_FIELDS }
+            : {}),
+          ...([HUNT_PROTOCOL_VERSION, DAILY_PROTOCOL_VERSION].includes(this.version) &&
+          available.huntPlan === true
+            ? { huntPlan: HUNT_PLAN_FIELDS }
+            : {}),
+        },
+      });
+    }
+  }
+}

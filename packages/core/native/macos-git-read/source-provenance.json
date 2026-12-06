@@ -1,0 +1,13 @@
+{
+  "name": "codant-macos-git-read",
+  "version": "1.0.0",
+  "implementation": "Original Codant implementation",
+  "license": "Apache-2.0",
+  "dependencies": [],
+  "references": [
+    "https://raw.githubusercontent.com/chromium/chromium/main/sandbox/mac/seatbelt.cc",
+    "https://raw.githubusercontent.com/apple-oss-distributions/xnu/main/bsd/kern/kern_fork.c",
+    "https://raw.githubusercontent.com/apple-oss-distributions/xnu/main/bsd/kern/kern_exec.c"
+  ],
+  "reviewedAt": "2026-10-13"
+}

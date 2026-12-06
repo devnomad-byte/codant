@@ -1,0 +1,107 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders actual Ink authorization and unknown-close banners above busy work and approval without losing the draft > actual ASCII host actions 24x16 1`] = `
+"/computer stop
+/computer status
+Host access: turn
+This connection active~
+View: Fixture target w~
+Desktop input: Fixture~
+Clipboard read: Fixtur~
+codant | Workspace ~
+RAM model
+* Runni~ | Ctrl+C exit
+codant
+
+-----------------------
+> Pending draft
+Ctrl+N new line"
+`;
+
+exports[`renders actual Ink authorization and unknown-close banners above busy work and approval without losing the draft > actual host closure and approval 40x16 1`] = `
+"/computer stop · 宿主 关闭未知
+/computer status
+本连接 active · 到期 03:33:20Z
+观察: Fixture target window
+全桌面输入: Fixture target desktop
+全局剪贴板读: Fixture target clipboard
+审批标识未完整显示 · 1/2 PgUp/PgDn
+审批 00000000-0000-4000-8000-0000000000
+fixture → RAM only
+  本次批准
+  本会话自动
+▶ 拒绝
+  中止
+↑↓ 选择 · Enter 确认 · Esc 拒绝 · Ctrl+
+E 输入"
+`;
+
+exports[`renders actual Ink authorization and unknown-close banners above busy work and approval without losing the draft > actual host closure and approval 80x24 1`] = `
+"/computer stop · 宿主 关闭未知 · /computer status
+本连接 active · 到期 03:33:20Z
+观察: Fixture target window
+全桌面输入: Fixture target desktop
+全局剪贴板读: Fixture target clipboard
+待审批
+审批 00000000-0000-4000-8000-000000000090
+fixture → RAM only
+执行身份未提供（未知）
+
+
+
+
+
+
+
+
+
+  本次批准
+  本会话自动
+▶ 拒绝
+  中止
+↑↓ 选择 · Enter 确认 · Esc 拒绝 · Ctrl+E 输入"
+`;
+
+exports[`renders actual Ink authorization and unknown-close banners above busy work and approval without losing the draft > actual host status 40x16 1`] = `
+"/computer stop · 宿主 turn
+/computer status
+本连接 active · 到期 03:33:20Z
+观察: Fixture target window
+全桌面输入: Fixture target desktop
+全局剪贴板读: Fixture target clipboard
+码蚁 / codant · 工作区 RAM
+RAM model
+◐ Running fixture… · Ctrl+C 关闭客户端
+codant
+
+
+───────────────────────────────────────
+> 未发送草稿
+Ctrl+N 换行 · Ctrl+G 帮助 · /mode 权限"
+`;
+
+exports[`renders actual Ink authorization and unknown-close banners above busy work and approval without losing the draft > actual host status 80x24 1`] = `
+"/computer stop · 宿主 turn · /computer status
+本连接 active · 到期 03:33:20Z
+观察: Fixture target window
+全桌面输入: Fixture target desktop
+全局剪贴板读: Fixture target clipboard
+码蚁 / codant · 工作区 RAM
+RAM model
+◐ Running fixture task · 1s · Ctrl+C 退出客户端
+codant
+
+
+
+
+
+
+
+
+
+
+
+───────────────────────────────────────────────────────────────────────────────
+> 未发送草稿
+Ctrl+N 换行 · Ctrl+G 帮助 · /mode 权限 · Ctrl+P 粘贴模式 · Ctrl+R 探测"
+`;

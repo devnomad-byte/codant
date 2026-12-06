@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+
+minimumReleaseAge: 1440
+onlyBuiltDependencies: []
+overrides:
+  stream-json@3.7.0>stream-chain: 4.2.5

@@ -1,0 +1,17 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`WIKI-060 explicit image paste entry > shows actionable ASCII image input feedback and keeps the original draft 1`] = `
+"Usage: /image paste (Ctrl+V or Ctrl+Alt+V)
+/image [--detail auto|low|high|original] <WORKSPACE_IMAGE_PATH>
+/image remove [INDEX] | /image detail [INDEX] <auto|low|high|original>
+Indices start at 1. Without an index, remove drops the last image and detail applies to future
+images.
+Invalid image number. Use /image remove <INDEX> with a number starting at 1. Attachments kept.
+Invalid image number. Select an attached image using a number starting at 1. Attachments kept.
+Usage: /image paste. Review or remove the clipboard image before sending.
+New images will use detail=high.
+No image found on the clipboard. Use /image <WORKSPACE_IMAGE_PATH> to attach a file.
+Image not added: 原读取错误
+The pasted text remains in the draft.
+Up to 4 images per draft. Wait for pending captures or remove an image. Attachments kept."
+`;

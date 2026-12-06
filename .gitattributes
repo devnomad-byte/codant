@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+# Preserve CMD line endings in both Git checkouts and source archives.
+/scripts/windows-distribution/*.cmd -text !eol whitespace=cr-at-eol
+
+# Native sources, patches and licenses are pinned as raw bytes by the build manifests.
+# Preserve those bytes through Git without disabling textual diff or merge.
+/packages/core/native/** -text whitespace=cr-at-eol
+/third-party-licenses/windows-sandbox/** -text whitespace=cr-at-eol
+/third-party-licenses/linux-network/** -text whitespace=cr-at-eol
+# Unified patch context prefixes a preserved upstream tab with one space.
+/packages/core/native/**/*.patch -text whitespace=cr-at-eol,-space-before-tab

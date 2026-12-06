@@ -1,0 +1,35 @@
+# 2026-10-13; merge into the shared crate only for cfg(target_os = "macos").
+# Mature objc2 generated bindings: existing clipboard lock already uses objc2 0.6.5/framework 0.3.2.
+# Five checks: active upstream (0.3.2 2026-05-29); Zlib OR Apache-2.0 OR MIT;
+# no build script, SCK crate 20,675 bytes; defaults disabled (no AV/recording/Metal);
+# upstream security/advisories currently publishes none (not a full dependency audit);
+# direct OS bindings avoid a second Swift helper/runtime and handwritten Objective-C ABI.
+# https://docs.rs/crate/objc2-screen-capture-kit/0.3.2/source/Cargo.toml
+# https://github.com/madsmtm/objc2/security/advisories
+# https://developer.apple.com/videos/play/wwdc2023/10136/
+# macOS >=14.0; Xcode 16.4 SDK matches generated bindings, both Apple architectures.
+# includedWindows/includedDisplays require macOS15.2 and are deliberately not used by B1.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "=0.6.5"
+block2 = "=0.6.2"
+objc2-foundation = { version = "=0.3.2", default-features = false, features = ["std", "NSArray", "NSData", "NSDate", "NSError", "NSGeometry", "NSObjCRuntime", "NSObject", "NSRunLoop", "NSString", "NSThread"] }
+objc2-app-kit = { version = "=0.3.2", default-features = false, features = ["std", "NSAlert", "NSApplication", "NSBezierPath", "NSButton", "NSColor", "NSEvent", "NSGraphics", "NSImage", "NSImageRep", "NSResponder", "NSView", "NSWindow", "NSWorkspace", "NSRunningApplication", "NSPopUpButton", "NSControl", "NSMenu", "NSPasteboard", "libc", "objc2-core-foundation"] }
+objc2-core-foundation = { version = "=0.3.2", default-features = false, features = ["std", "CFCGTypes", "CFBase", "CFArray", "CFData", "CFDictionary", "CFNumber", "CFString", "objc2"] }
+objc2-core-graphics = { version = "=0.3.2", default-features = false, features = ["std", "CGBitmapContext", "CGColorSpace", "CGContext", "CGImage", "CGEvent", "CGEventSource", "CGEventTypes", "objc2"] }
+objc2-screen-capture-kit = { version = "=0.3.2", default-features = false, features = ["std", "SCContentSharingPicker", "SCShareableContent", "SCScreenshotManager", "SCStream", "block2", "objc2-core-foundation", "objc2-core-graphics"] }
+png = "=0.18.1"
+# AX B2: same maintained objc2 release family, 58,780-byte source crate; no build.rs.
+# Zlib OR Apache-2.0 OR MIT; default features disabled, only HIServices/AX/CF bindings.
+# Shares objc2/core-foundation/libc already required; no handwritten ABI or second runtime.
+# Same upstream advisory check above; no claim of full transitive security audit.
+# https://docs.rs/objc2-application-services/0.3.2/objc2_application_services/
+# Official .crate SHA256: 69282c2b5bc58fba07cb9de2113619532eb551e98efe3d8d695509ef45fbd53b
+objc2-application-services = { version = "=0.3.2", default-features = false, features = ["std", "HIServices", "AXUIElement", "AXError", "libc", "objc2"] }
+# Clipboard image B3: mature same-family 34,264-byte binding, no build.rs/new runtime;
+# Zlib OR Apache-2.0 OR MIT, existing CF/CG dependencies only, narrow features below.
+# ImageIO exposes dimensions/cache controls before decoding; NSImage alone does not bound decode.
+# Official .crate SHA256: 32b0446e98cf4a784cc7a0177715ff317eeaa8463841c616cfc78aa4f953c4ea
+# https://docs.rs/crate/objc2-image-io/0.3.2/source/Cargo.toml
+objc2-image-io = { version = "=0.3.2", default-features = false, features = ["std", "CGImageSource", "CGImageProperties", "objc2-core-graphics"] }
+# Keyboard shortcut lookup uses the stable four-function Carbon C ABI in keyboard.rs.
+# objc2-carbon 0.3.2 is an empty crate, so adding it would supply no bindings; no extra crate.

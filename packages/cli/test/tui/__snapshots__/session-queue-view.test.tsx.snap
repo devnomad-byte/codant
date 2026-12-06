@@ -1,0 +1,167 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`S5 queue renders original states and complete-body tail with bounded Ink frames and keeps approval priority > ASCII original operation details 1`] = `
+"Shared input queue | RAM-session
+ready | Version 8
+Activity stopping | Task task-A | Steering closed
+/queue mode queue|steer|interrupt-send
+b full text e edit c copy
+p pause s resume w withdraw o check
+u/d move m mark/before l last
+t requeue r first n next x cancel
+Input 00000000-0000-4000-8000-000000000001 | Revision 2 | Source cli
+Delivery paused | Task none | Physical none | Adoption none
+Mode interrupt-send | Permission ceiling confirm
+c: Copy with attachments as a new message, without the original target or init
+operation.
+Images 1 | Files 1 | Body 512 bytes
+Original submission 00000000-0000-4000-8000-000000000002
+Pending operation 00000000-0000-4000-8000-000000000003 | o check, no resend
+Target {"sessionId":"RAM-session","taskId":"task-A","agentId":"ant-A","generati
+on":3}
+Task receipt none
+
+> Enter a task or /help
+Up/Down scroll | Esc list"
+`;
+
+exports[`S5 queue renders original states and complete-body tail with bounded Ink frames and keeps approval priority > ASCII queue list with original preview 1`] = `
+"Shared input queue | RAM-session
+ready | Version 8
+Activity stopping | Task task-A | Steering closed
+/queue mode queue|steer|interrupt-send
+b full text e edit c copy
+p pause s resume w withdraw o check
+u/d move m mark/before l last
+t requeue r first n next x cancel
+Inputs (up to 20 per page) | 1/1
+> interrupt-send paused | 保留原输入，不自动重发 | none r2
+
+> Enter a task or /help
+g saved | Up/Dn | Enter | Esc"
+`;
+
+exports[`S5 queue renders original states and complete-body tail with bounded Ink frames and keeps approval priority > ASCII queue order rejection 1`] = `
+"Shared input queue | RAM-session
+ready | Version 8
+Activity stopping | Task task-A | Stee~
+Queue outcome unconfirmed. State kept.
+b full text e edit c copy
+p pause s resume w withdraw o check
+u/d move m mark/before l last
+t requeue r first n next x cancel
+Inputs (up to 20 per page) | 1/1
+> 保留原输入，不自动重发 | none r2
+
+> Enter a task or /help
+g saved | Up/Dn | Enter | Esc"
+`;
+
+exports[`S5 queue renders original states and complete-body tail with bounded Ink frames and keeps approval priority > ASCII unsupported connection 1`] = `
+"Shared input queue | Current connection
+This connection does not support the full shared queue
+No queue actions available.
+
+> Enter a task or /help
+Esc back"
+`;
+
+exports[`S5 queue renders original states and complete-body tail with bounded Ink frames and keeps approval priority > complete original body tail 1`] = `
+"共享输入队列 · RAM-session
+ready · 版本 8
+活动 stopping · Task task-A · 指导 关闭
+/queue mode queue|steer|interrupt-send 选择发送方式
+b全文 e编辑 c复制新稿
+p暂停 s恢复 w撤回 o查原操作
+u/d上下移 m标源/放前 l移尾
+t改普通队尾 r首页 n下一页 x取消
+原始长正文
+原始长正文
+原始长正文
+原始长正文
+原始长正文
+原始长正文
+原始长正文
+BODY_END
+图片 1 · image/png · auto · 8 base64字符（完整数据已保留）
+文件 1 · {"path":"original.txt"}
+意图 message · 操作 init
+
+> 输入任务草稿或 /help
+↑↓滚动 Esc列表"
+`;
+
+exports[`S5 queue renders original states and complete-body tail with bounded Ink frames and keeps approval priority > narrow ASCII queue frame 1`] = `
+"Shared input queue | RAM-session
+ready | Version 8
+Activity stopping | Task task-A | Stee~
+Unconfirmed. No automatic resend.
+b full text e edit c copy
+p pause s resume w withdraw o check
+u/d move m mark/before l last
+t requeue r first n next x cancel
+Inputs (up to 20 per page) | 1/1
+> A long original input name~ | none r2
+
+> Enter a task or /help
+g saved | Up/Dn | Enter | Esc"
+`;
+
+exports[`S5 queue renders original states and complete-body tail with bounded Ink frames and keeps approval priority > narrow queue frame 1`] = `
+"共享输入队列 · RAM-session
+ready · 版本 8
+活动 stopping · Task task-A · 指导 关闭
+/queue mode queue|steer|interrupt-send…
+b全文 e编辑 c复制新稿
+p暂停 s恢复 w撤回 o查原操作
+u/d上下移 m标源/放前 l移尾
+t改普通队尾 r首页 n下一页 x取消
+输入（本页最多20项） · 1/1
+> 保留原输入，不自动重发 · none r2
+
+> 输入任务草稿或 /help
+g已保存 · ↑↓选择 · Enter详情 · Esc返回"
+`;
+
+exports[`S5 queue renders original states and complete-body tail with bounded Ink frames and keeps approval priority > original queue list 1`] = `
+"共享输入队列 · RAM-session
+ready · 版本 8
+活动 stopping · Task task-A · 指导 关闭
+/queue mode queue|steer|interrupt-send 选择发送方式
+b全文 e编辑 c复制新稿
+p暂停 s恢复 w撤回 o查原操作
+u/d上下移 m标源/放前 l移尾
+t改普通队尾 r首页 n下一页 x取消
+输入（本页最多20项） · 1/1
+> interrupt-send paused · 保留原输入，不自动重发 · none r2
+
+> 输入任务草稿或 /help
+g已保存 · ↑↓选择 · Enter详情 · Esc返回"
+`;
+
+exports[`S5 queue renders original states and complete-body tail with bounded Ink frames and keeps approval priority > read-only saved list at 32 columns 1`] = `
+"Saved inputs | This workspace ~
+r first  p previous  n next
+Original inputs | 1/1
+> paused 保留原输入~ | none r2
+
+> Enter a task or /help
+Enter body | Up/Dn | Esc queue"
+`;
+
+exports[`S5 queue renders original states and complete-body tail with bounded Ink frames and keeps approval priority > read-only saved original body 1`] = `
+"Saved inputs | This workspace | Read only
+r first  p previous  n next
+Original session legacy-no-standard-history
+Input 00000000-0000-4000-8000-000000000001 r2
+Delivery paused | Task none
+Physical none | Adoption none
+Images 1 | File references 1
+docs/保留.md
+Original text
+原始草稿
+ORIGINAL_LINE
+
+> Enter a task or /help
+Up/Down scroll | Esc list"
+`;

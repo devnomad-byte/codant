@@ -1,0 +1,35 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DDD02 list closeout > snapshots the last visible entry in each narrow list > memory 1`] = `
+"蚁群记忆 · 当前项目 · 30/30
+已到目录末尾
+  [project] 记录21 中文👩‍💻长标题… · 强3
+  [project] 记录22 中文👩‍💻长标题… · 强3
+  [project] 记录23 中文👩‍💻长标题… · 强3
+  [project] 记录24 中文👩‍💻长标题… · 强3
+  [project] 记录25 中文👩‍💻长标题… · 强3
+  [project] 记录26 中文👩‍💻长标题… · 强3
+  [project] 记录27 中文👩‍💻长标题… · 强3
+  [project] 记录28 中文👩‍💻长标题… · 强3
+▶ [project] 记录29 中文👩‍💻长标题… · 强3
+
+> 输入任务草稿或 /help
+Esc返回·PgUp/PgDn翻页·↑↓选择·Enter详情"
+`;
+
+exports[`DDD02 list closeout > snapshots the last visible entry in each narrow list > sessions 1`] = `
+"历史会话 · 30/30
+  1970-01-01 · 记录20 中文👩‍💻长… · 21 条
+  1970-01-01 · 记录21 中文👩‍💻长… · 22 条
+  1970-01-01 · 记录22 中文👩‍💻长… · 23 条
+  1970-01-01 · 记录23 中文👩‍💻长… · 24 条
+  1970-01-01 · 记录24 中文👩‍💻长… · 25 条
+  1970-01-01 · 记录25 中文👩‍💻长… · 26 条
+  1970-01-01 · 记录26 中文👩‍💻长… · 27 条
+  1970-01-01 · 记录27 中文👩‍💻长… · 28 条
+  1970-01-01 · 记录28 中文👩‍💻长… · 29 条
+▶ 1970-01-01 · 记录29 中文👩‍💻长… · 30 条
+
+> 输入任务草稿或 /help
+↑↓ 选择 · Enter 恢复 · Esc 返回"
+`;

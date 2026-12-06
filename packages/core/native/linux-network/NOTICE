@@ -1,0 +1,7 @@
+Codant Linux network bridge
+Portions derived from OpenAI Codex, licensed under Apache License 2.0.
+Copyright OpenAI. The full license accompanies these sources in LICENSE.
+Upstream: https://github.com/openai/codex
+Exact local source SHA-256 and dependency versions: source-provenance.json.
+Changes: single fixed proxy, bounded relay, original-child reaping and FD ownership.
+This source delivery is not evidence of a compiled or executed native artifact.

@@ -1,0 +1,130 @@
+{
+  "name": "codant-linux-network",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "upstream": "https://github.com/openai/codex",
+  "sourceTree": "codex源码/codex-core",
+  "sources": [
+    {
+      "path": "codex-rs/linux-sandbox/src/proxy_routing.rs",
+      "sha256": "1a0778d74753db26c8479259094167e92af66dded558703672fb05b3c1959ec4"
+    },
+    {
+      "path": "codex-rs/linux-sandbox/src/proxy_lifecycle.rs",
+      "sha256": "e96a3251f333611d67d3a15f94f781765f86ed3465a123381083c24eee1bba49"
+    },
+    {
+      "path": "codex-rs/linux-sandbox/src/exec_util.rs",
+      "sha256": "5bff31899941a3d53b04013cd7f3c43559be88893a18ab060dbbfeb7b1aee623"
+    },
+    {
+      "path": "codex-rs/linux-sandbox/src/landlock.rs",
+      "sha256": "13c9db4d7634eb814c11a1b5c585c23a87cf4b362891413ffbf77f01e290344d"
+    },
+    {
+      "path": "codex-rs/linux-sandbox/src/linux_run_main.rs",
+      "sha256": "6ddf12c034dc8b4b65b11776ea1cc9f1a9320767ec389ad49256acf7011b4232"
+    },
+    {
+      "path": "codex-rs/linux-sandbox/src/bwrap.rs",
+      "sha256": "88dcc2e8e4849f43ca50a10862750842a24508c45b98f80311c51ec029edfc6c"
+    }
+  ],
+  "originalCargoLockSha256": "0d78c407aed74337e55daff96414011289dad5d0db1488c4fe014a6c9b2816f2",
+  "originalToolchainSha256": "029fd8fde748bb7dd75f20e21576e36f1f567bba8149af4602310086a2a0dc58",
+  "dependencyClosure": [
+    {
+      "name": "bitflags",
+      "version": "2.13.1"
+    },
+    {
+      "name": "errno",
+      "version": "0.3.14"
+    },
+    {
+      "name": "libc",
+      "version": "0.2.186"
+    },
+    {
+      "name": "linux-raw-sys",
+      "version": "0.12.1"
+    },
+    {
+      "name": "rustix",
+      "version": "1.1.4"
+    },
+    {
+      "name": "seccompiler",
+      "version": "0.5.0"
+    },
+    {
+      "name": "windows-link",
+      "version": "0.2.1"
+    },
+    {
+      "name": "windows-sys",
+      "version": "0.61.2"
+    }
+  ],
+  "compilationVerified": false,
+  "nativeExecutionVerified": false,
+  "productAdaptation": "DDD40: bounded original lifecycle protocol, namespace PID1 supervisor, immutable synthetic mount ownership; no recursive protected-create cleanup.",
+  "originalExtractedDependencyClosure": [
+    {
+      "name": "bitflags",
+      "version": "2.13.1"
+    },
+    {
+      "name": "errno",
+      "version": "0.3.14"
+    },
+    {
+      "name": "libc",
+      "version": "0.2.186"
+    },
+    {
+      "name": "linux-raw-sys",
+      "version": "0.12.1"
+    },
+    {
+      "name": "proc-macro2",
+      "version": "1.0.106"
+    },
+    {
+      "name": "quote",
+      "version": "1.0.45"
+    },
+    {
+      "name": "rustix",
+      "version": "1.1.4"
+    },
+    {
+      "name": "seccompiler",
+      "version": "0.5.0"
+    },
+    {
+      "name": "serde_core",
+      "version": "1.0.228"
+    },
+    {
+      "name": "serde_derive",
+      "version": "1.0.228"
+    },
+    {
+      "name": "syn",
+      "version": "2.0.117"
+    },
+    {
+      "name": "unicode-ident",
+      "version": "1.0.22"
+    },
+    {
+      "name": "windows-link",
+      "version": "0.2.1"
+    },
+    {
+      "name": "windows-sys",
+      "version": "0.61.2"
+    }
+  ]
+}

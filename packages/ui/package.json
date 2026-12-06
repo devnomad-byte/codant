@@ -1,0 +1,25 @@
+{
+  "name": "@codant/ui",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.22.1 <25"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --pretty false",
+    "lint": "eslint .",
+    "format": "prettier --write src test --no-error-on-unmatched-pattern"
+  },
+  "dependencies": {
+    "@codant/api": "workspace:*"
+  }
+}

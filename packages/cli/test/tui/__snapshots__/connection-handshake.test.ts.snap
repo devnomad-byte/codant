@@ -1,0 +1,26 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TUI handshake and recovery > initializes a fresh socket, uses consumed cursor and never resends on X > reconnecting 1`] = `
+"码蚁 / codant · 工作区 /fixture
+daemon 重连中…（第 1/5 次）"
+`;
+
+exports[`TUI handshake and recovery > initializes a fresh socket, uses consumed cursor and never resends on Y > reconnecting 1`] = `
+"码蚁 / codant · 工作区 /fixture
+daemon 重连中…（第 1/5 次）"
+`;
+
+exports[`TUI handshake and recovery > is not ready until initialize and subscription acknowledge; renders confirmed state > connecting 1`] = `
+"码蚁 / codant · 工作区 /fixture
+正在连接 daemon…"
+`;
+
+exports[`TUI handshake and recovery > is not ready until initialize and subscription acknowledge; renders confirmed state > ready 1`] = `
+"码蚁 / codant · 工作区 /fixture
+fixture/model · confirm"
+`;
+
+exports[`TUI handshake and recovery > stops after five cursor-too-old failures without skipping to the server watermark > disconnected 1`] = `
+"码蚁 / codant · 工作区 /fixture
+daemon 已断开 · /status"
+`;

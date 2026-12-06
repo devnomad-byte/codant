@@ -1,0 +1,14 @@
+pnpm-lock.yaml
+node_modules/
+**/dist/
+docs/
+PRD/
+DDD/
+AGENTS.md
+**/schema/*.json
+
+# Immutable native source input: bytes are pinned by linux-network-source.ts.
+/packages/core/native/linux-network/source-provenance.json
+
+# Fixed third-party source; its only patch is recorded beside the directory.
+/packages/core/native/windows-git-wasi/vendor/wasmtime-wasi-48.0.5/

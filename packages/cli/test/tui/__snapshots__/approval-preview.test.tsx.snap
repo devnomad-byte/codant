@@ -1,0 +1,97 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`keeps preview tail and choices reachable at 24 x 10 1`] = `
+"待审批 · 34/34 PgUp/Pg…
+审批 preview
+PREVIEW_END
+  本次批准
+  本会话自动
+▶ 拒绝
+  中止
+↑↓ 选择 · Enter 确认 ·
+Esc 拒绝 · Ctrl+E 输入"
+`;
+
+exports[`renders readable ASCII approval scope and preserves the default denial 1`] = `
+"Approval required
+Approval preview
+The original session changed. Approval was not sent. Ctrl+E opens the draft. Reconnect to continue.
+Remember only this exact command, workspace and directory across sessions. Revoke with /rules.
+Command echo \\u{4e2d}\\u{6587}
+Workspace C:\\\\fixture
+Physical workspace C:\\\\fixture
+Working directory C:\\\\fixture\\\\\\u{4e2d}\\u{6587}
+bash -> C:\\\\fixture\\\\\\u{4e2d}\\u{6587}
+Execution identity unavailable
+\\u{4e2d}
+\\\\u{4e2d}
+
+
+
+
+
+
+
+
+
+
+
+  Approve once
+  Approve for this session
+> Deny
+  Abort
+  Remember this exact command in this workspace
+Up/Down select | Enter confirm | Esc deny | Ctrl+E draft"
+`;
+
+exports[`renders the hosted search scope and keeps full settings reachable 1`] = `
+"待审批
+审批 preview
+托管联网搜索（厂商决定搜索词和次数） → anthropic · fixture/fixture-model
+执行身份未提供（未知）
+厂商可能使用本次模型上下文，自行决定是否搜索、搜索词和次数。
+本次批准仅此模型步；本会话自动将允许本会话后续同来源、同设置的模型步搜索。
+模型端点：https://api.anthropic.com/v1/messages
+完整搜索设置（省略的可选项不发送，由厂商处理）：[{"maxUses":3,"allowedDomains":
+["docs.example.com"]}]
+maxUses 是单模型请求的搜索次数上限；count 是搜索返回条数。
+
+
+
+
+
+
+
+
+  本次批准
+  本会话自动
+▶ 拒绝
+  中止
+↑↓ 选择 · Enter 确认 · Esc 拒绝 · Ctrl+E 输入"
+`;
+
+exports[`shows both preview fields in the normal approval frame 1`] = `
+"待审批
+审批 preview
+edit_file → source.ts
+执行身份未提供（未知）
+查找文本：old
+替换文本：new
+
+
+
+
+
+
+
+
+
+
+
+
+  本次批准
+  本会话自动
+▶ 拒绝
+  中止
+↑↓ 选择 · Enter 确认 · Esc 拒绝 · Ctrl+E 输入"
+`;

@@ -1,0 +1,93 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DDD30 keeps the original query for an invalid path or an unconfirmed refresh close > 80-column refresh awaiting original close 1`] = `
+"原始字节 HEAD→INDEX
+已载 0/0 · 旧快照；原查询关闭未确认。
+转换未执行 · Git逻辑未比较
+无文本行统计 · 二进制 0 · 未知 0 · 元数据 0
+记录
+本视图已确认无记录。
+
+> 输入任务草稿或 /help
+Esc返回·n续原页·r关闭刷新·i来源·1/2/3三面·↑↓/PgUp/Dn/Home/End·Enter详情"
+`;
+
+exports[`DDD30 refreshes the original path on an explicit reopen > 80-column refreshed original diff 1`] = `
+"原始字节 HEAD→INDEX
+已载 1/1 · 全部原页已确认；仅原始字节关系。
+转换未执行 · Git逻辑未比较
+已统计1项文本 +2/-1行 · 二进制 0 · 未知 0 · 元数据 0
+记录 · 1/1
+▶ changed · "text.txt" · +2 / -1 行 · s0
+
+> 输入任务草稿或 /help
+Esc返回·n续原页·r关闭刷新·i来源·1/2/3三面·↑↓/PgUp/Dn/Home/End·Enter详情"
+`;
+
+exports[`renders four honest partial/empty/text frames through the actual screen and Ink > narrow loaded text and unknown 1`] = `
+"原始字节 HEAD→INDEX
+已载 2/2 · 部分结果：inventory、git-bu…
+转换未执行 · Git逻辑未比较
+已统计1项文本 +2/-1行 · 二进制 0 · 未知
+ 1 · 元数据 0
+记录 · 1/2
+▶ partial · "unknown.txt"
+  changed · "text.tx… · +2 / -1 行 · s0
+
+> 输入任务草稿或 /help
+Esc n r i 123 ↑↓ ↵"
+`;
+
+exports[`renders four honest partial/empty/text frames through the actual screen and Ink > narrow unconfirmed empty untracked 1`] = `
+"原始字节 空文件→未跟踪
+已载 0/0 · 部分结果：inventory、git-bu…
+转换未执行 · Git逻辑未比较
+无文本行统计 · 二进制 0 · 未知 0 · 元数
+据 0
+记录
+清单未确认；记录是否存在未知。
+
+> 输入任务草稿或 /help
+Esc n r i 123 ↑↓ ↵"
+`;
+
+exports[`renders four honest partial/empty/text frames through the actual screen and Ink > wide confirmed empty 1`] = `
+"原始字节 空文件→未跟踪
+已载 0/0 · 全部原页已确认；仅原始字节关系。
+转换未执行 · Git逻辑未比较
+无文本行统计 · 二进制 0 · 未知 0 · 元数据 0
+记录
+本视图已确认无记录。
+
+> 输入任务草稿或 /help
+Esc 返回 · n 续原页 · r 关闭刷新 · i 来源 · 1/2/3 三面 · ↑↓/PgUp/Dn/Home/End · Enter 详情"
+`;
+
+exports[`renders four honest partial/empty/text frames through the actual screen and Ink > wide unknown row 1`] = `
+"原始字节 HEAD→INDEX
+已载 1/1 · 部分结果：inventory、git-budget
+转换未执行 · Git逻辑未比较
+文本增删行未知 · 二进制 0 · 未知 1 · 元数据 0
+记录 · 1/1
+▶ partial · "unknown.txt" · 行数未知 · git-budget · s0 部分
+
+> 输入任务草稿或 /help
+Esc 返回 · n 续原页 · r 关闭刷新 · i 来源 · 1/2/3 三面 · ↑↓/PgUp/Dn/Home/End · Enter 详情"
+`;
+
+exports[`shows the verified external ignore action in a narrow partial diff > 40-column external ignore authorization 1`] = `
+"原始字节 HEAD→INDEX
+已载 1/1 · 部分结果：inventory、source…
+转换未执行 · Git逻辑未比较
+文本增删行未知 · 二进制 0 · 未知 1 · 元
+数据 0
+Git 外部忽略文件未获读取授权。需要使用
+时，在用户 config.toml 的 [git] 节将文
+件绝对路径加入 metadata_read_files，再
+重启后台。
+记录 · 1/1
+▶ partial · "unknown.txt"
+
+> 输入任务草稿或 /help
+Esc n r i 123 ↑↓ ↵"
+`;

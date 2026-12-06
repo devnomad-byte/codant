@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders the title, selected ID and distinct scopes in the all-memory Ink view 1`] = `
+"蚁群记忆 · 全部项目与用户记忆 · ID mem-c000696b · 1/2
+已到目录末尾
+▶ [project] 青杉验收档案：状态报告格式约定 · 项目范围#5ecd0e…6921 · 强3
+  [feedback] 青杉验收档案：状态报告格式约定 · 用户范围 · 强3
+
+> 输入任务草稿或 /help
+Esc 返回 · PgUp/PgDn 翻页 · ↑↓ 选择 · Enter 详情 · d 删除 · r 刷新 · Home 从头"
+`;

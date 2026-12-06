@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`routes Ctrl+O and complete commands through real Root; preserves the draft and renders frozen sources > actual copy overlay 40x18 1`] = `
+"Copy sources | 1/2
+Clipboard backend accepted the copy.
+> #1 [Complete] assistant #1 | Answer ~
+  #draft [Fragment/draft] Latest non-c~
+
+Queue state unconfirmed
+> unsent draft
+Esc back | Enter copy | Up/Down select"
+`;
+
+exports[`routes Ctrl+O and complete commands through real Root; preserves the draft and renders frozen sources > actual copy overlay 120x50 1`] = `
+"Copy sources | 1/2
+Clipboard backend accepted the copy.
+> #1 [Complete] assistant #1 | Answer \`\`\`ts   print('😀'); \`\`\` Tail
+  #draft [Fragment/draft] Latest non-command draft | unsent draft
+
+Queue state unconfirmed
+> unsent draft
+Esc back | Enter copy | Up/Down select | h history"
+`;

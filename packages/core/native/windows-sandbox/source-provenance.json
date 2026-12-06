@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "upstream": "OpenAI Codex local source snapshot",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "product": "src/security.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-service/src/registered_runtime/metadata.rs",
+      "sha256": "cd51981c366a366530b9629597f472e49e75ea046f020dadbb3d6896ea5e98c5",
+      "changes": [
+        "Adapted the retained-handle DACL setter for fixed host-owned helpers. Codant supplies its verified sandbox SIDs and grants direct read and execute access."
+      ]
+    },
+    {
+      "product": "src/dpapi.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/dpapi.rs",
+      "sha256": "67ca8bbcae07d6fd45cebb9951532efd9a0ec47f8e598a56b3e57950a10cc8d4",
+      "changes": ["Test modules excluded from product crate; runtime code retained."]
+    },
+    {
+      "product": "src/no_reparse_dir.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/no_reparse_dir.rs",
+      "sha256": "1a2cc5fd9b50095886456b0cb1fd08d8f4064c15e933e94de8f104928fc7b5c7",
+      "changes": [
+        "Added no-reparse node open for protected files as well as directories; original retained handle primitive.",
+        "Protected .git/.codant/.agents creation uses the original parent HANDLE, OBJ_DONT_REPARSE, FILE_CREATE and synchronous nonalert IO with SYNCHRONIZE; an existing object is rejected.",
+        "Checker descendants and regular read leases use a single literal child relative to the original parent HANDLE, FILE_OPEN_REPARSE_POINT and synchronous nonalert IO. Case behavior comes from that original directory; successful child owners are registered before type queries. Existing absolute no-reparse opens retain OBJ_DONT_REPARSE.",
+        "Policy read roots use the original target HANDLE with an empty relative name and synchronous FILE_OPEN to acquire a separately owned read handle. Business descendants request no ACL mutation access; the fixed code tree retains its existing WRITE_DAC access.",
+        "Fresh host-only artifact children use a separate literal FILE_CREATE entry with a protected host/SYSTEM/Administrators descriptor supplied atomically to NtCreateFile; existing metadata-name rules and all prior descriptor-free opens retain their behavior.",
+        "Fresh exact checker input roots reuse the same atomic creator with only the installation-selected account RX and an original host WRITE_DAC handle. The host-only entry and all existing-name rules remain unchanged; retirement consumes original-handle ACL receipts and complete metadata forest proofs.",
+        "Windows setup pins existing ancestors without reparse traversal, creates missing ancestors exclusively, and uses an exclusive delete-on-close guard on the verified data root.",
+        "First-run command rules, the input queue and runtime logs use exclusive ordinary files under their verified private directories, with host ownership and protected DACLs. The broker validates the private log name and its layout before file creation.",
+        "A native business admission record uses a separate digest-only child name, exclusive relative creation and the same atomic host-owned descriptor. Its original handle keeps read sharing, data access and the right to retire only that record.",
+        "Adapted the direct local-drive mapping approach from Codex PR #47672 (Apache-2.0, commit 5f371ba) for both absolute open entry points. Filesystem components keep their original no-reparse checks. Fixed setup child names use the original parent handle."
+      ]
+    },
+    {
+      "product": "src/path_normalization.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/path_normalization.rs",
+      "sha256": "8a5d7a01f089bf9838898b3bd41e9e702077c8bd8b3c04e01d26f4d139e3c643",
+      "changes": [
+        "Original cfg(test) assertions use standard assert_eq instead of the unlinked pretty_assertions import; runtime code unchanged."
+      ]
+    },
+    {
+      "product": "src/proc_thread_attr.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/proc_thread_attr.rs",
+      "sha256": "2142600e8e4ff19d69c3e2fb064b91c313200d4e7cbffce4479b583c7cca87d6",
+      "changes": ["Test modules excluded from product crate; runtime code retained."]
+    },
+    {
+      "product": "src/framed_io.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/framed_io.rs",
+      "sha256": "2e910b54a06da02afce4e16b33025b7ee7037141f924cbb28d02372075f2bbf9",
+      "changes": ["1 MiB original frame budget and strict partial-header EOF."]
+    },
+    {
+      "product": "src/winutil.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/winutil.rs",
+      "sha256": "0938997e18c3ce477cbbb84d417fb6435c28d2818703360ce6923e8abc79bb10",
+      "changes": [
+        "Product-owned account group name.",
+        "Original cfg(test) assertions use standard assert_eq instead of the unlinked pretty_assertions import; runtime code unchanged."
+      ]
+    },
+    {
+      "product": "src/token.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/token.rs",
+      "sha256": "a45777c38cbc44db602845277ac3e6a9f8daf574b9b6c228ea47485a19b1022f",
+      "changes": [
+        "Production execution reuses the dedicated-account with_caps_and_user_from constructor: current capabilities, account, route, actual logon and Everyone restrict write checks. Root ACLs use the v2 sandbox group plus current capability; the group is not a restricting SID. Default object DACL retains upstream logon/Everyone/capabilities and excludes account/route. Ambient ACL grants are an explicit compatibility boundary.",
+        "Close the newly created token if default DACL or privilege initialization fails.",
+        "Only the runner requests READ_CONTROL/WRITE_DAC on its non-inherited token handle to preserve the existing host TOKEN_QUERY grant; other token opens retain their original access."
+      ]
+    },
+    {
+      "product": "src/token_user.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/token_user.rs",
+      "sha256": "2fa654b338c4f8da1dc585d6d86324177c84891ed0623639678f846b11f6cb9f",
+      "changes": ["Product-owned account group name; test modules excluded."]
+    },
+    {
+      "product": "src/acl_read.inc.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/acl.rs",
+      "sha256": "e476e331e9420e8e3a5b4f2a5adb695b799d1c72c1ab07babdcacf8bc7bc3173",
+      "changes": [
+        "Mechanically split original module at function boundaries; test module excluded."
+      ]
+    },
+    {
+      "product": "src/acl_allow.inc.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/acl.rs",
+      "sha256": "e476e331e9420e8e3a5b4f2a5adb695b799d1c72c1ab07babdcacf8bc7bc3173",
+      "changes": [
+        "Mechanically split original module at function boundaries; test module excluded.",
+        "Effective deny-present checks require a single same-SID ACE to cover the complete canonical read or write mask; grant's conservative any-deny gate is unchanged."
+      ]
+    },
+    {
+      "product": "src/acl_deny.inc.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/acl.rs",
+      "sha256": "e476e331e9420e8e3a5b4f2a5adb695b799d1c72c1ab07babdcacf8bc7bc3173",
+      "changes": [
+        "Mechanically split original module at function boundaries; test module excluded.",
+        "Per-execution revocation moved to product-owned acl_revoke.inc.rs: remove only explicit standard allow/deny ACEs for that capability while preserving all other entries. REVOKE_ACCESS alone does not remove denied ACEs."
+      ]
+    },
+    {
+      "product": "src/tcp_attribution.rs",
+      "upstream": "codex源码/codex-core/codex-rs/network-proxy/src/windows_tcp_attribution.rs",
+      "sha256": "6852a8d8110c0070aaa681dcd2cda24085fd147fc53d6261062a1dfa395c6252",
+      "changes": [
+        "Original reverse four-tuple PID/restricted-SID attribution; 16 MiB API buffer budget; tests excluded."
+      ]
+    },
+    {
+      "product": "src/wfp.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/wfp.rs",
+      "sha256": "b4c146f0120502236deb72e20806d2c30c5dd0c9801c8dfe4b37ed267748b144",
+      "changes": [
+        "Original engine/transaction/ALE account-SD primitives; Codant persistent namespace, exact allow-complement blocks and readback; no runtime policy repair."
+      ]
+    },
+    {
+      "product": "src/pipe.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/elevated/runner_pipe.rs",
+      "sha256": "7872bcfec37b98786ed97765f81b2a826ecb38baa2dc21f6da240ae57730763d",
+      "changes": [
+        "Two independent pipe file objects with paired random names; fixed directional client masks, both peer PID checks and shared bounded connect; original host uses duplex access only to switch NOWAIT to WAIT."
+      ]
+    },
+    {
+      "product": "src/process.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/process.rs",
+      "sha256": "50b7d41292d1a77a347828048a5338871da789e2deba92f37520be03f21fefdb",
+      "changes": [
+        "Original suspended/handle-list/atomic Job target launch; dedicated runner logon and protected original host-owned process DACL.",
+        "Register both original runner handles immediately after successful logon creation, before Job assignment, protection or resume; failure retirement observes that same process even if Job assignment failed."
+      ]
+    },
+    {
+      "product": "src/job.rs",
+      "upstream": "codex源码/codex-core/codex-rs/utils/pty/src/win/job.rs",
+      "sha256": "112293607f90d6614ffab4c5499a0bbeff743e3b1e4885739ccff41c47d48d43",
+      "changes": [
+        "Only kill-on-close, no breakaway/preserve branch; original accounting confirms zero descendants.",
+        "Register the created Job before limit configuration; the original broker retirement consumes its same handle and accounting under one absolute closure deadline."
+      ]
+    },
+    {
+      "product": "src/desktop.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/desktop.rs",
+      "sha256": "92c8892beeb52db36b80bf730ad68add25bdce12a93ec2e000068f47e6fe808d",
+      "changes": [
+        "Per-execution original host desktop with explicit account/capability grants; no shared desktop fallback.",
+        "Register each original broker desktop before post-creation checks so failed preparation cannot lose the owned object."
+      ]
+    },
+    {
+      "product": "src/setup.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/setup.rs",
+      "sha256": "64ab64e7537800cdd0e622c7593efd98e8776a81a54c050289e825f931995c27",
+      "changes": [
+        "Explicit setup only: verify and reuse a ready system installation, refresh only original host-owned helper RX without elevation, and reserve ShellExecuteExW runas for missing system initialization; protected original root and append-only setup facts, no cleanup/removal.",
+        "Fixed stage exit statuses and allowlisted setup result distinguish UAC cancellation/preflight from partial or unconfirmed system changes; no raw error output, retry or rollback."
+      ]
+    },
+    {
+      "product": "src/acl_lock.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/setup_mutex.rs",
+      "sha256": "b1b056fa91c24107b4705ea1958b20854eaa974681e6c188c1937c17d047ad71",
+      "changes": [
+        "Host-SID-scoped Global mutex serializes only ACL apply/close transactions. Abandoned/wait/release/close failures remain unconfirmed; no lock is held during target execution."
+      ]
+    },
+    {
+      "product": "src/acl_policy.inc.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/acl.rs",
+      "sha256": "e476e331e9420e8e3a5b4f2a5adb695b799d1c72c1ab07babdcacf8bc7bc3173",
+      "changes": [
+        "Policy grant, deny and per-capability revoke use GetSecurityInfo/SetSecurityInfo on the same registered no-reparse handle; preserve existing non-capability ACEs and file/directory inheritance semantics. Code and registry conflicts are checked before mutation.",
+        "Confirmed checker operations record the actual input ACL, planned SetEntriesInAcl/DeleteAce payload and setter state. The complete original read tree proves ordered direct and physical-parent inheritance changes using Windows private-descriptor calculation; ordinary operations preserve the original helper path."
+      ]
+    }
+  ],
+  "lock": {
+    "upstream": "codex源码/codex-core/codex-rs/Cargo.lock",
+    "sha256": "0d78c407aed74337e55daff96414011289dad5d0db1488c4fe014a6c9b2816f2",
+    "registryPackages": 48,
+    "resolution": "Cargo 1.95.0 resolved the product dependency graph offline from the reviewed snapshot; unused feature dependencies were pruned. All retained versions, registry sources and checksums are unchanged."
+  },
+  "validation": {
+    "nativeBuild": "Actual build attempts and results are recorded in DDD40; source inventory alone is not build evidence",
+    "nativeIsolation": "not-run; external disposable environment required"
+  },
+  "productAdaptations": [
+    "Native compile fixes retain broker dispatch via Option::map function reference and enable the windows-sys 0.52 Registry binding required by ShellExecuteExW/SHELLEXECUTEINFOW; no registry operation or permission expansion is added.",
+    "Prepare captures capability and native owner without changing original workspace metadata. Only original host authorization Commit applies roots before target resume.",
+    "Original cmd.exe command language and explicit cwd are retained. Broker/runner/target jobs, control EOF and output/input completion remain separate original resources.",
+    "Installed helper path, ancestors, manifest and binaries require read-only host DACL integrity verification before any broker starts; source hashes do not replace installed DACL trust.",
+    "Broker and runner preserve their inherited error mode while requesting process-local critical-error/WER failure return, so unattended loading failures retain their real exit codes without a modal host dialog.",
+    "Broker waits within its original ten-second deadline for both the original runner exit and actual original Job zero; neither process exit alone nor a termination request is accepted as tree closure.",
+    "Runner grants the host only TOKEN_QUERY on the actual suspended target primary token before resume; local DACL-update rights are never granted to the host, and failures retain original Job closure.",
+    "The verified dedicated runner bootstraps USER32 dynamically using a temporary exact logon-only station lease, then creates its fresh noninteractive logon station. Broker holds, takes ownership and seals the new station/desktop, revokes the host-station lease, and only then enables the original Commit gate. Targets use only the isolated desktop; both original Jobs, target token restrictions and exact stdio inheritance remain. Preparation has one shared absolute deadline; object closure follows original tree and IO closure.",
+    "Version 2 installation uses fresh dedicated standard accounts and a verified exact-membership local group so prior v1 account write ACEs are not reactivated. Only explicit setup provisions v2; v1 accounts, credentials, network rules, ACLs and historical records are retained. Writes grant the group and current execution capability, never a reusable account write ACE.",
+    "The original broker owns partial desktop/bootstrap, runner, Job, pipe, Policy and NativeControl resources throughout success and failure retirement. One absolute ten-second closure deadline governs original process/Job observation, original control joins, first handle closes and ACL revocation; unconfirmed owners remain in the live broker, without a settled receipt.",
+    "Only physically confirmed failed execution emits native_execution_failed followed by private failure-settled active zero and still exits unsuccessfully. Host consumers preserve business failure, original undelivered-input facts and sticky protocol/IO failures; Windows Git does not opt into this native-only receipt.",
+    "Fixed checker-runtime code is prepared before Host issuance: complete manifest bytes, physical identities, membership and internal link closure are retained with every code node DACL-protected. Only the existing three installed accounts receive exact RX; no account, network, default policy or automatic setup is added.",
+    "Each Hunt and each actual checker holds the same physical code generation through independent shared LockFileEx leases. A host-SID KnownFolder registry prevents overlapping Policy mutations across brokers/data roots without serializing ordinary execution; preparation uses only a short exclusive phase and same-handle lock downgrade.",
+    "The real runner duplicates its actual restricted primary token into a non-inherited TOKEN_QUERY impersonation token. Bounded descriptor batches and AccessCheck(MAXIMUM_ALLOWED) prove required RX and individually absent mutation rights before Prepared, including initial no-target proof for all installed roles. Commit checks the original tree seal again.",
+    "Once code-ready is issued, unexpected EOF or invalid control retains the original native owner; legitimate code-close follows original Host/check/Job/IO/report completion and confirmed first unlock/close. Host cancellation never releases a lease while its original Host is still opening. Generic Node/custom executables and all business metadata remain under their original strict policy.",
+    "Read-only execution preserves absent .git/.codant/.agents instead of creating directories; canonical workspace/temp overlap is rejected before any ACL grant. Writable execution retains its original absent-name creation and cap deny. Existing entity protection, token and scope defaults are unchanged; no claim of full ambient-ACL isolation.",
+    "Prepare binds the original request and actual account/group, retains every admitted existing permission target by volume and 128-bit FileID, and merges all original roles without losing alias handles. Commit consumes the same data namespace and handles without rediscovery. Missing protected children are FILE_CREATE-only relative to the original workspace handle; each created handle is registered before further validation and remains in the original first-close owner on partial failure.",
+    "Business permission occupancy is durably registered in the existing host-private control namespace before original read capture. Original root and ancestor FullIDs, path roles and request/account bindings are checked under the short ACL mutex; compatible exact no-op readers remain parallel, while overlapping mutations and unknown records fail closed. The actual ACL helpers share the same no-op predicates and check the original record before each mutation. Only original broker retirement after business resources, control IO, runner and Job first closes may retire its own original record handle; abandoned records and audit history are never removed by age or PID.",
+    "CodeNode directory membership uses bounded FileIdExtdDirectoryRestartInfo/Info enumeration on the original retained directory handle, with unchanged complete before/after stamps and UTF16 code-unit ordering. A private listing-handle type is created only by FILE_OPEN with FILE_DIRECTORY_FILE, FILE_SYNCHRONOUS_IO_NONALERT and SYNCHRONIZE; the reader accepts only that synchronous original type, preventing an asynchronous directory query from outliving its page buffer. It never reopens the diagnostic pathname or publishes partial membership after an enumeration failure. Only actual directory-listing opens request FILE_LIST_DIRECTORY; original private-handle validation, account/DACL defaults and original node first-close ownership remain.",
+    "Synchronous CodeNode directories retain full original stamps plus actual legacy volume32/file-index64 and Node24.18 Windows BigIntStats nine-field projections. Directory size projects to zero, mode honors the readonly attribute, and nlink is read from the original standard information. Snapshot commits only after version/complete SD/version agreement; checks never refresh the original baseline. Regular single-link file validation and time projection semantics, metadata-only pins, original handle closure and the existing CodeDomain digest format remain unchanged.",
+    "Current-user SID lookup opens the process token with TOKEN_QUERY only and owns that handle through OwnedHandle. Host setup reports bounded root, identity, root-handle and credential-metadata preflight causes; elevated helper request rejection is distinguished from host preflight. No raw credential/error output, account privilege expansion or automatic retry is added."
+  ],
+  "references": [
+    "https://learn.microsoft.com/en-us/archive/msdn-magazine/2008/november/access-control-understanding-windows-file-and-registry-permissions",
+    "https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw",
+    "https://learn.microsoft.com/en-us/windows/win32/winstation/window-station-security-and-access-rights",
+    "https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-seterrormode",
+    "https://learn.microsoft.com/en-us/windows/console/creation-of-a-console",
+    "https://learn.microsoft.com/en-us/windows/console/getconsoleprocesslist",
+    "https://learn.microsoft.com/en-us/windows/console/freeconsole",
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-openprocesstoken",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createwindowstationw",
+    "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-createrestrictedtoken",
+    "https://learn.microsoft.com/en-us/windows/win32/api/jobapi/nf-jobapi-isprocessinjob",
+    "https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-duplicatehandle",
+    "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-accesscheck",
+    "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-duplicatetokenex",
+    "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-lockfileex",
+    "https://learn.microsoft.com/en-us/windows/win32/api/aclapi/nf-aclapi-setsecurityinfo",
+    "https://learn.microsoft.com/en-us/windows/win32/secauthz/automatic-propagation-of-inheritable-aces",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntcreatefile",
+    "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileinformationbyhandle",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_disposition_info",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getfileinformationbyhandleex",
+    "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/ns-ntifs-file_id_extd_dir_information",
+    "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fsa/fa8194e0-53ec-413b-8315-e8fa85396fd8",
+    "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfileinformationbyhandle",
+    "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/ns-fileapi-by_handle_file_information",
+    "https://raw.githubusercontent.com/nodejs/node/v24.18.0/deps/uv/src/win/fs.c",
+    "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-gettokeninformation",
+    "https://github.com/openai/codex/pull/47672",
+    "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-querydosdevicew",
+    "https://learn.microsoft.com/en-us/windows/win32/fileio/defining-an-ms-dos-device-name",
+    "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-impersonateself",
+    "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-adjusttokenprivileges"
+  ]
+}

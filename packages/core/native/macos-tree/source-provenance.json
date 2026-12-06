@@ -1,0 +1,25 @@
+{
+  "name": "codant-macos-tree",
+  "version": "1.0.0",
+  "implementation": "Original Codant implementation; platform interfaces only",
+  "license": "Apache-2.0",
+  "dependencies": [],
+  "minimumSdk": "macOS 27",
+  "runtime": {
+    "endpointSecurity": "Apple-authorized descendants client; macOS 27 or newer",
+    "signatureIdentifier": "org.codant.macos-tree",
+    "privateInterface": "proc_signal_with_audittoken from the fixed system libproc",
+    "authorization": "Static signature inspection is not runtime authorization"
+  },
+  "references": [
+    "https://developer.apple.com/documentation/endpointsecurity/es_new_descendants_client(_:_:)",
+    "https://developer.apple.com/documentation/endpointsecurity/es_sync_client(_:_:)",
+    "https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.endpoint-security.client",
+    "https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/RequirementLang/RequirementLang.html",
+    "https://developer.apple.com/documentation/xcode/creating-distribution-signed-code-for-the-mac",
+    "https://developer.apple.com/documentation/xcode/signing-a-daemon-with-a-restricted-entitlement",
+    "https://github.com/apple-oss-distributions/xnu/blob/xnu-12377.1.9/libsyscall/wrappers/libproc/libproc.h",
+    "https://github.com/hspak/flamez/blob/main/src/macos_es_shim.c"
+  ],
+  "reviewedAt": "2026-10-13"
+}

@@ -1,0 +1,31 @@
+Codant Windows Git WASI host
+Copyright 2026 Codant contributors
+
+The Codant Rust host is licensed under Apache-2.0 (LICENSE). Its fixed
+Git guest and Git-specific compatibility sources remain GPL-2.0
+(guest/licenses/GIT-COPYING). This notice does not relicense Git or its
+linked libiconv/libcharset, zlib, WASI libc or compiler runtime.
+
+The guest original Git/libiconv/zlib source archives, original license
+texts, applied port source and build recipes accompany the packaged
+module under sources/. Original source checksums and pinned SDK
+provenance are recorded in guest/sources.json and source-provenance.json.
+WASI SDK 34's binary archive omits license texts; licenses/ preserves the
+original wasi-libc and compiler-rt notices at the exact SDK commits.
+The build may embed the fixed guest's compiled module into the host
+artifact; that guest representation retains Git's license and source
+requirements. This embedding does not grant an Apache license for Git.
+
+The Rust host uses Bytecode Alliance Wasmtime 48.0.5 and locked
+Cranelift/Pulley dependencies (Apache-2.0 with LLVM exception). The local
+wasmtime-wasi adaptations and their original source/hash are documented
+in vendor/wasmtime-wasi-48.0.5.provenance.json; original licenses remain.
+The release bundle includes dependency-licenses.json and complete
+THIRD_PARTY_LICENSES.txt for the actual selected host dependency graph.
+Missing published crate root licenses are supplied from the exact crate
+VCS commit and recorded with their original URL and hash in licenses/.
+
+Reused OpenAI Codex Windows process/Job primitives retain Apache-2.0
+and are identified by their original file/hash in source-provenance.json.
+Compiling or packaging does not constitute execution or isolation
+acceptance; validation evidence belongs to DDD40.

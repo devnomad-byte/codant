@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "codant-windows-git-wasi",
+  "version": "1.0.0",
+  "hostLicense": "Apache-2.0",
+  "sourceLayout": "sources/port/windows-git-wasi plus sources/port/windows-sandbox; sibling directory layout preserves original Rust path references.",
+  "sharedSource": [
+    {
+      "product": "windows-sandbox/src/job.rs",
+      "upstream": "codex源码/codex-core/codex-rs/utils/pty/src/win/job.rs",
+      "upstreamSha256": "112293607f90d6614ffab4c5499a0bbeff743e3b1e4885739ccff41c47d48d43",
+      "license": "Apache-2.0",
+      "changes": [
+        "Only kill-on-close, no breakaway/preserve branch; original accounting confirms zero descendants.",
+        "Register the Job owner before configuring limits; Git keeps the owned create wrapper."
+      ],
+      "productSha256": "659c083d21fb6b108aaeb98a07e33bff892f64b70ac3cdb1fc103499a857a1bd"
+    },
+    {
+      "product": "windows-sandbox/src/proc_thread_attr.rs",
+      "upstream": "codex源码/codex-core/codex-rs/windows-sandbox-rs/src/proc_thread_attr.rs",
+      "upstreamSha256": "2142600e8e4ff19d69c3e2fb064b91c313200d4e7cbffce4479b583c7cca87d6",
+      "license": "Apache-2.0",
+      "changes": ["Test modules excluded from product crate; runtime code retained."],
+      "productSha256": "759a7e8ee2ec430c33886c46dc50657a33dd794cb7a933365747333993f54790"
+    }
+  ],
+  "wasmtime": {
+    "version": "48.0.5",
+    "officialSource": "https://github.com/bytecodealliance/wasmtime/tree/v48.0.5",
+    "vcsCommit": "563544c6296610b1b3fbbe2e4643f9999899ec66",
+    "vendoredAdaptation": "vendor/wasmtime-wasi-48.0.5.provenance.json",
+    "license": "Apache-2.0 WITH LLVM-exception"
+  },
+  "guest": {
+    "license": "GPL-2.0",
+    "sources": [
+      {
+        "name": "git-2.55.0",
+        "archive": "git-2.55.0.tar.xz",
+        "url": "https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.55.0.tar.xz",
+        "sha256": "457fdb04dc8728e007d4688695e6912e6f680727920f2a40bf11eacc17505357"
+      },
+      {
+        "name": "zlib-1.3.2",
+        "archive": "zlib-1.3.2.tar.gz",
+        "url": "https://zlib.net/zlib-1.3.2.tar.gz",
+        "sha256": "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16"
+      },
+      {
+        "name": "libiconv-1.19",
+        "archive": "libiconv-1.19.tar.gz",
+        "url": "https://ftp.gnu.org/gnu/libiconv/libiconv-1.19.tar.gz",
+        "sha256": "88dd96a8c0464eca144fc791ae60cd31cd8ee78321e67397e25fc095c4a19aa6"
+      }
+    ],
+    "portSources": "guest/",
+    "appliedPatchInventory": "guest/patches.json",
+    "originalTexts": "guest/licenses/",
+    "pinnedModuleSha256": "71f1fb28af21ec24e046d7833244d2fd9d67a876dc96d7fc6b132f6bca9d5439",
+    "pinnedModuleBytes": 3716273,
+    "module": "git.wasm",
+    "compiledRepresentation": "build.rs embeds the AOT representation of the exact fixed git.wasm. The representation remains part of the GPL guest; original Git sources/port/build recipes and licenses accompany it."
+  },
+  "toolchain": {
+    "rust": "1.95.0",
+    "wasiSdk": {
+      "name": "wasi-sdk-34.0-x86_64-windows",
+      "url": "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-34/wasi-sdk-34.0-x86_64-windows.tar.gz",
+      "sha256": "cccb5c323a9b34f0349a9b09e8804a0a7632c68c3310f4b5f437ed57d7e71d8f"
+    },
+    "wasiSdkCommit": "5a0bf653a1a06e1c18867567c5937006d3394a69",
+    "wasiLibcCommit": "2e6fb9d8ee0cdf9e431fbcabe8af3115de000a13",
+    "llvmCommit": "895aa2c896ada719451be2e3673c83da8ddf1141",
+    "runtimeLicenses": "licenses/sources.json",
+    "licenseProvenance": "Official complete SDK archive has no license/notice files. Original wasi-libc and compiler-rt notices are copied from the exact SDK VERSION and tagged submodule commits."
+  },
+  "build": {
+    "inputs": "CODANT_WINDOWS_GIT_INPUTS directory must contain git.wasm and each guest original archive. All raw checksums are verified before compilation.",
+    "wasmEnvironment": "CODANT_WINDOWS_GIT_WASM is set to the verified fixed module.",
+    "sourcePin": "SHA-256 of JSON.stringify(sorted [source-layout path, raw-byte SHA-256] pairs). Inventory includes build.rs, engine-config.rs, Cargo.lock, all host/vendor/guest/license files and both actual sibling Rust modules.",
+    "compileOnly": "Build scripts compile/package; they never execute the helper, guest, Git or source recipes.",
+    "sourceMutations": "No silent downloaded source replacement; source inventory is verified before and after build and each packaged read."
+  },
+  "validation": {
+    "nativeExecution": "not-run; no helper/guest launch by the packaging stage",
+    "publication": "not-published; building and packaging are not release acceptance"
+  }
+}

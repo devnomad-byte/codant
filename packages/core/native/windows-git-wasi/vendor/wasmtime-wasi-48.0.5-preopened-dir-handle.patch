@@ -1,0 +1,48 @@
+--- a/src/ctx.rs
++++ b/src/ctx.rs
+@@ -316,6 +316,45 @@
+         Ok(self)
+     }
+ 
++    /// Registers an already-open directory without reopening its host path.
++    ///
++    /// The caller must authorize this exact directory handle before passing it
++    /// here. This method takes ownership of the handle; paths beneath it retain
++    /// the same capability checks and [`FsPerms`] as [`Self::preopened_dir`].
++    ///
++    /// On Windows, the caller must open the directory with read access and
++    /// `FILE_FLAG_BACKUP_SEMANTICS`, without `FILE_SHARE_DELETE`. The latter is
++    /// required because the Windows capability implementation uses the pinned
++    /// directory's path for some operations and relies on preventing its rename
++    /// or deletion. A handle opened with sharing that permits deletion is not
++    /// suitable. This method does not reopen the handle to change its sharing.
++    ///
++    /// Returns an error if inspecting the handle fails or it is not a directory.
++    pub fn preopened_dir_handle(
++        &mut self,
++        dir: std::fs::File,
++        guest_path: impl AsRef<str>,
++        perms: FsPerms,
++    ) -> Result<&mut Self> {
++        if !dir.metadata()?.is_dir() {
++            return Err(std::io::Error::from(std::io::ErrorKind::NotADirectory).into());
++        }
++        let open_mode = match perms {
++            FsPerms::ReadOnly => OpenMode::READ,
++            FsPerms::ReadWrite => OpenMode::READ | OpenMode::WRITE,
++        };
++        self.filesystem.preopens.push((
++            Dir::new(
++                dir,
++                perms,
++                open_mode,
++                self.filesystem.allow_blocking_current_thread,
++            ),
++            guest_path.as_ref().to_owned(),
++        ));
++        Ok(self)
++    }
++
+     /// Set the generator for the `wasi:random/random` number generator to the
+     /// custom generator specified.
+     ///

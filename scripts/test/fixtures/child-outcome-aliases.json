@@ -1,0 +1,137 @@
+{
+  "ant": {
+    "constrainPermissionMode": ["packages/core/src/ant/permission.ts", "constrainPermissionMode"],
+    "SessionManager": ["packages/core/src/ant/session.ts", "SessionManager"],
+    "ToolReadOwner": ["packages/core/src/ant/tool-read.ts", "ToolReadOwner"],
+    "WriteScopeRegistry": ["packages/core/src/ant/write-scope.ts", "WriteScopeRegistry"],
+    "DEFAULT_SCHEDULER_CONFIG": ["packages/core/src/ant/scheduler.ts", "DEFAULT_SCHEDULER_CONFIG"],
+    "CIRCUIT_ALARM_THRESHOLD": ["packages/core/src/ant/scheduler.ts", "CIRCUIT_ALARM_THRESHOLD"],
+    "THRESHOLD_MAX": ["packages/core/src/ant/scheduler.ts", "THRESHOLD_MAX"],
+    "createWriteDomain": ["packages/core/src/ant/write-domain.ts", "createWriteDomain"],
+    "schedule": ["packages/core/src/ant/scheduler.ts", "schedule"],
+    "stimulusOf": ["packages/core/src/ant/scheduler.ts", "stimulusOf"],
+    "HuntRetainedArtifactLoader": [
+      "packages/core/src/ant/hunt-retained-artifact-loader.ts",
+      "HuntRetainedArtifactLoader"
+    ],
+    "workerRequestMinimum": ["packages/core/src/ant/worker-task.ts", "workerRequestMinimum"],
+    "buildChangeDiff": ["packages/core/src/ant/review-diff.ts", "buildChangeDiff"],
+    "filterReviewForWorker": ["packages/core/src/ant/soldier.ts", "filterReviewForWorker"],
+    "reviewDiff": ["packages/core/src/ant/soldier.ts", "reviewDiff"],
+    "ExecutionLease": ["packages/core/src/ant/execution-lease.ts", "ExecutionLease"],
+    "HuntChecks": ["packages/core/src/ant/hunt-checks.ts", "HuntChecks"],
+    "TurnEmitter": ["packages/core/src/ant/events.ts", "TurnEmitter"],
+    "createHuntPublicationPlan": [
+      "packages/core/src/ant/hunt-publication-plan.ts",
+      "createHuntPublicationPlan"
+    ],
+    "envelopesOf": ["packages/core/src/ant/history-manager.ts", "envelopesOf"],
+    "recordOf": ["packages/core/src/ant/history-record.ts", "recordOf"],
+    "SessionHistoryPersistence": [
+      "packages/core/src/ant/session-history-persistence.ts",
+      "SessionHistoryPersistence"
+    ],
+    "SessionHistoryWriter": [
+      "packages/core/src/ant/session-history-writer.ts",
+      "SessionHistoryWriter"
+    ],
+    "ImageFiles": ["packages/core/src/ant/image-files.ts", "ImageFiles"],
+    "stageMailboxDelivery": ["packages/core/src/ant/worker-message.ts", "stageMailboxDelivery"],
+    "projectAuditMessage": ["packages/core/src/ant/mcp-audit.ts", "projectAuditMessage"],
+    "confirmMcpAudit": ["packages/core/src/ant/mcp-audit.ts", "confirmMcpAudit"],
+    "readPlanHistory": ["packages/core/src/ant/plan-history.ts", "readPlanHistory"],
+    "TaskHistoryReader": ["packages/core/src/ant/task-history-reader.ts", "TaskHistoryReader"],
+    "DEFAULT_SCOUT_LIMITS": ["packages/core/src/ant/scout.ts", "DEFAULT_SCOUT_LIMITS"],
+    "WorkerAnt": ["packages/core/src/ant/worker.ts", "WorkerAnt"],
+    "LifecycleHookOwner": ["packages/core/src/ant/lifecycle-hook-owner.ts", "LifecycleHookOwner"],
+    "compileToolGlob": ["packages/core/src/ant/tool-pattern.ts", "compileToolGlob"],
+    "compileToolRegex": ["packages/core/src/ant/tool-pattern.ts", "compileToolRegex"],
+    "scoutToolSpecs": ["packages/core/src/ant/tools.ts", "scoutToolSpecs"],
+    "ThresholdTable": ["packages/core/src/ant/scheduler.ts", "ThresholdTable"],
+    "circuitBreakerUntil": ["packages/core/src/ant/scheduler.ts", "circuitBreakerUntil"],
+    "schedulerStatePath": ["packages/core/src/ant/scheduler.ts", "schedulerStatePath"],
+    "refreshWriteDomain": ["packages/core/src/ant/write-domain.ts", "refreshWriteDomain"],
+    "HuntArtifact": ["packages/core/src/ant/hunt-artifact.ts", "HuntArtifact"],
+    "HuntGit": ["packages/core/src/ant/hunt-git.ts", "HuntGit"],
+    "HuntGitInputs": ["packages/core/src/ant/hunt-git-inputs.ts", "HuntGitInputs"],
+    "HuntGitInventory": ["packages/core/src/ant/hunt-git-inventory.ts", "HuntGitInventory"],
+    "HuntSnapshot": ["packages/core/src/ant/hunt-snapshot.ts", "HuntSnapshot"],
+    "HuntPreparationAction": [
+      "packages/core/src/ant/hunt-preparation-action.ts",
+      "HuntPreparationAction"
+    ],
+    "HuntMergeCandidateProducer": [
+      "packages/core/src/ant/hunt-merge-candidate.ts",
+      "HuntMergeCandidateProducer"
+    ],
+    "DIFF_MAX_LINES_PER_FILE": ["packages/core/src/ant/review-diff.ts", "DIFF_MAX_LINES_PER_FILE"],
+    "DIFF_MAX_TOTAL_CHARS": ["packages/core/src/ant/review-diff.ts", "DIFF_MAX_TOTAL_CHARS"],
+    "diffLines": ["packages/core/src/ant/review-diff.ts", "diffLines"],
+    "compactionAttemptSchema": [
+      "packages/core/src/context/compaction-attempt-schema.ts",
+      "compactionAttemptSchema"
+    ],
+    "snapshotSession": ["packages/core/src/ant/compact-session.ts", "snapshotSession"],
+    "taskContextSourceSchema": [
+      "packages/core/src/context/task-context-schema.ts",
+      "taskContextSourceSchema"
+    ],
+    "taskContextViewSchema": [
+      "packages/core/src/context/task-context-schema.ts",
+      "taskContextViewSchema"
+    ],
+    "antMessageSchema": ["packages/core/src/context/ant-mail-context.ts", "antMessageSchema"]
+  },
+  "platform": {
+    "dataRoot": ["packages/core/src/platform.ts", "dataRoot"],
+    "filesystemPathKey": ["packages/core/src/platform.ts", "filesystemPathKey"],
+    "nativeExecutableBits": ["packages/core/src/platform.ts", "nativeExecutableBits"]
+  },
+  "hooks": {
+    "hookEngine": ["packages/core/src/hooks.ts", "hookEngine"]
+  },
+  "bus": {
+    "ActionResourceConflict": ["packages/core/src/bus/action-commands.ts", "ActionResourceConflict"],
+    "BusStorageError": ["packages/core/src/bus/command-draft.ts", "BusStorageError"],
+    "BusError": ["packages/core/src/bus/signals.ts", "BusError"],
+    "TERMINAL_STATUSES": ["packages/core/src/bus/task.ts", "TERMINAL_STATUSES"],
+    "originalDelegationSchema": [
+      "packages/core/src/bus/delegation-facts.ts",
+      "originalDelegationSchema"
+    ],
+    "issueCollaborationEvidence": [
+      "packages/core/src/context/collaboration-evidence.ts",
+      "issueCollaborationEvidence"
+    ],
+    "abandonChildInputSchema": [
+      "packages/core/src/bus/delegation-facts.ts",
+      "abandonChildInputSchema"
+    ],
+    "retryChildInputSchema": ["packages/core/src/bus/delegation-facts.ts", "retryChildInputSchema"],
+    "retryDescription": ["packages/core/src/bus/delegation-facts.ts", "retryDescription"]
+  },
+  "model": {
+    "ConfigError": ["packages/core/src/model/types.ts", "ConfigError"],
+    "ModelBudgetOwner": ["packages/core/src/model/token-budget.ts", "ModelBudgetOwner"],
+    "ModelBudgetError": ["packages/core/src/model/token-budget.ts", "ModelBudgetError"]
+  },
+  "desktop/grant": {
+    "DesktopGrantOwner": ["packages/core/src/desktop/grant.ts", "DesktopGrantOwner"]
+  },
+  "desktop/native-host": {
+    "DesktopNativeHost": ["packages/core/src/desktop/native-host.ts", "DesktopNativeHost"]
+  },
+  "desktop/action-schema": {
+    "desktopActionRequirement": [
+      "packages/core/src/desktop/action-schema.ts",
+      "desktopActionRequirement"
+    ],
+    "desktopActionSchema": ["packages/core/src/desktop/action-schema.ts", "desktopActionSchema"]
+  },
+  "desktop/tool-receipt": {
+    "issueDesktopToolReceipt": [
+      "packages/core/src/desktop/tool-receipt.ts",
+      "issueDesktopToolReceipt"
+    ]
+  }
+}

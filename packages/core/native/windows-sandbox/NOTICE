@@ -1,0 +1,5 @@
+Codant Windows sandbox contains adapted source from OpenAI Codex.
+Copyright OpenAI. Licensed under the Apache License, Version 2.0.
+The original source paths, original SHA256 values and adaptation boundaries are
+recorded in source-provenance.json. Codant's integration does not include Codex
+telemetry, MSIX integration, or an unrestricted execution fallback.

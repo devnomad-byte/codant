@@ -1,0 +1,119 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`pages the 40-column file list without changing the selected result or its original read identity > end after PageDown and returning from detail 1`] = `
+"蚁群 · 文件成果审查
+-module/nested-module/nested-module/nes
+ted-module/nested-module/nested-module/
+nested-module/selected-change.ts"
+  confirmed · modify · +1 / -2 行
+  世代 2 · 轮次 source-turn
+  "packages/source/nested-module/nested
+-module/nested-module/nested-module/nes
+ted-module/nested-module/nested-module/
+nested-module/last-change.ts"
+  confirmed · modify · +1 / -2 行
+  世代 2 · 轮次 source-turn
+已到捕获来源末页 · r 刷新
+
+> 输入任务草稿或 /help
+Enter差异·b/a前后·n/p页·1–3来源·r刷新"
+`;
+
+exports[`pages the 40-column file list without changing the selected result or its original read identity > top after PageUp 1`] = `
+"蚁群 · 文件成果审查
+任务：a3f3c43a-b354-4a96-b18c-655aa9bbd
+e63
+文件工具写入 · 世代 2 · 轮次 source-tur
+n
+1 写入 / 2 候选 / 3 交付 · t 本轮 / g
+本世代 / u 全部
+Enter/d 差异 · b 修改前 · a 修改后 · n/
+p 分页 · Esc 返回
+文件工具范围
+本页 3 条 · 已确认文本 +3 / -6 行（不代
+表任务总计）
+  "packages/source/nested-module/nested
+
+> 输入任务草稿或 /help
+Enter差异·b/a前后·n/p页·1–3来源·r刷新"
+`;
+
+exports[`renders loading and saved diff in ASCII while preserving original diff text > body 1`] = `
+"Swarm | File results
+Task: a3f3c43a-b354-4a96-b18c-655aa9bbde63
+Body: diff | d Diff / b Before / a After | Esc Back
+Saved historical content is immutable. The current disk may have changed.
+Path: "src/已保存.ts" | modify
+File writes | confirmed | +1 / -2 lines
+Generation 2 | Turn source-turn
+Agent ant-fixture | Call call-0
+Original bytes 0-22/22 | utf8
+SHA256 no body
+1 | -旧正文
+2 | +新正文
+3 |
+End of this original body
+
+> Enter a task or /help
+Esc Back | n/p pages | d/b/a parts"
+`;
+
+exports[`renders loading and saved diff in ASCII while preserving original diff text > loading 1`] = `
+"Swarm | File results
+Reading original file result...
+Shown: file tools only
+ This turn / g This generation / u All
+Enter/d Diff | b Before | a After | n/p
+ Pages | Esc Back
+文件工具范围
+1 results | Confirmed text +1 / -2 line
+s (this page only)
+> "src/已保存.ts"
+  confirmed | modify | +1 / -2 lines
+  Generation 2 | Turn source-turn
+End of captured source | r Refresh
+
+> Enter a task or /help
+Esc Back | Enter diff | PgUp/Dn | n/p"
+`;
+
+exports[`renders the candidate file list in ASCII with original names and page-only totals > narrow source and selected file 1`] = `
+"Swarm | File results
+Shown: candidate tree
+Candidate files alone do not establish
+delivery. See the original hunt artifac
+t for sources and exclusions.
+2 results | Confirmed text +2 / -0 line
+s (this page only)
+> "src/原文件.ts"
+  confirmed | modify | +1 / -0 lines
+  Generation 2 | Turn source-turn
+  "src/other.ts"
+  confirmed | modify | +1 / -0 lines
+  Generation 2 | Turn source-turn
+
+> Enter a task or /help
+Esc Back | Enter diff | PgUp/Dn | n/p"
+`;
+
+exports[`renders the candidate file list in ASCII with original names and page-only totals 1`] = `
+"Swarm | File results
+Shown: candidate tree
+Task: a3f3c43a-b354-4a96-b18c-655aa9bbde63
+Candidate | Generation all | Turn all
+1 Writes / 2 Candidate / 3 Delivery | t This turn / g This generation / u All
+Enter/d Diff | b Before | a After | n/p Pages | Esc Back
+Candidate files alone do not establish delivery. See the original hunt artifact
+ for sources and exclusions.
+2 results | Confirmed text +2 / -0 lines (this page only)
+> "src/原文件.ts"
+  confirmed | modify | +1 / -0 lines
+  Generation 2 | Turn source-turn
+  "src/other.ts"
+  confirmed | modify | +1 / -0 lines
+  Generation 2 | Turn source-turn
+End of captured source | r Refresh
+
+> Enter a task or /help
+Esc Back | Enter diff | PgUp/Dn | n/p"
+`;

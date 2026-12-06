@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+.codant/
+.env
+.env.*
+!.env.example
+.DS_Store
+.worktrees/
+
+/node-compile-cache/
+/auth.toml
+/npm_recovery_codes.txt
+/scripts/test/fixtures/*.legacy-source.txt

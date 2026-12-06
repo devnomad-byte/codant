@@ -1,0 +1,69 @@
+--- a/src/p1.rs
++++ b/src/p1.rs
+@@ -2460,16 +2460,28 @@
+             borrowed_pollables.push(p.borrowed());
+             temp.pollables.push(p);
+         }
+-        let ready: HashSet<_> = temp
++        let polled = temp
+             .ctx
+             .table
+             .poll(borrowed_pollables)
+             .await
+-            .context("failed to call `poll-oneoff`")
+-            .map_err(types::Error::trap)?
+-            .into_iter()
+-            .collect();
++            .context("failed to call `poll-oneoff`");
++        // Codant: another subscription can win after a file stream starts a
++        // blocking read. Await its original task before returning to the guest,
++        // on both success and failure; synchronous table deletion is not a join.
++        let cleaned = temp.finish().await;
+         drop(temp);
++        let ready: HashSet<_> = match (polled, cleaned) {
++            (Ok(ready), Ok(())) => ready.into_iter().collect(),
++            (Err(error), Ok(())) | (Ok(_), Err(error)) => {
++                return Err(types::Error::trap(error));
++            }
++            (Err(error), Err(cleanup)) => {
++                return Err(types::Error::trap(
++                    error.context(format!("poll-oneoff cleanup also failed: {cleanup:#}")),
++                ));
++            }
++        };
+ 
+         let mut count: types::Size = 0;
+         for (sub, event) in (0..)
+@@ -2575,6 +2587,32 @@
+             outputs: Vec<Resource<crate::p2::bindings::io::streams::OutputStream>>,
+         }
+ 
++        impl TempResources<'_> {
++            async fn finish(&mut self) -> wasmtime::Result<()> {
++                use wasmtime_wasi_io::bindings::wasi::io::poll::HostPollable;
++                let mut failure = None;
++                for p in self.pollables.drain(..) {
++                    if let Err(error) = self.ctx.table.drop(p) {
++                        failure.get_or_insert(error);
++                    }
++                }
++                for p in self.inputs.drain(..) {
++                    if let Err(error) = streams::HostInputStream::drop(&mut self.ctx.table, p).await
++                    {
++                        failure.get_or_insert(error);
++                    }
++                }
++                for p in self.outputs.drain(..) {
++                    if let Err(error) =
++                        streams::HostOutputStream::drop(&mut self.ctx.table, p).await
++                    {
++                        failure.get_or_insert(error);
++                    }
++                }
++                failure.map_or(Ok(()), Err)
++            }
++        }
++
+         impl Drop for TempResources<'_> {
+             fn drop(&mut self) {
+                 for p in self.pollables.drain(..) {

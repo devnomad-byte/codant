@@ -1,0 +1,27 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders the local memory failure lookup in the real TUI message view 1`] = `
+"码蚁 / codant · 工作区 fixture
+模型接入尚未开放
+最近探测成功 · /status
+               ##  #   ##         ##   #  ##          #   #  #           #  #   #
+
+                                                #               #
+                                                #               #
+                                 ####  ###   ####  ###  ####  #####
+                                #     #   # #   #     # #   #   #
+                                #     #   # #   #  #### #   #   #
+                                #     #   # #   # #   # #   #   # #
+                                 ####  ###   ####  #### #   #    #
+
+· 后台记忆独立用量：仅启用后记录，不含旧账或价格；与用户任务用量分开。
+  actual=已知用量，unknown=用量未知，unconfirmed=结算未确认；均不代表作业成功。
+  开始序号水位=0；后续查询可能补齐结算，不是冻结费用总计。
+  筛选 run=12345678-1234-4234-9234-123456789abc
+  在本机系统终端查看结束详情：codant logs memory --run 12345678-1234-4234-9234-123456789abc
+  本页没有账目；不表示历史用量为零。
+  PgUp/PgDn 浏览完整输出；/memory usage 重新查看当前账目。
+───────────────────────────────────────────────────────────────────────────────────────────────────
+> 输入任务草稿或 /help
+Ctrl+N 换行 · Ctrl+G 帮助 · /mode 权限 · Ctrl+P 粘贴模式 · Ctrl+R 探测"
+`;

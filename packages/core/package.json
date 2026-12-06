@@ -1,0 +1,221 @@
+{
+  "name": "@codant/core",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "files": [
+    "dist",
+    "native/linux-network",
+    "native/windows-sandbox",
+    "native/windows-git-wasi",
+    "native/clipboard",
+    "native/desktop",
+    "native/macos-git-read",
+    "native/macos-tree"
+  ],
+  "publishConfig": {
+    "executableFiles": [
+      "dist/native/linux-x64/codant-linux-network",
+      "dist/native/linux-arm64/codant-linux-network",
+      "dist/native/clipboard-linux-x64/codant-clipboard",
+      "dist/native/clipboard-linux-arm64/codant-clipboard",
+      "dist/native/clipboard-darwin-x64/codant-clipboard",
+      "dist/native/clipboard-darwin-arm64/codant-clipboard",
+      "dist/native/desktop-linux-x64/codant-desktop",
+      "dist/native/desktop-linux-arm64/codant-desktop",
+      "dist/native/desktop-darwin-x64/codant-desktop",
+      "dist/native/desktop-darwin-arm64/codant-desktop",
+      "dist/native/macos-git-darwin-x64/codant-macos-git-read",
+      "dist/native/macos-git-darwin-arm64/codant-macos-git-read",
+      "dist/native/macos-tree-darwin-x64/codant-macos-tree.app/Contents/MacOS/codant-macos-tree",
+      "dist/native/macos-tree-darwin-arm64/codant-macos-tree.app/Contents/MacOS/codant-macos-tree"
+    ]
+  },
+  "engines": {
+    "node": ">=22.23.4 <23 || >=24.20.0 <25"
+  },
+  "exports": {
+    "./session-model/schema": {
+      "types": "./dist/context/session-model-selection-schema.d.ts",
+      "import": "./dist/context/session-model-selection-schema.js"
+    },
+    "./screen-input": {
+      "types": "./dist/desktop/screen-input.d.ts",
+      "import": "./dist/desktop/screen-input.js"
+    },
+    "./memory-usage": {
+      "types": "./dist/context/memory-usage-schema.d.ts",
+      "import": "./dist/context/memory-usage-schema.js"
+    },
+    "./history-attachment": {
+      "types": "./dist/context/history-attachment-schema.d.ts",
+      "import": "./dist/context/history-attachment-schema.js"
+    },
+    "./clipboard": {
+      "types": "./dist/clipboard.d.ts",
+      "import": "./dist/clipboard.js"
+    },
+    "./task-history": {
+      "types": "./dist/context/task-history-schema.d.ts",
+      "import": "./dist/context/task-history-schema.js"
+    },
+    "./task-change": {
+      "types": "./dist/context/task-change-schema.d.ts",
+      "import": "./dist/context/task-change-schema.js"
+    },
+    "./model-request-log": {
+      "types": "./dist/model/request-log.d.ts",
+      "import": "./dist/model/request-log.js"
+    },
+    "./mcp/protocol": {
+      "types": "./dist/mcp/protocol.d.ts",
+      "import": "./dist/mcp/protocol.js"
+    },
+    "./mcp-config-diagnostic": {
+      "types": "./dist/mcp/config-diagnostic.d.ts",
+      "import": "./dist/mcp/config-diagnostic.js"
+    },
+    "./workspace-diff": {
+      "types": "./dist/context/workspace-diff-schema.d.ts",
+      "import": "./dist/context/workspace-diff-schema.js"
+    },
+    "./file-suggestion": {
+      "types": "./dist/context/file-suggestion-schema.d.ts",
+      "import": "./dist/context/file-suggestion-schema.js"
+    },
+    "./file-attachment": {
+      "types": "./dist/context/file-attachment-schema.d.ts",
+      "import": "./dist/context/file-attachment-schema.js"
+    },
+    "./session-guidance": {
+      "types": "./dist/context/session-guidance-schema.d.ts",
+      "import": "./dist/context/session-guidance-schema.js"
+    },
+    "./platform": {
+      "import": "./dist/platform.js",
+      "types": "./dist/platform.d.ts"
+    },
+    "./runtime-paths": {
+      "import": "./dist/runtime-paths.js",
+      "types": "./dist/runtime-paths.d.ts"
+    },
+    "./runtime-ancestor-integrity": {
+      "import": "./dist/runtime-ancestor-integrity.js",
+      "types": "./dist/runtime-ancestor-integrity.d.ts"
+    },
+    "./sqlite-runtime": {
+      "import": "./dist/sqlite-runtime.js",
+      "types": "./dist/sqlite-runtime.d.ts"
+    },
+    "./bus": {
+      "import": "./dist/bus/index.js",
+      "types": "./dist/bus/index.d.ts"
+    },
+    "./memory": {
+      "import": "./dist/memory/index.js",
+      "types": "./dist/memory/index.d.ts"
+    },
+    "./model": {
+      "import": "./dist/model/index.js",
+      "types": "./dist/model/index.d.ts"
+    },
+    "./model-config-errors": {
+      "import": "./dist/model/config-errors.js",
+      "types": "./dist/model/config-errors.d.ts"
+    },
+    "./ant": {
+      "import": "./dist/ant/index.js",
+      "types": "./dist/ant/index.d.ts"
+    },
+    "./permission-mode": {
+      "import": "./dist/ant/permission.js",
+      "types": "./dist/ant/permission.d.ts"
+    },
+    "./sandbox": {
+      "import": "./dist/sandbox/index.js",
+      "types": "./dist/sandbox/index.d.ts"
+    },
+    "./skills": {
+      "types": "./dist/skills/index.d.ts",
+      "import": "./dist/skills/index.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp/index.d.ts",
+      "import": "./dist/mcp/index.js"
+    },
+    "./exec": {
+      "types": "./dist/exec/run.d.ts",
+      "import": "./dist/exec/run.js"
+    },
+    "./hooks": {
+      "types": "./dist/hooks.d.ts",
+      "import": "./dist/hooks.js"
+    },
+    "./desktop/grant-schema": {
+      "types": "./dist/desktop/grant-schema.d.ts",
+      "import": "./dist/desktop/grant-schema.js"
+    },
+    "./desktop/grant": {
+      "types": "./dist/desktop/grant.d.ts",
+      "import": "./dist/desktop/grant.js"
+    },
+    "./desktop/native-host": {
+      "types": "./dist/desktop/native-host.d.ts",
+      "import": "./dist/desktop/native-host.js"
+    },
+    "./desktop/action-schema": {
+      "types": "./dist/desktop/action-schema.d.ts",
+      "import": "./dist/desktop/action-schema.js"
+    },
+    "./desktop/turn": {
+      "types": "./dist/desktop/turn.d.ts",
+      "import": "./dist/desktop/turn.js"
+    },
+    "./desktop/tool-receipt": {
+      "types": "./dist/desktop/tool-receipt.d.ts",
+      "import": "./dist/desktop/tool-receipt.js"
+    },
+    "./desktop/action-protocol": {
+      "types": "./dist/desktop/action-protocol.d.ts",
+      "import": "./dist/desktop/action-protocol.js"
+    },
+    "./command-rules": {
+      "types": "./dist/sandbox/command-rule-store.d.ts",
+      "import": "./dist/sandbox/command-rule-store.js"
+    },
+    "./command-rules/schema": {
+      "types": "./dist/sandbox/command-rule-schema.d.ts",
+      "import": "./dist/sandbox/command-rule-schema.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b && node ../../scripts/stage-linux-bwrap.mjs",
+    "typecheck": "tsc -b --pretty false",
+    "lint": "eslint .",
+    "format": "prettier --write src test --no-error-on-unmatched-pattern",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@decimalturn/toml-patch": "3.3.1",
+    "ajv": "8.20.0",
+    "eslint": "9.39.5",
+    "eventsource-parser": "4.1.1",
+    "koffi": "^3.3.1",
+    "minimatch": "10.2.6",
+    "re2js": "2.8.6",
+    "shebang-command": "2.0.0",
+    "smol-toml": "1.8.0",
+    "stream-chain": "4.2.5",
+    "stream-json": "3.7.0",
+    "typescript": "5.9.3",
+    "vitest": "5.0.5",
+    "which": "2.0.2",
+    "yaml": "2.9.1",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "@types/shebang-command": "1.2.2",
+    "@types/which": "3.0.4"
+  }
+}

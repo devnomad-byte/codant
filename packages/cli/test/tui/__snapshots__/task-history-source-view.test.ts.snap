@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders a system source as unconfirmed and keeps the CLI source cursor explicit 1`] = `
+"蚁群 · 历史浏览
+任务：task-1
+执行历史 · all · raw
+n/p 分页 · f 文件成果 · k 分类 · t 实时/已存 · m 通信 · e 原事实 · s 概览
+任务状态来源：TaskStore · 水位 3（与正文分别捕获）
+来源：raw · 捕获 100 字节 · readable
+已扫描 100/100 字节
+来源仅为保存的观察，不证明已检索或网页内容真实。
+
+智谱来源 · 来源状态 · 原字节位置 10 @0
+记录 record-1
+系统失败或未确认记录
+来源未确认
+本页结束，原正文尚有后片 · n 下一页
+原JSONL及压缩来源长期保留，浏览不会重放任务。"
+`;

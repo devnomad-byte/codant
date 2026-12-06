@@ -1,0 +1,7 @@
+Codant macOS Git read helper
+Copyright 2026 Codant contributors
+
+Original Codant implementation, Apache-2.0. No registry dependencies.
+Uses the Rust standard library and macOS system interfaces. The Seatbelt ABI is
+documented by Chromium's sandbox/mac/seatbelt.cc; no Chromium implementation is
+copied. Runtime policy is specific to ordinary read-only Git, not a shell sandbox.

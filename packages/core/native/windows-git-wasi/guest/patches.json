@@ -1,0 +1,155 @@
+{
+  "gitVersion": "2.55.0",
+  "files": [
+    {
+      "path": "abspath.c",
+      "beforeSha256": "414b4085274b427bcf9552f4aeae924cdae46062eedc78f87f9869384d65793b",
+      "afterSha256": "f1ca563938538f7b239d0ce069a950d6049a45be9d03974bb37f4af60e2fcd3b"
+    },
+    {
+      "path": "archive-tar.c",
+      "beforeSha256": "1b48d74f9b55c4aab2837b29c0254b2cb3d85da29ecddf549e15a784db49e6a6",
+      "afterSha256": "c0ff815a4165465c2dc365f4f85a7fe34714ee5c3f958d5d4a745320dc22ff79"
+    },
+    {
+      "path": "common-init.c",
+      "beforeSha256": "be5f7f3249a59e1a70fb6a0995c3db9ee4cc9509c4140a374e85e7989af44d20",
+      "afterSha256": "581dacd5037982dd718209f93147e107940c5f35a8a512e38b05026df9205809"
+    },
+    {
+      "path": "compat/posix.h",
+      "beforeSha256": "b8ea93f3050b5daf4c2a0fb8cafdff89abbb2ad35e7465b103a72bd21549c19d",
+      "afterSha256": "f10005b5ee073949e8884b2ad72926d55d758e62e03c439734032f28562db8f1"
+    },
+    {
+      "path": "compat/terminal.c",
+      "beforeSha256": "630f2afe3c4423055dafa6f4f04c648bf6e6d6ac9c8685222742181e4fd23940",
+      "afterSha256": "0160f6c7935a422739a6094b7a186877be69f7e31c9683eed0c51181d4c2c6a3"
+    },
+    {
+      "path": "compat/wasi/git-child.c",
+      "beforeSha256": null,
+      "afterSha256": "3e122f68e09f26bd9d46b122338458bd7899884e86397cad60f16d32363dcab4"
+    },
+    {
+      "path": "compat/wasi/git-child.h",
+      "beforeSha256": null,
+      "afterSha256": "a41d3b551c239b8ade182f919f4821e0f91d4073b8d083c2353e9570c6137fae"
+    },
+    {
+      "path": "compat/wasi/git-identity.c",
+      "beforeSha256": null,
+      "afterSha256": "bb25ca8540c967571bebdef6ae3a1e6647199ab03669a1f5ef332263e250f67c"
+    },
+    {
+      "path": "compat/wasi/git-identity.h",
+      "beforeSha256": null,
+      "afterSha256": "a2788d2174f6b425541b1cb54f629633332fca9841f9da6307842fe6d8cec1fc"
+    },
+    {
+      "path": "compat/wasi/path-map.c",
+      "beforeSha256": null,
+      "afterSha256": "45cdb295ffbe5b61fba4dfaf8d70cc4df514e303cf8ceb3afcbab1d5f009dabe"
+    },
+    {
+      "path": "compat/wasi/path.c",
+      "beforeSha256": null,
+      "afterSha256": "caeda8095cc1b5c14e7f43d5991cbc057af5d0109bb67b3b8454ec7f862f1c4c"
+    },
+    {
+      "path": "compat/wasi/path.h",
+      "beforeSha256": null,
+      "afterSha256": "0455a682c7b828974f5621e08c48dcf29da78dd6e0dd8ef2fecd9093779528d1"
+    },
+    {
+      "path": "compat/wasi/procinfo.c",
+      "beforeSha256": null,
+      "afterSha256": "8eb117afc4cf92a62828f11b65c6873fd18da911b7f84d206efa6c3de5b62091"
+    },
+    {
+      "path": "compat/win32/syslog.c",
+      "beforeSha256": "53f831ee92fa5027b8603e41d49f4e74eb4cecff2433d7109db641bd5e2090c3",
+      "afterSha256": "a841b7c907286b6bd787953c169d688043eaf6ee8c69885d8794816721fec8b1"
+    },
+    {
+      "path": "connect.c",
+      "beforeSha256": "45fd591e6ddcceee1a6a41ea9ec6ab5ffd7d32c7fdca9e1aed8d2bdcf8ba035f",
+      "afterSha256": "c642838ffdae8e218eccccd3f54aa0f9a74dafb3806358ec909d72bb768e6506"
+    },
+    {
+      "path": "contrib/buildsystems/CMakeLists.txt",
+      "beforeSha256": "9595b2a3e0450b63589c298419e6ab98fde1b2f037db4b130d36167c6f12baaf",
+      "afterSha256": "04f0e8d792faa7ce3b2af4609948e1b7e3005ca269cbb7e75f5e8b4a26cfbff1"
+    },
+    {
+      "path": "daemon.c",
+      "beforeSha256": "eda693a63869a9f4ee6ed3ad055767d51ca06875c8f4b4df7c04f043a2db8772",
+      "afterSha256": "17ed68af60646c2a9c462fc5556b6d1a097a03e0223a9a46ad9d66a284a26a64"
+    },
+    {
+      "path": "entry.c",
+      "beforeSha256": "a716893bad9d1353e7c85c3de88e2896e2ca1376d60bbddcdaf80a40e89ee60c",
+      "afterSha256": "27ff4535e25856b5ff5a5dcfd12cf267177494f02c5ceb73b11c420a63a70e47"
+    },
+    {
+      "path": "git-compat-util.h",
+      "beforeSha256": "af6c2cca3c61ea752fd747879105737abf99ec01b8879da53dbe79c1bac54d71",
+      "afterSha256": "86a67d790ca87208a72101a09b2e0f21d673f1deaaf39b04a07bcd607753a25e"
+    },
+    {
+      "path": "git.c",
+      "beforeSha256": "a68ca263efac91c8e1bc22b268cee7277d38f1a8027dbe5e18e8109be4d6fd34",
+      "afterSha256": "0c7799ca7cb459f786060f885fa2c2e3b61d33840aa6d75ee33ece880e9d55bb"
+    },
+    {
+      "path": "ident.c",
+      "beforeSha256": "8b42255a5ab1eb80c55a0896a5e1f33aea7c2327f50e40101d7fc794f85abb1d",
+      "afterSha256": "4879823036a98ce22063b1372c135433a97782e05c92ae8b625f5c1bf2ccab41"
+    },
+    {
+      "path": "lockfile.c",
+      "beforeSha256": "3fc1abf0a55a15c991618e096935af642f22326e07f083d9a1917e4863e6d167",
+      "afterSha256": "dc6781af035660f2e9dede49083c0e4aa6d04952a927fae0e5f5190966ebdbd7"
+    },
+    {
+      "path": "odb.c",
+      "beforeSha256": "6aadc7332a5143b922b4128e9a0bc31782308a2cfabcd04f703584aea015307c",
+      "afterSha256": "2316354cc6a621fcf7cdd871173ce6e16c3ed60f26be5ea80573e66148c092b5"
+    },
+    {
+      "path": "progress.c",
+      "beforeSha256": "a38c06249553f9e0e23cdf81aaf9c9a03dad827b9cb8295dbef6ab65124c5228",
+      "afterSha256": "0948a60fa1ad9c4fdf1e2932c21e1abd6bdf3285f2bde85e3b2446b8f08b8009"
+    },
+    {
+      "path": "refs/reftable-backend.c",
+      "beforeSha256": "4651d1dcf22281c31dd2493bce66a764c5f178726eb9a7341cd0ff2feae21277",
+      "afterSha256": "4bed036a80f6f32f7803b0f4410d5fa62c2297bccda37e2bf095c7d763055235"
+    },
+    {
+      "path": "run-command.c",
+      "beforeSha256": "68cdb7e7a83b1d3ca71af1620e16af3e537e8e3921564c6e8acb60460bcea1e1",
+      "afterSha256": "c5d6a08f7e2adb15e07eaa1cb308baa7c28d537a156dbeb5e45f264a7addbfd3"
+    },
+    {
+      "path": "setup.c",
+      "beforeSha256": "9c7906dabbcecc62d436a78a26c849ffbdfffcd57f1d3769b56e9319ee562e2c",
+      "afterSha256": "d96e68d670301d9ab8bb197f61cfb01123ab385ec864bc9c511c0a3a02a02a22"
+    },
+    {
+      "path": "sub-process.c",
+      "beforeSha256": "db8e23751a6d9d2afe6eb772634644186d7e13ea59c1c0aec5fef763a9035356",
+      "afterSha256": "4e8ad66d70754d3478a2cf05f5bb5969de50bd3161e59cc902250e4c0ecd8153"
+    },
+    {
+      "path": "submodule.c",
+      "beforeSha256": "c7ead3d1c40e73cf58d5ba752feb798541d2ded194e1587473ae0b6ea5cca9c7",
+      "afterSha256": "fda2dc064d754f50db9c2f1a12d39de77a691b948e7a954c0159b832f7842dc0"
+    },
+    {
+      "path": "transport-helper.c",
+      "beforeSha256": "06b796f23d5a469363c4219c376799ac2f7e5eb173055181e06cf4abd33c5231",
+      "afterSha256": "7457631e0f0b758127e3f0c80ba9a98aedfb7cd2e8e1946573f9a817c733414b"
+    }
+  ]
+}

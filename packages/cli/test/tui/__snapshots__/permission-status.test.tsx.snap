@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders session and original-turn modes at 24 columns 1`] = `
+"码蚁 / codant · 工作区…
+glm · session
+会话模式 full
+轮次上限 confirm · 最近
+确认有效 plan
+◐ … · Ctrl+C 关闭客户端
+codant
+
+
+
+───────────────────────
+> 输入任务草稿或 /help
+Ctrl+N换行·Ctrl+G帮助"
+`;
+
+exports[`renders session and original-turn modes at 80 columns 1`] = `
+"码蚁 / codant · 工作区 fixture
+glm · session
+会话模式 full
+轮次上限 confirm · 最近确认有效 plan
+◐ 正在思考 · 1s · Ctrl+C 退出客户端
+     ▄    ▄   ▄          ▄   ▄  ▄           ▄  ▄   ▄          ▄   ▄    ▄
+  ▀▄  ▀█    █▀▄▄▄    ▀▄   █    █ ▄▄▄    ▀▄   █    █ ▄▄▄    ▀▄  ▀█    █▀▄▄▄
+   ████▄████▄█████▄   ████▄████▄█████▄   ████▄████▄█████▄   ████▄████▄█████▄
+  ▄█▀▀ ▄ ▀  ▄▀▀█▀▀   ▄█▀▀ ▄ ▀  ▄▀▀█▀▀   ▄█▀▀ ▄ ▀  ▄▀▀█▀▀   ▄█▀▀ ▄ ▀  ▄▀▀█▀▀
+     ▀▀  █   ▀▀         ▀▀   █  ▀▀          ▀   █  ▀           ▀  █   ▀
+
+                                      █               █
+                                      █               █
+                       ████  ███   ████  ███  ████  █████
+                      █     █   █ █   █     █ █   █   █
+                      █     █   █ █   █  ████ █   █   █
+                      █     █   █ █   █ █   █ █   █   █ █
+                       ████  ███   ████  ████ █   █    █
+
+
+───────────────────────────────────────────────────────────────────────────────
+> 输入任务草稿或 /help
+Ctrl+N 换行 · Ctrl+G 帮助 · /mode 权限 · Ctrl+P 粘贴模式 · Ctrl+R 探测"
+`;

@@ -1,0 +1,1199 @@
+diff --git a/abspath.c b/abspath.c
+--- a/abspath.c
++++ b/abspath.c
+@@ -59,6 +59,8 @@
+ 	strbuf_add(resolved, remaining->buf, offset);
+ #ifdef GIT_WINDOWS_NATIVE
+ 	convert_slashes(resolved->buf);
++#elif defined(CODANT_WASI)
++	codant_wasi_convert_slashes(resolved->buf);
+ #endif
+ 	strbuf_remove(remaining, 0, offset);
+ }
+@@ -279,6 +281,8 @@
+ 	strbuf_addstr(&path, arg);
+ #ifdef GIT_WINDOWS_NATIVE
+ 	convert_slashes(path.buf + pfx_len);
++#elif defined(CODANT_WASI)
++	codant_wasi_convert_slashes(path.buf + pfx_len);
+ #endif
+ 	return strbuf_detach(&path, NULL);
+ }
+diff --git a/archive-tar.c b/archive-tar.c
+--- a/archive-tar.c
++++ b/archive-tar.c
+@@ -417,8 +417,12 @@
+ {
+ 	if (!strcmp(var, "tar.umask")) {
+ 		if (value && !strcmp(value, "user")) {
++#ifdef CODANT_WASI
++			return error("archives are not available in the read-only WASI Git instance");
++#else
+ 			tar_umask = umask(0);
+ 			umask(tar_umask);
++#endif
+ 		} else {
+ 			tar_umask = git_config_int(var, value, ctx->kvi);
+ 		}
+diff --git a/common-init.c b/common-init.c
+--- a/common-init.c
++++ b/common-init.c
+@@ -23,11 +23,14 @@
+  */
+ static void restore_sigpipe_to_default(void)
+ {
++#ifndef CODANT_WASI
+ 	sigset_t unblock;
+ 
+ 	sigemptyset(&unblock);
+ 	sigaddset(&unblock, SIGPIPE);
+ 	sigprocmask(SIG_UNBLOCK, &unblock, NULL);
++#endif
++	/* A fresh WASI instance has no inherited POSIX signal mask. */
+ 	signal(SIGPIPE, SIG_DFL);
+ }
+ 
+diff --git a/compat/posix.h b/compat/posix.h
+--- a/compat/posix.h
++++ b/compat/posix.h
+@@ -124,7 +124,6 @@
+ #include <assert.h>
+ #include <regex.h>
+ #include <utime.h>
+-#include <syslog.h>
+ #if !defined(NO_POLL_H)
+ #include <poll.h>
+ #elif !defined(NO_SYS_POLL_H)
+@@ -143,20 +142,23 @@
+ #include "msvc-posix.h"
+ #else
+ #include <sys/utsname.h>
++#ifndef CODANT_WASI
+ #include <sys/wait.h>
+ #include <sys/resource.h>
++#endif
+ #include <sys/socket.h>
+ #include <sys/ioctl.h>
+ #include <sys/statvfs.h>
+-#include <termios.h>
+ #ifndef NO_SYS_SELECT_H
+ #include <sys/select.h>
+ #endif
+ #include <netinet/in.h>
+ #include <netinet/tcp.h>
+ #include <arpa/inet.h>
++#ifndef CODANT_WASI
+ #include <netdb.h>
+ #include <pwd.h>
++#endif
+ #include <sys/un.h>
+ #ifndef NO_INTTYPES_H
+ #include <inttypes.h>
+@@ -180,9 +182,6 @@
+ typedef long intptr_t;
+ typedef unsigned long uintptr_t;
+ #endif
+-#undef _ALL_SOURCE /* AIX 5.3L defines a struct list with _ALL_SOURCE. */
+-#include <grp.h>
+-#define _ALL_SOURCE 1
+ #endif
+ 
+ #ifdef MKDIR_WO_TRAILING_SLASH
+diff --git a/compat/terminal.c b/compat/terminal.c
+--- a/compat/terminal.c
++++ b/compat/terminal.c
+@@ -17,6 +17,8 @@
+ }
+ 
+ #ifdef HAVE_DEV_TTY
++
++#include <termios.h>
+ 
+ #define INPUT_PATH "/dev/tty"
+ #define OUTPUT_PATH "/dev/tty"
+@@ -595,11 +597,22 @@
+ 
+ char *git_terminal_prompt(const char *prompt, int echo UNUSED)
+ {
++#ifdef CODANT_WASI
++	(void)prompt;
++	errno = EACCES;
++	return NULL;
++#else
+ 	return getpass(prompt);
++#endif
+ }
+ 
+ int read_key_without_echo(struct strbuf *buf)
+ {
++#ifdef CODANT_WASI
++	strbuf_reset(buf);
++	errno = EACCES;
++	return EOF;
++#else
+ 	static int warning_displayed;
+ 	const char *res;
+ 
+@@ -615,6 +628,7 @@
+ 		return EOF;
+ 	strbuf_addstr(buf, res);
+ 	return 0;
+-}
+-
+ #endif
++}
++
++#endif
+diff --git a/compat/win32/syslog.c b/compat/win32/syslog.c
+--- a/compat/win32/syslog.c
++++ b/compat/win32/syslog.c
+@@ -1,4 +1,5 @@
+ #include "../../git-compat-util.h"
++#include "syslog.h"
+ 
+ static HANDLE ms_eventlog;
+ 
+diff --git a/connect.c b/connect.c
+--- a/connect.c
++++ b/connect.c
+@@ -758,6 +758,7 @@
+ 	}
+ }
+ 
++#ifndef __wasi__
+ static void enable_keepalive(int sockfd)
+ {
+ 	int ka = 1;
+@@ -922,6 +923,12 @@
+ }
+ 
+ #endif /* NO_IPV6 */
++#else
++static int git_tcp_connect_sock(char *host UNUSED, int flags UNUSED)
++{
++	die(_("network access is unavailable in the read-only WASI Git guest"));
++}
++#endif /* __wasi__ */
+ 
+ 
+ /*
+@@ -1402,6 +1409,17 @@
+ 				  enum git_connect_service service,
+ 				  const char *prog, int flags)
+ {
++#ifdef __wasi__
++	/* Returning would promise a successful transport. Reject before proxy,
++	 * SSH, shell or socket dispatch, including local upload-pack transport.
++	 * URL/config parsing helpers remain available to read-only commands. */
++	(void)fd;
++	(void)url;
++	(void)service;
++	(void)prog;
++	(void)flags;
++	die(_("transport execution is unavailable in the read-only WASI Git guest"));
++#else
+ 	char *hostandport, *path;
+ 	struct child_process *conn;
+ 	enum url_scheme scheme;
+@@ -1497,6 +1515,7 @@
+ 	free(hostandport);
+ 	free(path);
+ 	return conn;
++#endif
+ }
+ 
+ int finish_connect(struct child_process *conn)
+diff --git a/contrib/buildsystems/CMakeLists.txt b/contrib/buildsystems/CMakeLists.txt
+--- a/contrib/buildsystems/CMakeLists.txt
++++ b/contrib/buildsystems/CMakeLists.txt
+@@ -52,6 +52,12 @@
+ #set the source directory to root of git
+ set(CMAKE_SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR}/../..)
+ 
++option(CODANT_WASI_QUALIFICATION "Compile the fixed read-builtin WASI qualification only" OFF)
++if(CODANT_WASI_QUALIFICATION)
++	set(USE_VCPKG OFF CACHE BOOL "No host dependency installation" FORCE)
++	set(BUILD_TESTING OFF CACHE BOOL "No guest execution" FORCE)
++endif()
++
+ option(USE_VCPKG "Whether or not to use vcpkg for obtaining dependencies.  Only applicable to Windows platforms" ON)
+ if(NOT WIN32)
+ 	set(USE_VCPKG OFF CACHE BOOL "" FORCE)
+@@ -84,11 +90,15 @@
+ endif()
+ 
+ message("Generating Git version")
++if(CODANT_WASI_QUALIFICATION)
++	file(STRINGS "${CMAKE_SOURCE_DIR}/version" git_version)
++else()
+ execute_process(COMMAND ${SH_EXE} "${CMAKE_SOURCE_DIR}/GIT-VERSION-GEN"
+ 		"${CMAKE_SOURCE_DIR}"
+ 		"${CMAKE_SOURCE_DIR}/contrib/buildsystems/git-version.in"
+ 		"${CMAKE_BINARY_DIR}/git-version")
+ file(STRINGS "${CMAKE_BINARY_DIR}/git-version" git_version)
++endif()
+ 
+ project(git
+ 	VERSION ${git_version}
+@@ -129,6 +139,10 @@
+ 	list(REMOVE_ITEM ${list_var} "") #remove empty list elements
+ endmacro()
+ 
++if(CODANT_WASI_QUALIFICATION)
++	include("${CMAKE_SOURCE_DIR}/../source-patches/git-wasi-platform.cmake")
++endif()
++
+ include(CheckTypeSize)
+ include(CheckCSourceRuns)
+ include(CheckCSourceCompiles)
+@@ -138,6 +152,10 @@
+ include(CheckStructHasMember)
+ include(CTest)
+ 
++if(CODANT_WASI_QUALIFICATION)
++	find_package(ZLIB REQUIRED MODULE)
++	find_package(Iconv REQUIRED MODULE)
++else()
+ find_package(ZLIB REQUIRED)
+ find_package(CURL)
+ find_package(EXPAT)
+@@ -154,6 +172,7 @@
+ 	if(PCRE2_FOUND)
+ 		add_compile_definitions(USE_LIBPCRE2)
+ 	endif()
++endif()
+ endif()
+ 
+ if(NOT Intl_FOUND)
+@@ -231,7 +250,12 @@
+ 			DEFAULT_GIT_TEMPLATE_DIR="share/git-core/templates"
+ 			BINDIR="bin")
+ 
+-if(WIN32)
++if(CODANT_WASI_QUALIFICATION)
++	set(FALLBACK_RUNTIME_PREFIX /)
++	add_compile_definitions(FALLBACK_RUNTIME_PREFIX="${FALLBACK_RUNTIME_PREFIX}"
++		ETC_GITATTRIBUTES="etc/gitattributes"
++		ETC_GITCONFIG="etc/gitconfig")
++elseif(WIN32)
+ 	set(FALLBACK_RUNTIME_PREFIX /mingw64)
+ 	# Move system config into top-level /etc/
+ 	add_compile_definitions(FALLBACK_RUNTIME_PREFIX="${FALLBACK_RUNTIME_PREFIX}"
+@@ -428,7 +452,7 @@
+ 		list(APPEND compat_SOURCES compat/unsetenv.c)
+ 	endif()
+ 
+-	if(NOT HAVE_HSTRERROR)
++	if(NOT HAVE_HSTRERROR AND NOT CODANT_WASI_QUALIFICATION)
+ 		list(APPEND compat_SOURCES compat/hstrerror.c)
+ 	endif()
+ endif()
+@@ -454,6 +478,7 @@
+ endif()
+ 
+ #compile checks
++if(NOT CODANT_WASI_QUALIFICATION)
+ check_c_source_runs("
+ #include<stdio.h>
+ #include<stdarg.h>
+@@ -484,11 +509,13 @@
+ 	return 0;
+ }"
+ SNPRINTF_OK)
++endif()
+ if(NOT SNPRINTF_OK)
+ 	add_compile_definitions(SNPRINTF_RETURNS_BOGUS)
+ 	list(APPEND compat_SOURCES compat/snprintf.c)
+ endif()
+ 
++if(NOT CODANT_WASI_QUALIFICATION)
+ check_c_source_runs("
+ #include<stdio.h>
+ 
+@@ -499,6 +526,7 @@
+ 	return f != NULL;
+ }"
+ FREAD_READS_DIRECTORIES_NO)
++endif()
+ if(NOT FREAD_READS_DIRECTORIES_NO)
+ 	add_compile_definitions(FREAD_READS_DIRECTORIES)
+ 	list(APPEND compat_SOURCES compat/fopen.c)
+@@ -563,6 +591,7 @@
+ 	set(HAVE_OLD_ICONV 1)
+ endif()
+ 
++if(NOT CODANT_WASI_QUALIFICATION)
+ check_c_source_runs("
+ #include <iconv.h>
+ #if ${HAVE_OLD_ICONV}
+@@ -589,6 +618,7 @@
+ 	return v != 0xfe + 0xff;
+ }"
+ ICONV_DOESNOT_OMIT_BOM)
++endif()
+ if(NOT ICONV_DOESNOT_OMIT_BOM)
+ 	add_compile_definitions(ICONV_OMITS_BOM)
+ endif()
+@@ -664,9 +694,22 @@
+ #libgit
+ parse_makefile_for_sources(libgit_SOURCES ${CMAKE_SOURCE_DIR}/Makefile "LIB_OBJS")
+ 
++if(CODANT_WASI_QUALIFICATION)
++	# No server builtin is registered. Keep missing symbols fatal if this ever
++	# ceases to be outside the fixed read command dependency closure.
++	list(REMOVE_ITEM libgit_SOURCES upload-pack.c)
++endif()
++
+ list(TRANSFORM libgit_SOURCES PREPEND "${CMAKE_SOURCE_DIR}/")
+ list(TRANSFORM compat_SOURCES PREPEND "${CMAKE_SOURCE_DIR}/")
+ 
++if(CODANT_WASI_QUALIFICATION)
++	set(GIT_VERSION "${git_version}")
++	set(GIT_BUILT_FROM_COMMIT "")
++	set(GIT_USER_AGENT "git/${git_version}")
++	configure_file("${CMAKE_SOURCE_DIR}/version-def.h.in"
++		"${CMAKE_BINARY_DIR}/version-def.h" @ONLY)
++else()
+ add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/version-def.h"
+ 	COMMAND "${SH_EXE}" "${CMAKE_SOURCE_DIR}/GIT-VERSION-GEN"
+ 		"${CMAKE_SOURCE_DIR}"
+@@ -675,6 +718,7 @@
+ 	DEPENDS "${SH_EXE}" "${CMAKE_SOURCE_DIR}/GIT-VERSION-GEN"
+ 		"${CMAKE_SOURCE_DIR}/version-def.h.in"
+ 	VERBATIM)
++endif()
+ list(APPEND libgit_SOURCES "${CMAKE_BINARY_DIR}/version-def.h")
+ 
+ add_library(libgit ${libgit_SOURCES} ${compat_SOURCES})
+@@ -719,7 +763,9 @@
+ 	target_link_libraries(common-main ${PCRE2_LIBRARIES})
+ 	target_link_directories(common-main PUBLIC ${PCRE2_LIBRARY_DIRS})
+ endif()
+-if(WIN32)
++if(CODANT_WASI_QUALIFICATION)
++	target_link_libraries(common-main wasi-emulated-signal)
++elseif(WIN32)
+ 	target_link_libraries(common-main ws2_32 ntdll ${CMAKE_BINARY_DIR}/git.res)
+ 	add_dependencies(common-main git-rc)
+ 	if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+@@ -745,11 +791,22 @@
+ endif()
+ 
+ #git
+-parse_makefile_for_sources(git_SOURCES ${CMAKE_SOURCE_DIR}/Makefile "BUILTIN_OBJS")
++if(CODANT_WASI_QUALIFICATION)
++	set(git_SOURCES ${CODANT_WASI_BUILTIN_SOURCES})
++else()
++	parse_makefile_for_sources(git_SOURCES ${CMAKE_SOURCE_DIR}/Makefile "BUILTIN_OBJS")
++endif()
+ 
+ list(TRANSFORM git_SOURCES PREPEND "${CMAKE_SOURCE_DIR}/")
+ add_executable(git ${CMAKE_SOURCE_DIR}/git.c ${git_SOURCES})
+ target_link_libraries(git common-main)
++
++if(CODANT_WASI_QUALIFICATION)
++	set_target_properties(git PROPERTIES SUFFIX ".wasm")
++	# No install, hardlinks, non-read executables, generated language wrappers,
++	# test targets or guest execution in this qualification build.
++	return()
++endif()
+ 
+ add_executable(git-daemon ${CMAKE_SOURCE_DIR}/daemon.c)
+ target_link_libraries(git-daemon common-main)
+diff --git a/daemon.c b/daemon.c
+--- a/daemon.c
++++ b/daemon.c
+@@ -1,6 +1,12 @@
+ #define USE_THE_REPOSITORY_VARIABLE
+ 
+ #include "git-compat-util.h"
++#include <syslog.h>
++#if !defined(__MINGW32__) && !defined(_MSC_VER)
++#undef _ALL_SOURCE /* AIX 5.3L defines a struct list with _ALL_SOURCE. */
++#include <grp.h>
++#define _ALL_SOURCE 1
++#endif
+ #include "abspath.h"
+ #include "config.h"
+ #include "environment.h"
+diff --git a/entry.c b/entry.c
+--- a/entry.c
++++ b/entry.c
+@@ -109,7 +109,11 @@
+ 	if (to_tempfile) {
+ 		xsnprintf(path, TEMPORARY_FILENAME_LENGTH, "%s",
+ 			  symlink ? ".merge_link_XXXXXX" : ".merge_file_XXXXXX");
++#ifdef CODANT_WASI
++		return git_mkstemp_mode(path, 0600);
++#else
+ 		return mkstemp(path);
++#endif
+ 	} else {
+ 		return create_file(path, !symlink ? ce->ce_mode : 0666);
+ 	}
+diff --git a/git-compat-util.h b/git-compat-util.h
+--- a/git-compat-util.h
++++ b/git-compat-util.h
+@@ -26,6 +26,10 @@
+ #include "compat/posix.h"
+ 
+ struct strbuf;
++
++#ifdef CODANT_WASI
++#include "compat/wasi/git-identity.h"
++#endif
+ 
+ #if defined(__GNUC__) || defined(__clang__)
+ #  define PRAGMA(pragma)           _Pragma(#pragma)
+@@ -151,7 +155,7 @@
+ 	return c == '/' || c == '\\';
+ }
+ 
+-#if defined(__CYGWIN__)
++#if defined(__CYGWIN__) || defined(CODANT_WASI)
+ #include "compat/win32/path-utils.h"
+ #endif
+ #if defined(__MINGW32__)
+@@ -198,6 +202,9 @@
+ # include <sys/sysinfo.h>
+ #endif
+ 
++#ifdef CODANT_WASI
++#define PATH_SEP ';'
++#endif
+ #ifndef PATH_SEP
+ #define PATH_SEP ':'
+ #endif
+@@ -1077,6 +1084,10 @@
+  * This include must come after system headers, since it introduces macros that
+  * replace system names.
+  */
++#ifdef CODANT_WASI
++#include "compat/wasi/path.h"
++#endif
++
+ #include "banned.h"
+ 
+ /*
+diff --git a/git.c b/git.c
+--- a/git.c
++++ b/git.c
+@@ -527,161 +527,26 @@
+ }
+ 
+ static struct cmd_struct commands[] = {
+-	{ "add", cmd_add, RUN_SETUP | NEED_WORK_TREE },
+-	{ "am", cmd_am, RUN_SETUP | NEED_WORK_TREE },
+-	{ "annotate", cmd_annotate, RUN_SETUP },
+-	{ "apply", cmd_apply, RUN_SETUP_GENTLY },
+-	{ "archive", cmd_archive, RUN_SETUP_GENTLY },
+-	{ "backfill", cmd_backfill, RUN_SETUP },
+-	{ "bisect", cmd_bisect, RUN_SETUP },
+ 	{ "blame", cmd_blame, RUN_SETUP },
+-	{ "branch", cmd_branch, RUN_SETUP | DELAY_PAGER_CONFIG },
+-	{ "bugreport", cmd_bugreport, RUN_SETUP_GENTLY },
+-	{ "bundle", cmd_bundle, RUN_SETUP_GENTLY },
+ 	{ "cat-file", cmd_cat_file, RUN_SETUP },
+ 	{ "check-attr", cmd_check_attr, RUN_SETUP },
+ 	{ "check-ignore", cmd_check_ignore, RUN_SETUP | NEED_WORK_TREE },
+-	{ "check-mailmap", cmd_check_mailmap, RUN_SETUP },
+-	{ "check-ref-format", cmd_check_ref_format, NO_PARSEOPT  },
++	{ "check-ref-format", cmd_check_ref_format, NO_PARSEOPT  },
+-	{ "checkout", cmd_checkout, RUN_SETUP | NEED_WORK_TREE },
+-	{ "checkout--worker", cmd_checkout__worker,
+-		RUN_SETUP | NEED_WORK_TREE },
+-	{ "checkout-index", cmd_checkout_index,
+-		RUN_SETUP | NEED_WORK_TREE},
+-	{ "cherry", cmd_cherry, RUN_SETUP },
+-	{ "cherry-pick", cmd_cherry_pick, RUN_SETUP | NEED_WORK_TREE },
+-	{ "clean", cmd_clean, RUN_SETUP | NEED_WORK_TREE },
+-	{ "clone", cmd_clone },
+-	{ "column", cmd_column, RUN_SETUP_GENTLY },
+-	{ "commit", cmd_commit, RUN_SETUP | NEED_WORK_TREE },
+-	{ "commit-graph", cmd_commit_graph, RUN_SETUP },
+-	{ "commit-tree", cmd_commit_tree, RUN_SETUP },
+ 	{ "config", cmd_config, RUN_SETUP_GENTLY | DELAY_PAGER_CONFIG },
+-	{ "count-objects", cmd_count_objects, RUN_SETUP },
+-	{ "credential", cmd_credential, RUN_SETUP_GENTLY | NO_PARSEOPT },
+-	{ "credential-cache", cmd_credential_cache },
+-	{ "credential-cache--daemon", cmd_credential_cache_daemon },
+-	{ "credential-store", cmd_credential_store },
+-	{ "describe", cmd_describe, RUN_SETUP },
+-	{ "diagnose", cmd_diagnose, RUN_SETUP_GENTLY },
+ 	{ "diff", cmd_diff, NO_PARSEOPT },
+ 	{ "diff-files", cmd_diff_files, RUN_SETUP | NEED_WORK_TREE | NO_PARSEOPT },
+ 	{ "diff-index", cmd_diff_index, RUN_SETUP | NO_PARSEOPT },
+-	{ "diff-pairs", cmd_diff_pairs, RUN_SETUP | NO_PARSEOPT },
+-	{ "diff-tree", cmd_diff_tree, RUN_SETUP | NO_PARSEOPT },
+-	{ "difftool", cmd_difftool, RUN_SETUP_GENTLY },
+-	{ "fast-export", cmd_fast_export, RUN_SETUP },
+-	{ "fast-import", cmd_fast_import, RUN_SETUP | NO_PARSEOPT },
+-	{ "fetch", cmd_fetch, RUN_SETUP },
+-	{ "fetch-pack", cmd_fetch_pack, RUN_SETUP | NO_PARSEOPT },
+-	{ "fmt-merge-msg", cmd_fmt_merge_msg, RUN_SETUP },
+ 	{ "for-each-ref", cmd_for_each_ref, RUN_SETUP },
+-	{ "for-each-repo", cmd_for_each_repo, RUN_SETUP_GENTLY },
+-	{ "format-patch", cmd_format_patch, RUN_SETUP },
+-	{ "format-rev", cmd_format_rev, RUN_SETUP },
+-	{ "fsck", cmd_fsck, RUN_SETUP },
+-	{ "fsck-objects", cmd_fsck, RUN_SETUP },
+-	{ "fsmonitor--daemon", cmd_fsmonitor__daemon, RUN_SETUP },
+-	{ "gc", cmd_gc, RUN_SETUP },
+-	{ "get-tar-commit-id", cmd_get_tar_commit_id, NO_PARSEOPT },
+-	{ "grep", cmd_grep, RUN_SETUP_GENTLY },
+-	{ "hash-object", cmd_hash_object },
+-	{ "help", cmd_help },
+-	{ "history", cmd_history, RUN_SETUP },
+-	{ "hook", cmd_hook, RUN_SETUP_GENTLY },
+-	{ "index-pack", cmd_index_pack, RUN_SETUP_GENTLY | NO_PARSEOPT },
+-	{ "init", cmd_init_db },
+-	{ "init-db", cmd_init_db },
+-	{ "interpret-trailers", cmd_interpret_trailers, RUN_SETUP_GENTLY },
+-	{ "last-modified", cmd_last_modified, RUN_SETUP },
+ 	{ "log", cmd_log, RUN_SETUP },
+ 	{ "ls-files", cmd_ls_files, RUN_SETUP },
+-	{ "ls-remote", cmd_ls_remote, RUN_SETUP_GENTLY },
+ 	{ "ls-tree", cmd_ls_tree, RUN_SETUP },
+-	{ "mailinfo", cmd_mailinfo, RUN_SETUP_GENTLY },
+-	{ "mailsplit", cmd_mailsplit, NO_PARSEOPT },
+-	{ "maintenance", cmd_maintenance, RUN_SETUP },
+-	{ "merge", cmd_merge, RUN_SETUP | NEED_WORK_TREE },
+-	{ "merge-base", cmd_merge_base, RUN_SETUP },
+-	{ "merge-file", cmd_merge_file, RUN_SETUP_GENTLY },
+-	{ "merge-index", cmd_merge_index, RUN_SETUP | NO_PARSEOPT },
+-	{ "merge-ours", cmd_merge_ours, RUN_SETUP | NO_PARSEOPT },
+-	{ "merge-recursive", cmd_merge_recursive, RUN_SETUP | NEED_WORK_TREE | NO_PARSEOPT },
+-	{ "merge-recursive-ours", cmd_merge_recursive, RUN_SETUP | NEED_WORK_TREE | NO_PARSEOPT },
+-	{ "merge-recursive-theirs", cmd_merge_recursive, RUN_SETUP | NEED_WORK_TREE | NO_PARSEOPT },
+-	{ "merge-subtree", cmd_merge_recursive, RUN_SETUP | NEED_WORK_TREE | NO_PARSEOPT },
+-	{ "merge-tree", cmd_merge_tree, RUN_SETUP },
+-	{ "mktag", cmd_mktag, RUN_SETUP },
+-	{ "mktree", cmd_mktree, RUN_SETUP },
+-	{ "multi-pack-index", cmd_multi_pack_index, RUN_SETUP },
+-	{ "mv", cmd_mv, RUN_SETUP | NEED_WORK_TREE },
+-	{ "name-rev", cmd_name_rev, RUN_SETUP },
+-	{ "notes", cmd_notes, RUN_SETUP },
+-	{ "pack-objects", cmd_pack_objects, RUN_SETUP },
+-#ifndef WITH_BREAKING_CHANGES
+-	{ "pack-redundant", cmd_pack_redundant, RUN_SETUP | NO_PARSEOPT | DEPRECATED },
+-#endif
+-	{ "pack-refs", cmd_pack_refs, RUN_SETUP },
+-	{ "patch-id", cmd_patch_id, RUN_SETUP_GENTLY | NO_PARSEOPT },
+-	{ "pickaxe", cmd_blame, RUN_SETUP },
+-	{ "prune", cmd_prune, RUN_SETUP },
+-	{ "prune-packed", cmd_prune_packed, RUN_SETUP },
+-	{ "pull", cmd_pull, RUN_SETUP | NEED_WORK_TREE },
+-	{ "push", cmd_push, RUN_SETUP },
+-	{ "range-diff", cmd_range_diff, RUN_SETUP | USE_PAGER },
+-	{ "read-tree", cmd_read_tree, RUN_SETUP },
+-	{ "rebase", cmd_rebase, RUN_SETUP | NEED_WORK_TREE },
+-	{ "receive-pack", cmd_receive_pack },
+-	{ "reflog", cmd_reflog, RUN_SETUP },
+-	{ "refs", cmd_refs, RUN_SETUP },
+ 	{ "remote", cmd_remote, RUN_SETUP },
+-	{ "remote-ext", cmd_remote_ext, NO_PARSEOPT },
+-	{ "remote-fd", cmd_remote_fd, NO_PARSEOPT },
+-	{ "repack", cmd_repack, RUN_SETUP },
+-	{ "replace", cmd_replace, RUN_SETUP },
+-	{ "replay", cmd_replay, RUN_SETUP },
+-	{ "repo", cmd_repo, RUN_SETUP },
+-	{ "rerere", cmd_rerere, RUN_SETUP },
+-	{ "reset", cmd_reset, RUN_SETUP },
+-	{ "restore", cmd_restore, RUN_SETUP | NEED_WORK_TREE },
+ 	{ "rev-list", cmd_rev_list, RUN_SETUP | NO_PARSEOPT },
+ 	{ "rev-parse", cmd_rev_parse, NO_PARSEOPT },
+-	{ "revert", cmd_revert, RUN_SETUP | NEED_WORK_TREE },
+-	{ "rm", cmd_rm, RUN_SETUP },
+-	{ "send-pack", cmd_send_pack, RUN_SETUP },
+-	{ "shortlog", cmd_shortlog, RUN_SETUP_GENTLY | USE_PAGER },
+ 	{ "show", cmd_show, RUN_SETUP },
+-	{ "show-branch", cmd_show_branch, RUN_SETUP },
+-	{ "show-index", cmd_show_index, RUN_SETUP_GENTLY },
+-	{ "show-ref", cmd_show_ref, RUN_SETUP },
+-	{ "sparse-checkout", cmd_sparse_checkout, RUN_SETUP },
+-	{ "stage", cmd_add, RUN_SETUP | NEED_WORK_TREE },
+-	{ "stash", cmd_stash, RUN_SETUP | NEED_WORK_TREE },
+ 	{ "status", cmd_status, RUN_SETUP | NEED_WORK_TREE },
+-	{ "stripspace", cmd_stripspace },
+-	{ "submodule--helper", cmd_submodule__helper, RUN_SETUP },
+-	{ "switch", cmd_switch, RUN_SETUP | NEED_WORK_TREE },
+-	{ "symbolic-ref", cmd_symbolic_ref, RUN_SETUP },
++	{ "symbolic-ref", cmd_symbolic_ref, RUN_SETUP },
+-	{ "tag", cmd_tag, RUN_SETUP | DELAY_PAGER_CONFIG },
+-	{ "unpack-file", cmd_unpack_file, RUN_SETUP | NO_PARSEOPT },
+-	{ "unpack-objects", cmd_unpack_objects, RUN_SETUP | NO_PARSEOPT },
+-	{ "update-index", cmd_update_index, RUN_SETUP },
+-	{ "update-ref", cmd_update_ref, RUN_SETUP },
+-	{ "update-server-info", cmd_update_server_info, RUN_SETUP },
+-	{ "upload-archive", cmd_upload_archive, NO_PARSEOPT },
+-	{ "upload-archive--writer", cmd_upload_archive_writer, NO_PARSEOPT },
+-	{ "upload-pack", cmd_upload_pack },
+-	{ "url-parse", cmd_url_parse },
+-	{ "var", cmd_var, RUN_SETUP_GENTLY | NO_PARSEOPT },
+-	{ "verify-commit", cmd_verify_commit, RUN_SETUP },
+-	{ "verify-pack", cmd_verify_pack },
+-	{ "verify-tag", cmd_verify_tag, RUN_SETUP },
+-	{ "version", cmd_version },
++	{ "version", cmd_version },
+-#ifndef WITH_BREAKING_CHANGES
+-	{ "whatchanged", cmd_whatchanged, RUN_SETUP | DEPRECATED },
+-#endif
+-	{ "worktree", cmd_worktree, RUN_SETUP },
+-	{ "write-tree", cmd_write_tree, RUN_SETUP },
+ };
+ 
+ static struct cmd_struct *get_builtin(const char *s)
+diff --git a/ident.c b/ident.c
+--- a/ident.c
++++ b/ident.c
+@@ -102,6 +102,13 @@
+ 
+ static int canonical_name(const char *host, struct strbuf *out)
+ {
++#ifdef __wasi__
++	/* The guest has no DNS authority; preserve the original bogus-name fallback. */
++	(void)host;
++	(void)out;
++	errno = EACCES;
++	return -1;
++#else
+ 	int status = -1;
+ 
+ #ifndef NO_IPV6
+@@ -124,6 +131,7 @@
+ #endif /* NO_IPV6 */
+ 
+ 	return status;
++#endif
+ }
+ 
+ static void add_domainname(struct strbuf *out, int *is_bogus)
+diff --git a/lockfile.c b/lockfile.c
+--- a/lockfile.c
++++ b/lockfile.c
+@@ -266,12 +266,17 @@
+ 		 * Try to read PID file unconditionally - it may exist if
+ 		 * core.lockfilePid was enabled.
+ 		 */
++#ifndef CODANT_WASI
+ 		if (!read_lock_pid(pid_path.buf, &pid)) {
+ 			if (kill((pid_t)pid, 0) == 0 || errno == EPERM)
+ 				pid_status = 1;  /* running (or no permission to signal) */
+ 			else if (errno == ESRCH)
+ 				pid_status = -1; /* no such process - stale lock */
+ 		}
++#else
++		/* Guest IDs are not host PIDs. Leave the lock owner unknown. */
++		(void)pid;
++#endif
+ 
+ 		if (pid_status == 1)
+ 			strbuf_addf(buf, _("Lock may be held by process %" PRIuMAX "; "
+diff --git a/odb.c b/odb.c
+--- a/odb.c
++++ b/odb.c
+@@ -144,6 +144,9 @@
+ 			strbuf_addch(&pathbuf, '/');
+ 		}
+ 		strbuf_addbuf(&pathbuf, &buf);
++#ifdef CODANT_WASI
++		codant_wasi_require_mapped(pathbuf.buf);
++#endif
+ 
+ 		strbuf_reset(&buf);
+ 		if (!strbuf_realpath(&buf, pathbuf.buf, 0)) {
+diff --git a/progress.c b/progress.c
+--- a/progress.c
++++ b/progress.c
+@@ -64,6 +64,57 @@
+ }
+ 
+ 
++#ifdef CODANT_WASI
++static uint64_t progress_tick_ns;
++static int progress_clock_active;
++
++static uint64_t progress_monotonic_ns(void)
++{
++	struct timespec now;
++
++	if (clock_gettime(CLOCK_MONOTONIC, &now))
++		die_errno("cannot read progress monotonic clock");
++	return (uint64_t)now.tv_sec * 1000000000 + now.tv_nsec;
++}
++
++static int poll_progress_clock(void)
++{
++	if (!progress_testing && progress_clock_active) {
++		uint64_t now = progress_monotonic_ns();
++		uint64_t elapsed = now - progress_tick_ns;
++
++		if (elapsed >= 1000000000) {
++			/* Like SIGALRM, coalesce missed ticks into one pending update. */
++			progress_tick_ns = now - elapsed % 1000000000;
++			progress_update = 1;
++		}
++	}
++	return !!progress_update;
++}
++
++static void set_progress_signal(void)
++{
++	if (progress_testing)
++		return;
++	progress_tick_ns = progress_monotonic_ns();
++	progress_clock_active = 1;
++	progress_update = 0;
++}
++
++static void clear_progress_signal(void)
++{
++	if (progress_testing)
++		return;
++	progress_clock_active = 0;
++	progress_update = 0;
++}
++
++static int is_foreground_fd(int fd UNUSED)
++{
++	/* Guest standard streams are pipes, never the host foreground terminal. */
++	return 0;
++}
++#else
+ static void progress_interval(int signum UNUSED)
+ {
+ 	progress_update = 1;
+@@ -108,13 +159,18 @@
+ 	int tpgrp = tcgetpgrp(fd);
+ 	return tpgrp < 0 || tpgrp == getpgid(0);
+ }
++#endif
+ 
+ static void display(struct progress *progress, uint64_t n, const char *done)
+ {
+ 	const char *tp;
+ 	struct strbuf *counters_sb = &progress->counters_sb;
+ 	int show_update = 0;
++#ifdef CODANT_WASI
++	int update = poll_progress_clock();
++#else
+ 	int update = !!progress_update;
++#endif
+ 	int last_count_len = counters_sb->len;
+ 
+ 	progress_update = 0;
+@@ -246,6 +302,9 @@
+ 	tp->idx = (tp->idx + 1) % TP_IDX_MAX;
+ 
+ 	throughput_string(&tp->display, total, rate);
++#ifdef CODANT_WASI
++	poll_progress_clock();
++#endif
+ 	if (progress->last_value != -1 && progress_update)
+ 		display(progress, progress->last_value, NULL);
+ }
+diff --git a/refs/reftable-backend.c b/refs/reftable-backend.c
+--- a/refs/reftable-backend.c
++++ b/refs/reftable-backend.c
+@@ -377,8 +377,14 @@
+ 	bool is_worktree;
+ 	mode_t mask;
+ 
++#ifdef CODANT_WASI
++	/* WASI has no process umask. These library write options do not prove
++	 * permissions: the host must enforce read-only capabilities. */
++	mask = 0777;
++#else
+ 	mask = umask(0);
+ 	umask(mask);
++#endif
+ 
+ 	refs_compute_filesystem_location(gitdir, payload, &is_worktree, &refdir,
+ 					 &ref_common_dir);
+diff --git a/run-command.c b/run-command.c
+--- a/run-command.c
++++ b/run-command.c
+@@ -30,6 +30,7 @@
+ 	strvec_clear(&child->env);
+ }
+ 
++#ifndef CODANT_WASI
+ struct child_to_clean {
+ 	pid_t pid;
+ 	struct child_process *process;
+@@ -127,6 +128,7 @@
+ 	close(fd[0]);
+ 	close(fd[1]);
+ }
++#endif
+ 
+ int is_executable(const char *name)
+ {
+@@ -231,6 +233,12 @@
+ 
+ int sane_execvp(const char *file, char * const argv[])
+ {
++#ifdef CODANT_WASI
++	(void)file;
++	(void)argv;
++	errno = EACCES;
++	return -1;
++#else
+ #ifndef GIT_WINDOWS_NATIVE
+ 	/*
+ 	 * execvp() doesn't return, so we all we can do is tell trace2
+@@ -272,6 +280,7 @@
+ 	else if (errno == ENOTDIR && !strchr(file, '/'))
+ 		errno = ENOENT;
+ 	return -1;
++#endif
+ }
+ 
+ char *git_shell_path(void)
+@@ -308,7 +317,7 @@
+ 	return out->v;
+ }
+ 
+-#ifndef GIT_WINDOWS_NATIVE
++#if !defined(GIT_WINDOWS_NATIVE) && !defined(CODANT_WASI)
+ static int child_notifier = -1;
+ 
+ enum child_errcode {
+@@ -548,6 +557,7 @@
+ 
+ #endif /* GIT_WINDOWS_NATIVE */
+ 
++#ifndef CODANT_WASI
+ static inline void set_cloexec(int fd)
+ {
+ 	int flags = fcntl(fd, F_GETFD);
+@@ -595,6 +605,8 @@
+ 	return code;
+ }
+ 
++#endif
++
+ static void trace_add_env(struct strbuf *dst, const char *const *deltaenv)
+ {
+ 	struct string_list envs = STRING_LIST_INIT_DUP;
+@@ -676,6 +688,22 @@
+ 
+ int start_command(struct child_process *cmd)
+ {
++#ifdef CODANT_WASI
++	/* Only the dedicated submodule status ABI may create another instance.
++	 * Preserve start_command's ownership of supplied descriptors on failure.
++	 */
++	if (cmd->in > 0)
++		close(cmd->in);
++	if (cmd->out > 0 && cmd->out != cmd->in)
++		close(cmd->out);
++	if (cmd->err > 0 && cmd->err != cmd->in && cmd->err != cmd->out)
++		close(cmd->err);
++	cmd->in = cmd->out = cmd->err = 0;
++	cmd->pid = -1;
++	child_process_clear(cmd);
++	errno = EACCES;
++	return -1;
++#else
+ 	int need_in, need_out, need_err;
+ 	int fdin[2], fdout[2], fderr[2];
+ 	int failed_errno;
+@@ -999,23 +1027,36 @@
+ 		close(cmd->err);
+ 
+ 	return 0;
++#endif
+ }
+ 
+ int finish_command(struct child_process *cmd)
+ {
++#ifdef CODANT_WASI
++	child_process_clear(cmd);
++	errno = ECHILD;
++	return -1;
++#else
+ 	int ret = wait_or_whine(cmd->pid, cmd->args.v[0], 0);
+ 	trace2_child_exit(cmd, ret);
+ 	child_process_clear(cmd);
+ 	invalidate_lstat_cache();
+ 	return ret;
++#endif
+ }
+ 
+ int finish_command_in_signal(struct child_process *cmd)
+ {
++#ifdef CODANT_WASI
++	(void)cmd;
++	errno = ECHILD;
++	return -1;
++#else
+ 	int ret = wait_or_whine(cmd->pid, cmd->args.v[0], 1);
+ 	if (ret != -1)
+ 		trace2_child_exit(cmd, ret);
+ 	return ret;
++#endif
+ }
+ 
+ 
+@@ -1162,6 +1203,15 @@
+ 
+ int start_async(struct async *async)
+ {
++#ifdef CODANT_WASI
++	if (async->in > 0)
++		close(async->in);
++	if (async->out > 0 && async->out != async->in)
++		close(async->out);
++	async->in = async->out = 0;
++	errno = EACCES;
++	return -1;
++#else
+ 	int need_in, need_out;
+ 	int fdin[2], fdout[2];
+ 	int proc_in, proc_out;
+@@ -1273,11 +1323,16 @@
+ 	else if (async->out)
+ 		close(async->out);
+ 	return -1;
++#endif
+ }
+ 
+ int finish_async(struct async *async)
+ {
+-#ifdef NO_PTHREADS
++#ifdef CODANT_WASI
++	(void)async;
++	errno = ECHILD;
++	return -1;
++#elif defined(NO_PTHREADS)
+ 	int ret = wait_or_whine(async->pid, "child process", 0);
+ 
+ 	invalidate_lstat_cache();
+@@ -1296,7 +1351,9 @@
+ 
+ int async_with_fork(void)
+ {
+-#ifdef NO_PTHREADS
++#ifdef CODANT_WASI
++	return 0;
++#elif defined(NO_PTHREADS)
+ 	return 1;
+ #else
+ 	return 0;
+@@ -1545,8 +1602,14 @@
+ 			  int signo)
+ {
+ 	for (size_t i = 0; i < opts->processes; i++)
+-		if (child_is_working(&pp->children[i]))
++		if (child_is_working(&pp->children[i])) {
++#ifdef CODANT_WASI
++			(void)signo;
++			BUG("ordinary child process entered a WASI status-only instance");
++#else
+ 			kill(pp->children[i].process.pid, signo);
++#endif
++		}
+ }
+ 
+ static void kill_children_signal(const struct parallel_processes_for_signal *pp_sig,
+@@ -2014,6 +2077,13 @@
+ 				      void *cb_data,
+ 				      unsigned int timeout_sec)
+ {
++#ifdef CODANT_WASI
++	(void)wait_cb;
++	(void)cb_data;
++	(void)timeout_sec;
++	start_command(cmd);
++	return SBGR_ERROR;
++#else
+ 	enum start_bg_result sbgr = SBGR_ERROR;
+ 	int ret;
+ 	int wait_status;
+@@ -2136,4 +2206,5 @@
+ 	child_process_clear(cmd);
+ 	invalidate_lstat_cache();
+ 	return sbgr;
+-}
++#endif
++}
+diff --git a/setup.c b/setup.c
+--- a/setup.c
++++ b/setup.c
+@@ -2,6 +2,9 @@
+ #define DISABLE_SIGN_COMPARE_WARNINGS
+ 
+ #include "git-compat-util.h"
++#ifdef CODANT_WASI
++#include <wasi/api.h>
++#endif
+ #include "abspath.h"
+ #include "copy.h"
+ #include "environment.h"
+@@ -338,6 +341,9 @@
+ 		if (!is_absolute_path(data.buf))
+ 			strbuf_addf(&path, "%s/", gitdir);
+ 		strbuf_addbuf(&path, &data);
++#ifdef CODANT_WASI
++		codant_wasi_require_mapped(path.buf);
++#endif
+ 		strbuf_add_real_path(sb, path.buf);
+ 		ret = 1;
+ 	} else {
+@@ -1009,13 +1015,21 @@
+ 	buf[len] = '\0';
+ 	dir = buf + 8;
+ 
+-	if (!is_absolute_path(dir) && (slash = strrchr(path, '/'))) {
++#ifdef CODANT_WASI
++	slash = find_last_dir_sep(path);
++#else
++	slash = strrchr(path, '/');
++#endif
++	if (!is_absolute_path(dir) && slash) {
+ 		size_t pathlen = slash+1 - path;
+ 		dir = xstrfmt("%.*s%.*s", (int)pathlen, path,
+ 			      (int)(len - 8), buf + 8);
+ 		free(buf);
+ 		buf = dir;
+ 	}
++#ifdef CODANT_WASI
++	codant_wasi_require_mapped(dir);
++#endif
+ 	if (!is_git_directory(dir)) {
+ 		error_code = READ_GITFILE_ERR_NOT_A_REPO;
+ 		goto cleanup_return;
+@@ -2176,11 +2190,20 @@
+ /* if any standard file descriptor is missing open it to /dev/null */
+ void sanitize_stdfds(void)
+ {
++#ifdef CODANT_WASI
++	/* The host supplies all three streams; no ambient /dev/null is mounted. */
++	for (unsigned int fd = 0; fd < 3; fd++) {
++		__wasi_fdstat_t stat;
++		if (__wasi_fd_fdstat_get(fd, &stat))
++			die("WASI Git requires all three host standard streams");
++	}
++#else
+ 	int fd = xopen("/dev/null", O_RDWR);
+ 	while (fd < 2)
+ 		fd = xdup(fd);
+ 	if (fd > 2)
+ 		close(fd);
++#endif
+ }
+ 
+ int daemonize(void)
+diff --git a/sub-process.c b/sub-process.c
+--- a/sub-process.c
++++ b/sub-process.c
+@@ -55,7 +55,12 @@
+ 		return;
+ 
+ 	entry->process.clean_on_exit = 0;
++#ifdef CODANT_WASI
++	/* start_command refuses filters before an entry can become active. */
++	BUG("external filter entered a WASI status-only instance");
++#else
+ 	kill(entry->process.pid, SIGTERM);
++#endif
+ 	finish_command(&entry->process);
+ 
+ 	hashmap_remove(hashmap, &entry->ent, NULL);
+diff --git a/submodule.c b/submodule.c
+--- a/submodule.c
++++ b/submodule.c
+@@ -33,6 +33,10 @@
+ #include "setup.h"
+ #include "advice.h"
+ #include "url.h"
++#ifdef CODANT_WASI
++#include "compat/wasi/git-child.h"
++#include "symlinks.h"
++#endif
+ 
+ static int config_update_recurse_submodules = RECURSE_SUBMODULES_OFF;
+ static int initialized_fetch_ref_tips;
+@@ -1881,7 +1885,12 @@
+ {
+ 	struct child_process cp = CHILD_PROCESS_INIT;
+ 	struct strbuf buf = STRBUF_INIT;
++#ifdef CODANT_WASI
++	struct codant_git_status status;
++	int read_result = 0, close_result, wait_result;
++#else
+ 	FILE *fp;
++#endif
+ 	unsigned dirty_submodule = 0;
+ 	const char *git_dir;
+ 	int ignore_cp_exit_code = 0;
+@@ -1911,11 +1920,20 @@
+ 	cp.no_stdin = 1;
+ 	cp.out = -1;
+ 	cp.dir = path;
++#ifdef CODANT_WASI
++	if (codant_git_status_start(&status, cp.dir, cp.env.v,
++				    !!ignore_untracked) < 0) {
++		child_process_clear(&cp);
++		die(_("Could not run 'git status --porcelain=2' in submodule %s"), path);
++	}
++	while ((read_result = codant_git_status_getline(&status, &buf)) > 0) {
++#else
+ 	if (start_command(&cp))
+ 		die(_("Could not run 'git status --porcelain=2' in submodule %s"), path);
+ 
+ 	fp = xfdopen(cp.out, "r");
+ 	while (strbuf_getwholeline(&buf, fp, '\n') != EOF) {
++#endif
+ 		/* regular untracked files */
+ 		if (buf.buf[0] == '?')
+ 			dirty_submodule |= DIRTY_SUBMODULE_UNTRACKED;
+@@ -1950,10 +1968,21 @@
+ 			break;
+ 		}
+ 	}
++#ifdef CODANT_WASI
++	close_result = codant_git_status_close_output(&status);
++	wait_result = codant_git_status_wait(&status);
++	child_process_clear(&cp);
++	invalidate_lstat_cache();
++	/* Early dirty detection may ignore a normal exit, never a host failure. */
++	if (read_result < 0 || close_result < 0 || wait_result < 0 ||
++	    (wait_result && !ignore_cp_exit_code))
++		die(_("'git status --porcelain=2' failed in submodule %s"), path);
++#else
+ 	fclose(fp);
+ 
+ 	if (finish_command(&cp) && !ignore_cp_exit_code)
+ 		die(_("'git status --porcelain=2' failed in submodule %s"), path);
++#endif
+ 
+ 	strbuf_release(&buf);
+ 	return dirty_submodule;
+diff --git a/transport-helper.c b/transport-helper.c
+--- a/transport-helper.c
++++ b/transport-helper.c
+@@ -1555,6 +1555,14 @@
+ }
+ #else
+ 
++#ifdef CODANT_WASI
++static int tloop_spawnwait_tasks(struct bidirectional_transfer_state *s)
++{
++	(void)s;
++	errno = EACCES;
++	return -1;
++}
++#else
+ /* Close the source and target (for writing) for transfer. */
+ static void udt_kill_transfer(struct unidirectional_transfer *t)
+ {
+@@ -1631,6 +1639,7 @@
+ 	ret |= tloop_join(pid2, "Program to git copy");
+ 	return ret;
+ }
++#endif /* CODANT_WASI */
+ #endif
+ 
+ /*

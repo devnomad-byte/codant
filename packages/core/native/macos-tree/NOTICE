@@ -1,0 +1,24 @@
+Codant macOS descendant observer
+Copyright 2026 Codant contributors
+
+Original Codant implementation, Apache-2.0. No third-party source or packages.
+Uses Apple SDK EndpointSecurity declarations and the macOS system libraries:
+libSystem (including dispatch/Blocks), libbsm, and dynamically resolved
+EndpointSecurity and libproc interfaces. Those OS components are not bundled.
+
+Build with the macOS 27 SDK or newer using scripts/build-macos-tree.mjs and an
+explicit --identity signing identity and --profile provisioning profile. The
+profile must authorize this bundle's App ID, signing team and Endpoint Security
+entitlement and must be unexpired. The signed app-like bundle embeds the original
+profile and CodeResources seal; it has no GUI or launchd installation. This
+repository contains no provisioning profile, certificate or private key.
+The signing step uses the system codesign/keychain and secure timestamp service.
+Source hashes and signed entitlement inspection do not prove that a given host
+will authorize an Endpoint Security client. The original helper handshake must
+still succeed. No build, packaging or diagnostic step executes this helper.
+
+The descendants-client API is macOS 27+ and currently documented as beta.
+proc_signal_with_audittoken is a private system interface; if unavailable the
+enhanced backend cannot start. Non-root setuid/setgid descendants are incompatible
+with this Endpoint Security mode. No unconfined fallback follows a selected
+backend failure, and an unknown descendant outcome is not reported as closure.

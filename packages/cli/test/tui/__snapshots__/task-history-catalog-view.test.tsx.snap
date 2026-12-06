@@ -1,0 +1,35 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`keeps the pending history view and narrow-screen keys readable in ASCII 1`] = `
+"Swarm | History
+Reading original history...
+Task:
+65fed31c-632e-4b8b-ad92-0a4ccb3e1e43
+Execution history | all | raw
+n/p Pages | f Files | k Filter | t Live
+/saved | m Collaboration | e Evidence |
+ s Summary
+
+> Enter a task or /help
+Esc Back | n/p pages | k filter"
+`;
+
+exports[`shows both completed children and their full IDs in the actual 80×24 Ink frame 1`] = `
+"Swarm | History
+Swarm history | Saved task catalog
+Enter history | f Files | c Children | s Summary | Esc Back
+Filter: /ants history --status completed --query keyword
+Scope: 5125d2e3-79c1-45d2-a929-c747be356144 | Status all | Query none
+Source: TaskStore | Through seq 172
+  completed | 第一只码蚁负责检查并回复。第一只码蚁负责检查并回复。第一只码蚁负~
+  65fed31c-632e-4b8b-ad92-0a4ccb3e1e43
+  Parent 5125d2e3-79c1-45d2-a929-c747be356144 | Attempt 0
+> completed | 第二只码蚁 👩‍💻 完成后向同伴报告。第二只码蚁 👩‍💻 完成后向同伴报告。~
+  267f702e-2f40-4bbb-8ab8-b83f6c774097
+  Parent 5125d2e3-79c1-45d2-a929-c747be356144 | Attempt 0
+End of catalog
+History is retained. Browsing does not rerun tasks.
+
+> Enter a task or /help
+Esc Back | Enter history | n/p pages"
+`;

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "renderer": "Ink 7.1.1",
+  "snapshots": {
+    "original queue list": "共享输入队列 · RAM-session\nm标记移动源，再选目标按m · x取消 · l纯移末尾\nready · 版本 8\n活动 stopping · Task task-A · 指导 关闭\n/queue mode queue|steer|interrupt-send 选择发送方式\n输入（本页最多20项） · 1/1\n> interrupt-send paused · 保留原输入，不自动重发 · none r2\n\n> 输入任务草稿或 /help\n↑↓选择 Enter详情 b全文 e编辑 c复制新稿",
+    "complete original body tail": "共享输入队列 · RAM-session\nm标记移动源，再选目标按m · x取消 · l纯移末尾\nready · 版本 8\n活动 stopping · Task task-A · 指导 关闭\n/queue mode queue|steer|interrupt-send 选择发送方式\n原始长正文\n原始长正文\n原始长正文\n原始长正文\n原始长正文\n原始长正文\n原始长正文\n原始长正文\n原始长正文\n原始长正文\nBODY_END\n图片 1 · image/png · auto · 8 base64字符（完整数据已保留）\n文件 1 · {\"path\":\"original.txt\"}\n意图 message · 操作 init\n\n> 输入任务草稿或 /help\n↑↓滚动 Esc列表",
+    "narrow queue frame": "共享输入队列 · RAM-session\nm标记移动源，再选目标按m · x取消 · l纯…\nready · 版本 8\n活动 stopping · Task task-A · 指导 关闭\n/queue mode queue|steer|interrupt-send…\n输入（本页最多20项） · 1/1\n> 保留原输入，不自动重发 · none r2\n\n> 输入任务草稿或 /help\n↑↓选择 Enter详情 b全文 e编辑 c复制新稿"
+  }
+}

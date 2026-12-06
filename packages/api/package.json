@@ -1,0 +1,390 @@
+{
+  "name": "@codant/api",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.23.4 <23 || >=24.20.0 <25"
+  },
+  "exports": {
+    "./session-queue-offline": {
+      "types": "./dist/session-queue-offline.d.ts",
+      "import": "./dist/session-queue-offline.js"
+    },
+    "./startup-diagnostic": {
+      "types": "./dist/startup-diagnostic.d.ts",
+      "import": "./dist/startup-diagnostic.js"
+    },
+    "./model-setup-client": {
+      "types": "./dist/model-setup-client.d.ts",
+      "import": "./dist/model-setup-client.js"
+    },
+    "./model-setup-protocol": {
+      "types": "./dist/model-setup-protocol.d.ts",
+      "import": "./dist/model-setup-protocol.js"
+    },
+    "./session-model-client": {
+      "types": "./dist/session-model-client.d.ts",
+      "import": "./dist/session-model-client.js"
+    },
+    "./session-model-protocol": {
+      "types": "./dist/session-model-protocol.d.ts",
+      "import": "./dist/session-model-protocol.js"
+    },
+    "./checker-host-entry": {
+      "types": "./dist/checker-host-entry.d.ts",
+      "import": "./dist/checker-host-entry.js"
+    },
+    "./history-attachment-protocol": {
+      "types": "./dist/history-attachment-protocol.d.ts",
+      "import": "./dist/history-attachment-protocol.js"
+    },
+    "./history-attachment-client": {
+      "types": "./dist/history-attachment-client.d.ts",
+      "import": "./dist/history-attachment-client.js"
+    },
+    "./local-clipboard": {
+      "types": "./dist/local-clipboard.d.ts",
+      "import": "./dist/local-clipboard.js"
+    },
+    "./history-copy": {
+      "types": "./dist/history-copy.d.ts",
+      "import": "./dist/history-copy.js"
+    },
+    "./task-change-protocol": {
+      "types": "./dist/task-change-protocol.d.ts",
+      "import": "./dist/task-change-protocol.js"
+    },
+    "./task-change-client": {
+      "types": "./dist/task-change-client.d.ts",
+      "import": "./dist/task-change-client.js"
+    },
+    "./workspace-diff-stats": {
+      "types": "./dist/workspace-diff-stats.d.ts",
+      "import": "./dist/workspace-diff-stats.js"
+    },
+    "./task-history-protocol": {
+      "types": "./dist/task-history-protocol.d.ts",
+      "import": "./dist/task-history-protocol.js"
+    },
+    "./task-history-client": {
+      "types": "./dist/task-history-client.d.ts",
+      "import": "./dist/task-history-client.js"
+    },
+    "./model-capacity-client": {
+      "types": "./dist/model-capacity-client.d.ts",
+      "import": "./dist/model-capacity-client.js"
+    },
+    "./model-capacity-protocol": {
+      "types": "./dist/model-capacity-protocol.d.ts",
+      "import": "./dist/model-capacity-protocol.js"
+    },
+    "./sqlite-outbox": {
+      "types": "./dist/sqlite-outbox.d.ts",
+      "import": "./dist/sqlite-outbox.js"
+    },
+    "./session-queue-client": {
+      "types": "./dist/session-queue-client.d.ts",
+      "import": "./dist/session-queue-client.js"
+    },
+    "./session-queue-body-client": {
+      "types": "./dist/session-queue-body-client.d.ts",
+      "import": "./dist/session-queue-body-client.js"
+    },
+    "./session-queue-protocol": {
+      "types": "./dist/session-queue-protocol.d.ts",
+      "import": "./dist/session-queue-protocol.js"
+    },
+    "./session-input-view-protocol": {
+      "types": "./dist/session-input-view-protocol.d.ts",
+      "import": "./dist/session-input-view-protocol.js"
+    },
+    "./session-input-view-client": {
+      "types": "./dist/session-input-view-client.d.ts",
+      "import": "./dist/session-input-view-client.js"
+    },
+    "./session-output-client": {
+      "types": "./dist/session-output-client.d.ts",
+      "import": "./dist/session-output-client.js"
+    },
+    "./session-output-protocol": {
+      "types": "./dist/session-output-protocol.d.ts",
+      "import": "./dist/session-output-protocol.js"
+    },
+    "./approval-notice-protocol": {
+      "types": "./dist/approval-notice-protocol.d.ts",
+      "import": "./dist/approval-notice-protocol.js"
+    },
+    "./ide-record-reader": {
+      "types": "./dist/ide-record-reader.d.ts",
+      "import": "./dist/ide-record-reader.js"
+    },
+    "./workspace-diff-decoder": {
+      "types": "./dist/workspace-diff-decoder.d.ts",
+      "import": "./dist/workspace-diff-decoder.js"
+    },
+    "./workspace-diff-client": {
+      "types": "./dist/workspace-diff-client.d.ts",
+      "import": "./dist/workspace-diff-client.js"
+    },
+    "./workspace-diff-protocol": {
+      "types": "./dist/workspace-diff-protocol.d.ts",
+      "import": "./dist/workspace-diff-protocol.js"
+    },
+    "./usage-client": {
+      "types": "./dist/usage-client.d.ts",
+      "import": "./dist/usage-client.js"
+    },
+    "./session-usage-protocol": {
+      "types": "./dist/session-usage-protocol.d.ts",
+      "import": "./dist/session-usage-protocol.js"
+    },
+    "./task-plan-protocol": {
+      "types": "./dist/task-plan-protocol.d.ts",
+      "import": "./dist/task-plan-protocol.js"
+    },
+    "./session-plan-protocol": {
+      "types": "./dist/session-plan-protocol.d.ts",
+      "import": "./dist/session-plan-protocol.js"
+    },
+    "./task-observe-protocol": {
+      "types": "./dist/task-observe-protocol.d.ts",
+      "import": "./dist/task-observe-protocol.js"
+    },
+    "./task-query-client": {
+      "types": "./dist/task-query-client.d.ts",
+      "import": "./dist/task-query-client.js"
+    },
+    "./plan-client": {
+      "types": "./dist/plan-client.d.ts",
+      "import": "./dist/plan-client.js"
+    },
+    "./file-suggestion-client": {
+      "types": "./dist/file-suggestion-client.d.ts",
+      "import": "./dist/file-suggestion-client.js"
+    },
+    "./file-suggestion-protocol": {
+      "types": "./dist/file-suggestion-protocol.d.ts",
+      "import": "./dist/file-suggestion-protocol.js"
+    },
+    "./daily-input-protocol": {
+      "types": "./dist/daily-input-protocol.d.ts",
+      "import": "./dist/daily-input-protocol.js"
+    },
+    "./daily-protocol": {
+      "types": "./dist/daily-protocol.d.ts",
+      "import": "./dist/daily-protocol.js"
+    },
+    "./network-protocol": {
+      "types": "./dist/network-protocol.d.ts",
+      "import": "./dist/network-protocol.js"
+    },
+    "./network-client": {
+      "types": "./dist/network-client.d.ts",
+      "import": "./dist/network-client.js"
+    },
+    "./exec": {
+      "types": "./dist/exec.d.ts",
+      "import": "./dist/exec.js"
+    },
+    "./exec-client": {
+      "types": "./dist/exec-client.d.ts",
+      "import": "./dist/exec-client.js"
+    },
+    "./exec-protocol": {
+      "types": "./dist/exec-protocol.d.ts",
+      "import": "./dist/exec-protocol.js"
+    },
+    "./mcp-protocol": {
+      "types": "./dist/mcp-protocol.d.ts",
+      "import": "./dist/mcp-protocol.js"
+    },
+    "./mcp-client": {
+      "types": "./dist/mcp-client.d.ts",
+      "import": "./dist/mcp-client.js"
+    },
+    "./mcp-ipc": {
+      "types": "./dist/mcp-ipc.d.ts",
+      "import": "./dist/mcp-ipc.js"
+    },
+    "./skill-import-entry": {
+      "types": "./dist/skill-import-entry.d.ts",
+      "import": "./dist/skill-import-entry.js"
+    },
+    "./skills-protocol": {
+      "types": "./dist/skills-protocol.d.ts",
+      "import": "./dist/skills-protocol.js"
+    },
+    "./skill-client": {
+      "types": "./dist/skill-client.d.ts",
+      "import": "./dist/skill-client.js"
+    },
+    "./session-handshake": {
+      "types": "./dist/session-handshake.d.ts",
+      "import": "./dist/session-handshake.js"
+    },
+    "./protocol": {
+      "types": "./dist/protocol.d.ts",
+      "import": "./dist/protocol.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.js"
+    },
+    "./framing": {
+      "types": "./dist/framing.d.ts",
+      "import": "./dist/framing.js"
+    },
+    "./daemon": {
+      "types": "./dist/daemon.d.ts",
+      "import": "./dist/daemon.js"
+    },
+    "./bridge": {
+      "types": "./dist/bridge.d.ts",
+      "import": "./dist/bridge.js"
+    },
+    "./hunt-protocol": {
+      "types": "./dist/hunt-protocol.d.ts",
+      "import": "./dist/hunt-protocol.js"
+    },
+    "./hunt-client": {
+      "types": "./dist/hunt-client.d.ts",
+      "import": "./dist/hunt-client.js"
+    },
+    "./hunt-artifact-protocol": {
+      "types": "./dist/hunt-artifact-protocol.d.ts",
+      "import": "./dist/hunt-artifact-protocol.js"
+    },
+    "./hunt-artifact-client": {
+      "types": "./dist/hunt-artifact-client.d.ts",
+      "import": "./dist/hunt-artifact-client.js"
+    },
+    "./hunt": {
+      "types": "./dist/hunt.d.ts",
+      "import": "./dist/hunt.js"
+    },
+    "./model": {
+      "types": "./dist/model.d.ts",
+      "import": "./dist/model.js"
+    },
+    "./chat": {
+      "types": "./dist/chat.d.ts",
+      "import": "./dist/chat.js"
+    },
+    "./ide-bridge": {
+      "types": "./dist/ide-bridge.d.ts",
+      "import": "./dist/ide-bridge.js"
+    },
+    "./workspace-diff": {
+      "types": "./dist/workspace-diff.d.ts",
+      "import": "./dist/workspace-diff.js"
+    },
+    "./mcp-server": {
+      "types": "./dist/mcp-server.d.ts",
+      "import": "./dist/mcp-server.js"
+    },
+    "./image-input-protocol": {
+      "types": "./dist/image-input-protocol.d.ts",
+      "import": "./dist/image-input-protocol.js"
+    },
+    "./session-input-protocol": {
+      "types": "./dist/session-input-protocol.d.ts",
+      "import": "./dist/session-input-protocol.js"
+    },
+    "./session-image-client": {
+      "types": "./dist/session-image-client.d.ts",
+      "import": "./dist/session-image-client.js"
+    },
+    "./local-image-input": {
+      "types": "./dist/local-image-input.d.ts",
+      "import": "./dist/local-image-input.js"
+    },
+    "./model-list-protocol": {
+      "types": "./dist/model-list-protocol.d.ts",
+      "import": "./dist/model-list-protocol.js"
+    },
+    "./model-status-client": {
+      "types": "./dist/model-status-client.d.ts",
+      "import": "./dist/model-status-client.js"
+    },
+    "./model-discovery-protocol": {
+      "types": "./dist/model-discovery-protocol.d.ts",
+      "import": "./dist/model-discovery-protocol.js"
+    },
+    "./model-discovery-client": {
+      "types": "./dist/model-discovery-client.d.ts",
+      "import": "./dist/model-discovery-client.js"
+    },
+    "./hook-diagnostic-protocol": {
+      "types": "./dist/hook-diagnostic-protocol.d.ts",
+      "import": "./dist/hook-diagnostic-protocol.js"
+    },
+    "./log-protocol": {
+      "types": "./dist/log-protocol.d.ts",
+      "import": "./dist/log-protocol.js"
+    },
+    "./log-client": {
+      "types": "./dist/log-client.d.ts",
+      "import": "./dist/log-client.js"
+    },
+    "./log-query": {
+      "types": "./dist/log-query.d.ts",
+      "import": "./dist/log-query.js"
+    },
+    "./sandbox": {
+      "types": "./dist/sandbox.d.ts",
+      "import": "./dist/sandbox.js"
+    },
+    "./sandbox-client": {
+      "types": "./dist/sandbox-client.d.ts",
+      "import": "./dist/sandbox-client.js"
+    },
+    "./sandbox-protocol": {
+      "types": "./dist/sandbox-protocol.d.ts",
+      "import": "./dist/sandbox-protocol.js"
+    },
+    "./memory-usage-protocol": {
+      "types": "./dist/memory-usage-protocol.d.ts",
+      "import": "./dist/memory-usage-protocol.js"
+    },
+    "./memory-usage-client": {
+      "types": "./dist/memory-usage-client.d.ts",
+      "import": "./dist/memory-usage-client.js"
+    },
+    "./command-rule-client": {
+      "types": "./dist/command-rule-client.d.ts",
+      "import": "./dist/command-rule-client.js"
+    },
+    "./command-rule-protocol": {
+      "types": "./dist/command-rule-protocol.d.ts",
+      "import": "./dist/command-rule-protocol.js"
+    },
+    "./desktop-client": {
+      "types": "./dist/desktop-client.d.ts",
+      "import": "./dist/desktop-client.js"
+    },
+    "./desktop-protocol": {
+      "types": "./dist/desktop-protocol.d.ts",
+      "import": "./dist/desktop-protocol.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --pretty false",
+    "lint": "eslint .",
+    "format": "prettier --write src test --no-error-on-unmatched-pattern",
+    "test": "vitest run",
+    "gen": "tsc -b && node dist/generate.js"
+  },
+  "dependencies": {
+    "@codant/core": "workspace:*",
+    "stream-chain": "4.2.5",
+    "stream-json": "3.7.0",
+    "ws": "^8.21.3",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "@types/ws": "8.18.1"
+  }
+}

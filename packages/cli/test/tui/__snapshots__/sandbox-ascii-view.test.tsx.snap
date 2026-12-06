@@ -1,0 +1,47 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders ASCII sandbox diagnostics and preserves read-only pagination 1`] = `
+"codant | Workspace fixture
+Model connection unavailable
+Last check succeeded | /status
+
+               ###        #      ###
+          ##      ###    #    ###                 #   #  #           #  #   #          #   #    #
+            #  #    ##   #   ##  #######      ##   #    # ###    ##   #    # ###    ##  ##    #####
+            #######  ###### ## ###########     ################   ################   ################
+           ################################   #### # #  ######   #### # #  ######   #### # #  ######
+            ######   #  ##   # ###########       ##   #  ##          #   #  #           #  #   #
+          ###       #    #    #     #
+                ####    ##     ####
+               #        #          #
+
+                                                    ##                              ##
+                                                    ##                              ##
+                      ########    ######      ########    ######    ########    ##########
+                    ##          ##      ##  ##      ##          ##  ##      ##      ##
+                    ##          ##      ##  ##      ##    ########  ##      ##      ##
+                    ##          ##      ##  ##      ##  ##      ##  ##      ##      ##  ##
+                      ########    ######      ########    ########  ##      ##        ##
+
+- Sandbox diagnostics | Current daemon | win32 | read-only
+  Data directory: "[data root]"
+  Workspace: "[workspace]"
+  Helper: missing | Version unknown | 原执行器原因
+  Directory layout: inspected | canonical_metadata_inspected
+  Local setup: unknown | 原初始化说明
+  Tool network: unknown | Original owner unknown | Policy unknown
+  Runtime: unknown | Original owner unknown
+  Execution resources: Active unknown | Retained unknown | Confirmed closed unknown
+  Original process tree closure: Unknown
+  Native verification: not verified. Read-only diagnostics do not verify execution or isolation.
+  Daemon guidance: 后台原指引
+  List paths and execution resources with /sandbox resources. History and resources with unconfirmed closure ar
+  e retained.
+  /sandbox to refresh | /sandbox resources to list resources | PgUp/PgDn to scroll
+
+
+
+---------------------------------------------------------------------------------------------------------------
+> Enter a task or /help
+Ctrl+N new line | Ctrl+G help | /mode permissions | Ctrl+P paste | Ctrl+R check"
+`;

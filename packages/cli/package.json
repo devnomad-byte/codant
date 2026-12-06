@@ -1,0 +1,35 @@
+{
+  "name": "codant",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.23.4 <23 || >=24.20.0 <25"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --pretty false",
+    "lint": "eslint .",
+    "format": "prettier --write src test --no-error-on-unmatched-pattern",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@codant/api": "workspace:*",
+    "ink": "7.1.1",
+    "react": "19.3.0",
+    "string-width": "8.2.2"
+  },
+  "bin": {
+    "codant": "./dist/index.js"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0"
+  }
+}

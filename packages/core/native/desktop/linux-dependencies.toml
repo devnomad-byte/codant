@@ -1,0 +1,33 @@
+# Linux-only B1 proposals; ROOT owns the shared Cargo.toml and exact lock graph.
+# Official crate metadata and version API checked 2026-10-13. No OS examples executed.
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "=5.19.0", default-features = false, features = ["tokio"] }
+tokio = { version = "=1.53.2", default-features = false, features = ["rt", "rt-multi-thread", "net", "time", "macros"] }
+futures-util = { version = "=0.3.34", default-features = false, features = ["std", "async-await"] }
+url = "=2.5.8"
+x11rb = { version = "=0.14.0", default-features = false, features = ["randr", "image", "xtest"] }
+png = "=0.18.1"
+libc = "=0.2.190"
+pipewire = { version = "=0.10.1", features = ["v0_3_44"] }
+atspi = { version = "=0.30.0", default-features = false, features = ["connection", "proxies", "tokio"] }
+gtk4 = { version = "=0.11.5", default-features = false }
+
+# B3: GTK4 is used only by the explicitly requested native local region chooser.
+# Upstream release 2026-09-20; MIT bindings (system GTK LGPL-2.1, dynamically linked),
+# Rust 1.92, 507368-byte crate archive, 13 normal direct dependencies. GTK >=4.0;
+# exact locked transitive size is ROOT's lock-graph check. GTK3 is unmaintained;
+# GDK alone supplies no native drawing/selection widget, portal Screenshot gives no
+# persistent region coordinates, and a compositor-specific overlay is not portable.
+# RustSec 2024-0429 affects glib <0.20; GTK4's glib ^0.22 is patched. Full lock audit pending.
+# https://crates.io/api/v1/crates/gtk4/0.11.5 ; https://github.com/gtk-rs/gtk4-rs/tree/0.11.5
+# Tokio one worker keeps the original clipboard transfer responder alive while idle.
+
+# Five checks: all upstreams actively publish maintained releases; MIT or MIT/Apache-2.0;
+# package archives respectively 187145/928280/169782/86512/219227/125800 bytes.
+# Exact selected transitive graph/advisories remain ROOT's lock-generation check.
+# zbus replaces ashpd because ashpd waits for Response before exposing Request::close.
+# Pure-Rust x11rb avoids libxcb/GTK; png avoids a full image-codec suite; url safely parses
+# the portal file URI (no home-made percent/path parser). No GStreamer/PipeWire dependency
+# is needed for the B1 one-shot attachment; B2 retained ScreenCast is a separate increment.
+# Sources: https://docs.rs/zbus/5.19.0/zbus/ ; https://docs.rs/x11rb/0.14.0/x11rb/ ;
+# https://docs.rs/png/0.18.1/png/ ; https://docs.rs/ashpd/latest/src/ashpd/proxy.rs.html

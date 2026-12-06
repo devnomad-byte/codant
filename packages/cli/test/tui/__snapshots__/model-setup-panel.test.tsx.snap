@@ -1,0 +1,440 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`keeps ASCII first model setup readable from provider selection to an explicitly saved credential > ASCII credential storage and save 1`] = `
+"Model setup - Confirm save
+Operation: test / completed / settled
+Model: fixture-model
+Context: 64000 / Output: 1024
+Chat field: max_completion_tokens
+Image check: off; image capability will not be declared
+plain: pass / 1ms
+streaming: pass / 1ms
+tool_use: pass / 1ms
+json_mode: pass / 1ms
+Alias: my-alias / set as global default
+New credential storage: auth file (plaintext; protect this file and old backups
+)
+The new connection has its own ID and credential entry. An unconfirmed save wil
+l not be retried.
+> Save the tested configuration
+  Back to check results
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+L Chinese / Esc cancel / Enter confirm / Up/Down / PgUp/PgDn / r"
+`;
+
+exports[`keeps ASCII first model setup readable from provider selection to an explicitly saved credential > ASCII fixed credential mask 1`] = `
+"Model setup - Enter credential
+Setup in this terminal. Existing sessions, drafts, attachments and tasks are re
+tained.
+Provider: provider-0 / configured
+Endpoint: https://fixture.invalid/v1
+Protocol: openai-chat-completions / Auth: credential
+Config source: /RAM/config.toml
+Draft ID: 00000000-0000-4000-8000-000000000001 / revision 0
+Typing and pasted text are hidden. The credential has not been saved to disk or
+ keyring.
+Enter credential: [entered, hidden]
+> Confirm input
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+L Chinese / Esc cancel / Enter confirm / Up/Down / PgUp/PgDn / r"
+`;
+
+exports[`keeps ASCII first model setup readable from provider selection to an explicitly saved credential > ASCII provider selection 1`] = `
+"Model setup - Choose a provider
+Setup in this terminal. Existing sessions, drafts, attachments and tasks are re
+tained.
+Daemon config: /RAM/config.toml
+Providers on this page: 20 / 23 total
+> provider-0 / builtin / openai-chat-completions
+  provider-1 / configured / openai-chat-completions
+  provider-2 / configured / openai-chat-completions
+  provider-3 / configured / openai-chat-completions
+  provider-4 / configured / openai-chat-completions
+  provider-5 / configured / openai-chat-completions
+  provider-6 / configured / openai-chat-completions
+  provider-7 / configured / openai-chat-completions
+  provider-8 / configured / openai-chat-completions
+  provider-9 / configured / openai-chat-completions
+  provider-10 / configured / openai-chat-completions
+  provider-11 / configured / openai-chat-completions
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+L Chinese / Esc cancel / Enter confirm / Up/Down / PgUp/PgDn / r"
+`;
+
+exports[`keeps secret input private across narrow resize and approval, then cancels the actual held test before returning to the draft > approval supersedes setup input 1`] = `
+"待审批 · 1/2 PgUp/PgDn
+审批 approval-first
+write_file → owned.txt
+  本次批准
+  本会话自动
+▶ 拒绝
+  中止
+↑↓ 选择 · Enter 确认 ·
+Esc 拒绝 · Ctrl+E 输入"
+`;
+
+exports[`keeps secret input private across narrow resize and approval, then cancels the actual held test before returning to the draft > cancelled original test preserves draft and task 1`] = `
+"码蚁 / codant · 工作区 /RAM/work
+模型接入尚未开放
+最近探测成功 · /status
+     ▄    ▄   ▄          ▄   ▄  ▄           ▄  ▄   ▄          ▄   ▄    ▄
+  ▀▄  ▀█    █▀▄▄▄    ▀▄   █    █ ▄▄▄    ▀▄   █    █ ▄▄▄    ▀▄  ▀█    █▀▄▄▄
+   ████▄████▄█████▄   ████▄████▄█████▄   ████▄████▄█████▄   ████▄████▄█████▄
+  ▄█▀▀ ▄ ▀  ▄▀▀█▀▀   ▄█▀▀ ▄ ▀  ▄▀▀█▀▀   ▄█▀▀ ▄ ▀  ▄▀▀█▀▀   ▄█▀▀ ▄ ▀  ▄▀▀█▀▀
+     ▀▀  █   ▀▀         ▀▀   █  ▀▀          ▀   █  ▀           ▀  █   ▀
+
+                                      █               █
+                                      █               █
+                       ████  ███   ████  ███  ████  █████
+                      █     █   █ █   █     █ █   █   █
+                      █     █   █ █   █  ████ █   █   █
+                      █     █   █ █   █ █   █ █   █   █ █
+                       ████  ███   ████  ████ █   █    █
+
+  原任务保留
+───────────────────────────────────────────────────────────────────────────────
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+N 换行 · Ctrl+G 帮助 · /mode 权限 · Ctrl+P 粘贴模式 · Ctrl+R 探测"
+`;
+
+exports[`keeps secret input private across narrow resize and approval, then cancels the actual held test before returning to the draft > narrow hidden input 1`] = `
+"模型首配 · 输入隐藏凭证
+证库。
+输入隐藏凭证：（输入隐…
+
+待发图片 1/4 · Ctrl+D …
+1 original.p… 1KiB auto
+> 原草稿与图片保留
+Ctrl+L EN Esc Enter r"
+`;
+
+exports[`opens from the authoritative empty model list, pages services and models, hides a new key and completes tested auth-file setup without changing the draft > cancel returns to original welcome 1`] = `
+"码蚁 / codant · 工作区 /RAM/work
+模型接入尚未开放
+最近探测成功 · /status
+     ▄    ▄   ▄          ▄   ▄  ▄           ▄  ▄   ▄          ▄   ▄    ▄
+  ▀▄  ▀█    █▀▄▄▄    ▀▄   █    █ ▄▄▄    ▀▄   █    █ ▄▄▄    ▀▄  ▀█    █▀▄▄▄
+   ████▄████▄█████▄   ████▄████▄█████▄   ████▄████▄█████▄   ████▄████▄█████▄
+  ▄█▀▀ ▄ ▀  ▄▀▀█▀▀   ▄█▀▀ ▄ ▀  ▄▀▀█▀▀   ▄█▀▀ ▄ ▀  ▄▀▀█▀▀   ▄█▀▀ ▄ ▀  ▄▀▀█▀▀
+     ▀▀  █   ▀▀         ▀▀   █  ▀▀          ▀   █  ▀           ▀  █   ▀
+
+                                      █               █
+                                      █               █
+                       ████  ███   ████  ███  ████  █████
+                      █     █   █ █   █     █ █   █   █
+                      █     █   █ █   █  ████ █   █   █
+                      █     █   █ █   █ █   █ █   █   █ █
+                       ████  ███   ████  ████ █   █    █
+
+  原任务保留
+───────────────────────────────────────────────────────────────────────────────
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+N 换行 · Ctrl+G 帮助 · /mode 权限 · Ctrl+P 粘贴模式 · Ctrl+R 探测"
+`;
+
+exports[`opens from the authoritative empty model list, pages services and models, hides a new key and completes tested auth-file setup without changing the draft > committed original configuration 1`] = `
+"模型首配 · 提交结果
+操作ID：00000000-0000-4000-8000-000000000005
+操作：commit · completed · 已收束
+型号：model-20
+上下文：64000 · 输出：1024
+Chat字段：默认
+图片检测：未选择，不声明图片能力
+plain: pass · 1ms
+streaming: pass · 1ms
+tool_use: pass · 1ms
+json_mode: pass · 1ms
+提交ID：00000000-0000-4000-8000-000000000005
+保存：committed · 配置发布：true
+配置已发布
+新凭证关联：无已知孤立凭证
+› 继续添加模型
+  返回欢迎 / 当前会话
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+L English / Esc取消 / Enter确认 / r原ID查询 / ↑↓选择 / PgUp/PgDn翻文"
+`;
+
+exports[`opens from the authoritative empty model list, pages services and models, hides a new key and completes tested auth-file setup without changing the draft > credential storage warning 1`] = `
+"模型首配 · 凭证存储
+当前终端首配 · 原会话、草稿、附件与任务保留
+服务：provider-0 · configured
+目的端点：https://fixture.invalid/v1
+协议：openai-chat-completions · 鉴权：credential
+配置来源：/RAM/config.toml
+草稿ID：00000000-0000-4000-8000-000000000001 · revision 3
+操作ID：00000000-0000-4000-8000-000000000004
+操作：test · completed · 已收束
+› 认证文件（明文；旧备份可能含密钥）
+  系统凭证库 keyring（不可用则失败，不降级）
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+L English / Esc取消 / Enter确认 / r原ID查询 / ↑↓选择 / PgUp/PgDn翻文"
+`;
+
+exports[`opens from the authoritative empty model list, pages services and models, hides a new key and completes tested auth-file setup without changing the draft > hidden credential 1`] = `
+"模型首配 · 输入隐藏凭证
+当前终端首配 · 原会话、草稿、附件与任务保留
+服务：provider-0 · configured
+目的端点：https://fixture.invalid/v1
+协议：openai-chat-completions · 鉴权：credential
+配置来源：/RAM/config.toml
+草稿ID：00000000-0000-4000-8000-000000000001 · revision 0
+字符与粘贴均隐藏；尚未保存到认证文件或系统凭证库。
+输入隐藏凭证：（已输入，隐藏）
+› 确认输入
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+L English / Esc取消 / Enter确认 / r原ID查询 / ↑↓选择 / PgUp/PgDn翻文"
+`;
+
+exports[`opens from the authoritative empty model list, pages services and models, hides a new key and completes tested auth-file setup without changing the draft > normalized destination before credential 1`] = `
+"模型首配 · 确认实际目的地
+当前终端首配 · 原会话、草稿、附件与任务保留
+服务：provider-0 · configured
+目的端点：https://fixture.invalid/v1
+协议：openai-chat-completions · 鉴权：credential
+配置来源：/RAM/config.toml
+草稿ID：00000000-0000-4000-8000-000000000001 · revision 0
+› 确认已展示的规范端点与协议
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+L English / Esc取消 / Enter确认 / r原ID查询 / ↑↓选择 / PgUp/PgDn翻文"
+`;
+
+exports[`opens from the authoritative empty model list, pages services and models, hides a new key and completes tested auth-file setup without changing the draft > output budget guidance 1`] = `
+"模型首配 · 输出上限
+当前终端首配 · 原会话、草稿、附件与任务保留
+服务：provider-0 · configured
+目的端点：https://fixture.invalid/v1
+协议：openai-chat-completions · 鉴权：credential
+配置来源：/RAM/config.toml
+草稿ID：00000000-0000-4000-8000-000000000001 · revision 2
+操作ID：00000000-0000-4000-8000-000000000003
+操作：discover · completed · 已收束
+输出可能含思考；按服务型号上限设置正整数，留空沿后台默认。
+输出上限：▏
+› 确认输入
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+L English / Esc取消 / Enter确认 / r原ID查询 / ↑↓选择 / PgUp/PgDn翻文"
+`;
+
+exports[`opens from the authoritative empty model list, pages services and models, hides a new key and completes tested auth-file setup without changing the draft > tested save confirmation 1`] = `
+"模型首配 · 确认保存
+草稿ID：00000000-0000-4000-8000-000000000001 · revision 3
+操作ID：00000000-0000-4000-8000-000000000004
+操作：test · completed · 已收束
+型号：model-20
+上下文：64000 · 输出：1024
+Chat字段：默认
+图片检测：未选择，不声明图片能力
+plain: pass · 1ms
+streaming: pass · 1ms
+tool_use: pass · 1ms
+json_mode: pass · 1ms
+别名：my-alias · 不改变全局默认
+新凭证存储：认证文件（明文；请保护文件及旧备份）
+新连接使用新ID，仅新凭证分节；发布结果不明不重放。
+› 确认保存上述已测试候选
+  返回检查结果
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+L English / Esc取消 / Enter确认 / r原ID查询 / ↑↓选择 / PgUp/PgDn翻文"
+`;
+
+exports[`opens from the authoritative empty model list, pages services and models, hides a new key and completes tested auth-file setup without changing the draft > welcome provider directory 1`] = `
+"模型首配 · 选择服务
+当前终端首配 · 原会话、草稿、附件与任务保留
+daemon配置：/RAM/config.toml
+完整分页目录：本页20项 / 总计23项
+› provider-0 · builtin · openai-chat-completions
+  provider-1 · configured · openai-chat-completions
+  provider-2 · configured · openai-chat-completions
+  provider-3 · configured · openai-chat-completions
+  provider-4 · configured · openai-chat-completions
+  provider-5 · configured · openai-chat-completions
+  provider-6 · configured · openai-chat-completions
+  provider-7 · configured · openai-chat-completions
+  provider-8 · configured · openai-chat-completions
+  provider-9 · configured · openai-chat-completions
+  provider-10 · configured · openai-chat-completions
+  provider-11 · configured · openai-chat-completions
+  provider-12 · configured · openai-chat-completions
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+L English / Esc取消 / Enter确认 / r原ID查询 / ↑↓选择 / PgUp/PgDn翻文"
+`;
+
+exports[`reuses the original configured credential and refuses save after failed fixed checks until an explicit fresh test passes > failed fixed checks keep original config 1`] = `
+"模型首配 · 显式测试
+协议：openai-chat-completions · 鉴权：credential
+配置来源：/RAM/config.toml
+草稿ID：00000000-0000-4000-8000-000000000001 · revision 2
+操作ID：00000000-0000-4000-8000-000000000003
+操作：test · completed · 已收束
+型号：configured-model
+上下文：64000 · 输出：1024
+Chat字段：max_completion_tokens
+图片检测：未选择，不声明图片能力
+plain: fail · 1ms
+streaming: pass · 1ms
+tool_use: pass · 1ms
+json_mode: pass · 1ms
+点击测试将调用固定普通/流式/工具协议/JSON四项；不上传项目内容、不执行工具。
+› 显式运行固定检查
+  修改型号与预算（须重新测试）
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+L English / Esc取消 / Enter确认 / r原ID查询 / ↑↓选择 / PgUp/PgDn翻文"
+`;
+
+exports[`shows the original unknown commit ID and queries that ID without replaying keyring save > unknown original commit ID 1`] = `
+"模型首配 · 提交结果
+当前终端首配 · 原会话、草稿、附件与任务保留
+待确认操作ID：00000000-0000-4000-8000-000000000004
+服务：provider-0 · configured
+目的端点：https://fixture.invalid/v1
+协议：openai-chat-completions · 鉴权：credential
+配置来源：/RAM/config.toml
+草稿ID：00000000-0000-4000-8000-000000000001 · revision 2
+操作ID：00000000-0000-4000-8000-000000000003
+操作：test · completed · 已收束
+结果未确认：按r查询原ID，不重发、不清除凭证。
+配置发布结果未知，可能已发布；按原提交ID核查。
+结果尚未确认；保留原ID，按r只读查询，不重发。
+型号：unknown-model
+上下文：64000 · 输出：1024
+Chat字段：max_completion_tokens
+图片检测：未选择，不声明图片能力
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+L English / Esc取消 / Enter确认 / r原ID查询 / ↑↓选择 / PgUp/PgDn翻文"
+`;
+
+exports[`shows the original unknown commit ID and queries that ID without replaying keyring save > unknown retains original commit ID 1`] = `
+"模型首配 · 提交结果
+配置来源：/RAM/config.toml
+草稿ID：00000000-0000-4000-8000-000000000001 · revision 2
+操作ID：00000000-0000-4000-8000-000000000003
+操作：test · completed · 已收束
+结果未确认：按r查询原ID，不重发、不清除凭证。
+配置发布结果未知，可能已发布；按原提交ID核查。
+结果尚未确认；保留原ID，按r只读查询，不重发。
+型号：unknown-model
+上下文：64000 · 输出：1024
+Chat字段：max_completion_tokens
+图片检测：未选择，不声明图片能力
+plain: pass · 1ms
+streaming: pass · 1ms
+tool_use: pass · 1ms
+json_mode: pass · 1ms
+› 查询原操作（不重发）
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+L English / Esc取消 / Enter确认 / r原ID查询 / ↑↓选择 / PgUp/PgDn翻文"
+`;
+
+exports[`starts a fresh draft after saving and reopening, with empty model input, a new alias and accurate configured-credential save details > reopened draft reuses the configured credential without rewriting it 1`] = `
+"模型首配 · 确认保存
+草稿ID：00000000-0000-4000-8000-000000000005 · revision 2
+操作ID：00000000-0000-4000-8000-000000000007
+操作：test · completed · 已收束
+型号：model-B
+上下文：保守默认 · 输出：默认
+Chat字段：默认
+图片检测：未选择，不声明图片能力
+plain: pass · 1ms
+streaming: pass · 1ms
+tool_use: pass · 1ms
+json_mode: pass · 1ms
+别名：model-B · 不改变全局默认
+凭证：复用原连接已有受保护来源，不写新凭证。
+发布结果不明不重放。
+› 确认保存上述已测试候选
+  返回检查结果
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+L English / Esc取消 / Enter确认 / r原ID查询 / ↑↓选择 / PgUp/PgDn翻文"
+`;
+
+exports[`switches model setup language in place without resending or losing a typed credential > English after toggling with a masked credential 1`] = `
+"Host access: revoked /computer status
+Model setup - Enter credential
+Setup in this terminal. Existing sessions, drafts, attachments and tasks are re
+tained.
+Provider: provider-0 / configured
+Endpoint: https://fixture.invalid/v1
+Protocol: openai-chat-completions / Auth: credential
+Config source: /RAM/config.toml
+Draft ID: 00000000-0000-4000-8000-000000000001 / revision 0
+Typing and pasted text are hidden. The credential has not been saved to disk or
+ keyring.
+Enter credential: [entered, hidden]
+> Confirm input
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+L Chinese / Esc cancel / Enter confirm / Up/Down / PgUp/PgDn / r"
+`;
+
+exports[`switches model setup language in place without resending or losing a typed credential > switch same provider panel to English 1`] = `
+"Host access: revoked /computer status
+Model setup - Choose a provider
+Setup in this terminal. Existing sessions, drafts, attachments and tasks are re
+tained.
+Daemon config: /RAM/config.toml
+Providers on this page: 20 / 23 total
+> provider-0 / builtin / openai-chat-completions
+  provider-1 / configured / openai-chat-completions
+  provider-2 / configured / openai-chat-completions
+  provider-3 / configured / openai-chat-completions
+  provider-4 / configured / openai-chat-completions
+  provider-5 / configured / openai-chat-completions
+  provider-6 / configured / openai-chat-completions
+  provider-7 / configured / openai-chat-completions
+  provider-8 / configured / openai-chat-completions
+  provider-9 / configured / openai-chat-completions
+  provider-10 / configured / openai-chat-completions
+
+待发图片 1/4 · Ctrl+D 移除末张
+1 original.png 1KiB auto
+> 原草稿与图片保留
+Ctrl+L Chinese / Esc cancel / Enter confirm / Up/Down / PgUp/PgDn / r"
+`;
