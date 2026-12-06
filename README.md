@@ -62,7 +62,9 @@ For example, a scout can send the location of a test to a running worker that is
 
 ## Coordination design
 
-The coordination loop is visible in the running code. A worker proposes a scoped child task, the host decides when it can run, and the child’s outcome feeds back into the parent task. Each round of dispatch reads the current task state.
+Codant’s core design draws inspiration from **African army ants** (*Dorylus*). Their collective foraging shows how ants can coordinate as a colony by responding to signals such as pheromone trails. [Research on army ant collective foraging](https://pmc.ncbi.nlm.nih.gov/articles/PMC8179172/)
+
+Codant applies that idea to coding tasks. A scout’s result can leave a useful lead or flag uncertainty on the parent task. The scheduler considers those signals when deciding which proposed subtasks can run next.
 
 The parent worker can propose scoped subtasks as it learns more about the code. The scheduler decides whether each proposed task is ready to run, needs to wait, or must be rejected. The queen owns agent lifecycle, and the local daemon holds the authoritative task state. Models interpret the goal and propose work within the available tools. Runtime rules govern admission and completion. The number and order of subtasks can change with the work. [Subtask admission](./packages/api/src/scout-subtasks.ts) · [Queen lifecycle](./packages/core/src/ant/queen.ts)
 
