@@ -4,7 +4,7 @@
 
 <h1 align="center">Codant · 码蚁</h1>
 
-<p align="center"><strong>把代码任务交给蚁群，在终端看到每一步分工和改动。</strong></p>
+<p align="center"><strong>用终端里的编码 harness 验证群智能体协作。</strong></p>
 
 <p align="center">
   <a href="https://github.com/devnomad-byte/codant/stargazers">★ GitHub 星标 0</a>
@@ -19,22 +19,46 @@
 </p>
 
 <p align="center">
+  <a href="#码蚁适合做什么">能做什么</a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="#蚁群分工">蚁群分工</a> ·
   <a href="#核心设计">核心设计</a> ·
   <a href="#架构">架构</a> ·
-  <a href="#社区">社区</a>
+  <a href="#社区">社区</a> ·
+  <a href="https://codantai.org">官网</a>
 </p>
 
-给码蚁一个跨文件的任务，它可以派侦察蚁找出相关代码，再把能独立处理的部分交给工蚁。结果回到同一项任务里，你可以在终端看谁接了哪一部分、遇到了什么阻塞，以及最终改了哪些文件。
+码蚁是一个受蚁群启发的编码 harness，让一组智能体协作完成仓库任务。你给出目标，智能体共用一块任务看板。一只蚂蚁的发现、阻塞或成果，会影响蚁群接下来做什么。终端里可以查看分工、排队情况，以及最终差异的证据。本地后台持有共享状态，并管理工具权限、文件范围和并发限制。
 
-- **共享一份任务状态。** 任务卡记录负责人、依赖、进度和成果。智能体留下的线索可以被其他智能体接着用。
-- **能并行的工作按边界分开做。** 调度会检查文件是否重叠、蚁群还有多少容量、任务预算是否允许。工蚁可以在独立执行目录里准备改动。
-- **交付结果有据可查。** 可以查看子任务、审查意见、选定检查的结果和代码差异。任务执行中也可以排队下一条输入，或发消息指导当前任务。
+## 码蚁适合做什么
 
-码蚁是一个探索群智能体协作的个人项目。第一个可运行的实现选在编码场景，因为仓库里的文件、差异和测试能直接检验结果。我们想弄清楚的是，分工、共享线索和成果交接在什么时候能让任务做得更可靠。
+例如一个 CSV 导入命令遇到空表头就出错。你可以说明期望的行为和必须保留的兼容性。侦察蚁可以追踪解析路径，另一个子任务可以核对已有测试。两边的发现都回到父任务，工蚁可以用这些线索准备改动。兵蚁可以审查候选差异，运行时可以对它执行你配置的检查。
+
+- **调查不熟悉的仓库。** 让码蚁定位某项行为的入口、相关文件和已有测试。用 `plan` 模式开始只读调查。
+- **拆开跨文件的改动。** 给任务写清目标和验收条件。写入范围与预算允许时，符合条件的子任务可以并行。在 `/ants` 查看分工、排队原因和结果。
+- **在执行中保留人的控制。** 可以将下一条需求排队，也可以给支持指导的运行中对话补充要求。用 `/ants changes <任务 ID>` 查看这一任务记录的差异，用 `/sessions` 回到原会话。
+
+## 为什么做码蚁
+
+我是个人开发者，做出这个初版花了三个多月。我想验证的是，分工不同的智能体能不能接着彼此留下的线索工作，随着任务进展决定下一步，并把成果和证据留给人检查。
+
+我把这个想法放进一个最小可运行的编码 harness。选择编码，是因为仓库里的文件、差异和测试都能用来核验结果，回头也能看清楚哪一步帮了忙。0.0.1 是第一个跑通这条链路的版本，可靠性、平台适配和日常使用体验还有不少地方要打磨。
+
+每天都有新的 AI 项目出现，码蚁也许很快就会被淹没。能把一个想法做成别人可以下载、运行、挑出问题的东西，对我已经很有意义。有没有人关注，我都会继续维护它，也会继续探索群智能体协作。
 
 ## 快速开始
+
+### 安装发行版
+
+受手头设备和环境限制，这次 **0.0.1** 我先准备了 **Windows 10/11 x64** 和 **Linux x64** 两个安装包。仓库提供 Windows、Linux、macOS 的源码构建入口。其他平台和架构的安装包会在验证后陆续补齐。
+
+- Windows 用户安装 `Codant-Windows-x64.msi`，然后重新打开终端，在项目目录运行 `codant`。
+- Linux 用户解压 `codant-linux-x64.tar.gz`，在解压目录运行 `sh install.sh`，按提示设置 PATH。
+- Windows x64 上可用 Node.js 22 或更新版本运行 `npm install -g codant`，也可以运行 `pnpm add -g codant@0.0.1`。
+
+[GitHub 发行页](https://github.com/devnomad-byte/codant/releases) · [npm 包](https://www.npmjs.com/package/codant)
+
+### 从源码构建
 
 使用 **Node.js 22.23.4** 和 **pnpm 10.34.5**。先在 Codant 源码根目录运行以下命令。
 
@@ -44,9 +68,16 @@ pnpm build
 pnpm codant --version
 ```
 
-在你自己的项目目录打开终端并启动 Codant。用源码构建时，运行 `node "/absolute/path/to/codant/packages/cli/dist/index.js"`，将路径换成实际的 Codant 源码位置。进入终端界面后，用 `/model setup` 配置模型提供商和模型。
+<details>
+<summary>从源码构建原生工具</summary>
 
-模型和原生工具就绪后，可以先用一个只读任务，在自己的仓库里观察分工和结果。
+使用 Rust 1.95.0 和目标平台的构建工具运行 `pnpm build:native`。在 Windows x64 上构建原生组件时，请在可信的 Windows 目录中使用新的源码副本。按清单从 MSI 的安装目录取出四个固定版本的 Git/WASI 输入，把它们放进同一个目录，再让 `CODANT_WINDOWS_GIT_INPUTS` 指向该目录。清单也列出了上游源码归档和校验值。构建后的程序和你要操作的项目应放在不同目录。原生组件就绪后，将 Bun 放到 PATH 上，再用 `pnpm build:binary` 构建独立程序。 [Windows 构建输入清单](./scripts/windows-git-release-inputs.json)
+
+</details>
+
+### 试一项只读调查
+
+在项目目录打开终端，运行 `codant --mode plan`。如果使用源码构建，运行 `node "/absolute/path/to/codant/packages/cli/dist/index.js" --mode plan`，将路径换成实际的源码位置。用 `/model setup` 配置模型提供商和模型之后，可以试试下面的任务。
 
 ```text
 /task 找出导入和导出命令在哪设置默认编码，列出相关文件和已有测试。
@@ -59,23 +90,6 @@ pnpm codant --version
 | `/ants changes <任务 ID>` 或 `/diff` | 查看任务记录的改动或当前工作区的差异。                 |
 | `/sessions` 或 `/resume`             | 浏览或恢复会话。                                       |
 | `/help`                              | 查看可用命令，包括发送新消息时如何排队或指导当前任务。 |
-
-### 安装发行版
-
-受手头设备和环境限制，这次 **0.0.1** 我先准备了 **Windows 10/11 x64** 和 **Linux x64** 两个安装包。仓库提供 Windows、Linux、macOS 的源码构建入口。其他平台和架构的安装包会在验证后陆续补齐。
-
-- Windows 用户安装 `Codant-Windows-x64.msi`，然后重新打开终端，在项目目录运行 `codant`。
-- Linux 用户解压 `codant-linux-x64.tar.gz`，在解压目录运行 `sh install.sh`，按提示设置 PATH。
-- npm 发布后，可以运行 `npm install -g codant@0.0.1` 或 `pnpm add -g codant@0.0.1`。
-
-[GitHub 发行页](https://github.com/devnomad-byte/codant/releases)
-
-<details>
-<summary>从源码构建原生工具</summary>
-
-使用 Rust 1.95.0 和目标平台的构建工具运行 `pnpm build:native`。在 Windows x64 上构建原生组件时，请在可信的 Windows 目录中使用新的源码副本。按清单从 MSI 的安装目录取出四个固定版本的 Git/WASI 输入，把它们放进同一个目录，再让 `CODANT_WINDOWS_GIT_INPUTS` 指向该目录。清单也列出了上游源码归档和校验值。构建后的程序和你要操作的项目应放在不同目录。原生组件就绪后，将 Bun 放到 PATH 上，再用 `pnpm build:binary` 构建独立程序。 [Windows 构建输入清单](./scripts/windows-git-release-inputs.json)
-
-</details>
 
 ## 蚁群分工
 
@@ -91,6 +105,10 @@ pnpm codant --version
 
 ## 核心设计
 
+在码蚁里，协作围绕任务展开。不同智能体通过任务卡、信号和记录下来的结果了解同一件工作的进展，各自按职责行动。一只蚂蚁发现的新线索或阻塞，可以改变蚁群接下来的派工。
+
+负责父任务的工蚁可以根据调查进展提出范围明确的子任务。调度器根据当时的状态决定派发、排队或拒绝。蚁后管理智能体的生命周期，本地后台持有权威任务状态。模型理解目标并在可用工具的范围内提出工作，运行时按规则判定能否派工与完成。执行中需要多少子任务、哪一个先做，会随任务进展变化。[子任务派发](./packages/api/src/scout-subtasks.ts) · [蚁后生命周期](./packages/core/src/ant/queen.ts)
+
 ### 任务卡和信息素
 
 码蚁借鉴蚁群通过共享环境传递线索的做法，在程序里用**信息素总线**维护这份共享状态。任务卡记录目标和依赖。智能体认领任务时得到一份记录负责人、世代和到期时间的租约，执行状态的更新要通过当前租约。需要对某只蚂蚁直接说话时，可以走邮箱。
@@ -103,7 +121,13 @@ pnpm codant --version
 | `alarm`   | 需要解决的阻塞。活动告警可以降低并行度。 |
 | `success` | 成功的动作或已完成的成果。               |
 
-活跃信号有权重，影响会随时间消退。未解决的告警即使超过活跃期，也会阻止任务完成。调度综合容量、文件占用、预算和响应阈值决定派发。 [信息素类型](./packages/core/src/bus/signals.ts) · [任务卡](./packages/core/src/bus/task.ts) · [调度实现](./packages/core/src/ant/scheduler.ts)
+### 协作结果如何影响下一次派工
+
+1. **任务认领有期限。** 总线发放包含负责人、世代和到期时间的租约。写执行状态时会核对当前租约，接收执行结果时也会核对负责人和租约世代。[任务卡](./packages/core/src/bus/task.ts) · [执行与收尾](./packages/core/src/bus/action-commands.ts)
+2. **现场变化会影响调度。** 调度器读取父任务当前的信号。线索提高派工意愿，疑虑降低派工意愿。具体子任务能否启动，还要看容量、文件占用、预算和对应蚁种的响应阈值。活动告警可以压低并行上限，派工结果和原因会留下记录。[生产派发路径](./packages/api/src/scout-subtasks.ts) · [调度规则](./packages/core/src/ant/scheduler.ts)
+3. **成果回流到整个任务。** 子任务结束后会向父任务留下结果，并可能沉积线索或疑虑。运行时在有界范围内调整对应蚁种和任务类型的阈值。信号影响会随时间消退，未解决的告警仍会阻止任务完成。[子任务收尾](./packages/api/src/scout-subtask-finalization.ts) · [完成条件](./packages/core/src/bus/lease-commands.ts)
+
+父任务的记录里既有子任务反馈，也有验收证据。只有当前世代通过验收、依赖完成、执行已收束，且本任务及其后代的告警都已处理，任务才会完成。
 
 ```mermaid
 flowchart TB
@@ -112,6 +136,8 @@ flowchart TB
     signal["信息素信号<br/>类型、强度、到期时间"]
     evidence["验收证据<br/>与本次租约世代对应的结果"]
     writes["约束任务更新<br/>核验当前租约"]
+    subtask["获准执行的子任务<br/>按范围工作"]
+    feedback["子任务结果<br/>在父任务记录发现或失败"]
     active["活跃信号视图<br/>优先级与有界影响"]
     scheduler["调度<br/>容量、文件范围<br/>预算、响应阈值"]
     complete["任务完成条件<br/>验收证据通过、依赖完成、<br/>执行已结束、告警已解决"]
@@ -123,19 +149,23 @@ flowchart TB
     signal --> active
     active --> scheduler
     card --> scheduler
+    scheduler -->|"可以执行"| subtask
+    subtask --> feedback
+    feedback -->|"线索或疑虑"| signal
+    feedback -->|"结果记录"| card
     lease --> complete
     signal -->|"未解决的告警"| complete
     evidence --> complete
 
     classDef record fill:#edf7f3,stroke:#438272,color:#142c26
     classDef control fill:#fff1e6,stroke:#b45336,color:#3b2117
-    class card,lease,signal,evidence,active record
-    class writes,scheduler,complete control
+    class card,lease,signal,evidence,active,feedback record
+    class writes,scheduler,subtask,complete control
 ```
 
 ### 一次从派工到交付的改动
 
-需要修改工作区时，运行时可以委派独立的调查和编辑任务，再汇集候选改动。兵蚁审查候选差异，运行时对同一份候选执行选定的检查。 [任务入口](./packages/api/src/scout-task-executor.ts) · [审查和检查](./packages/api/src/scout-review.ts)
+在带验收的改动流程中，运行时可以委派调查和编辑，再汇集候选改动。兵蚁在独立的模型上下文中审查候选，运行时把审查报告和配置的检查结果绑定到同一份候选后再验收。开发者可以在任务视图查看差异和验收证据。[任务入口](./packages/api/src/scout-task-executor.ts) · [审查和检查](./packages/api/src/scout-review.ts)
 
 ```mermaid
 sequenceDiagram
@@ -165,11 +195,17 @@ sequenceDiagram
     end
 ```
 
-如果要试一项带验收的改动，先为项目配置可信检查。假设检查 ID 为 `import-export-tests`，可运行 `codant hunt --check import-export-tests "将导入和导出的默认编码改成 UTF-8"`，再用 `/ants changes <任务 ID>` 查看成果。
+想试一项带验收的改动，可以使用你在配置里信任的检查项。假设检查 ID 为 `import-export-tests`，在项目目录运行下面的命令。
+
+```sh
+codant hunt --check import-export-tests "修复 CSV 空表头导入失败，保持合法文件的输出不变"
+```
+
+用 `/ants <任务 ID>` 看哪些工作已执行、哪些还在等，用 `/ants changes <任务 ID>` 查看记录下来的差异。检查结果与实际送审的那份候选改动对应。
 
 ## 架构
 
-一个本地后台负责接收会话输入、维护任务队列和推送事件。运行时、蚁种注册表、任务看板和工作区工具在这里组装。终端、SDK 和实验性的 VS Code 扩展使用同一个 API。
+一个本地后台负责接收会话输入、维护任务队列和推送事件。它通过 SQLite 持久保存共享任务状态，并组装运行时、智能体、模型客户端与沙箱。终端、SDK 和实验性的 VS Code 扩展使用同一个 API。[后台装配](./packages/api/src/default-swarm.ts) · [任务总线](./packages/core/src/bus/bus.ts) · [智能体邮箱](./packages/core/src/ant/mailbox.ts)
 
 ```mermaid
 flowchart TB
@@ -248,8 +284,7 @@ flowchart TB
 
 欢迎有其他平台设备的朋友一起补齐安装包。可以在 Issue 或 PR 中附上系统版本、CPU 架构、源码提交、构建步骤和启动或版本检查结果。如果有编译包，也请附上 SHA-256 校验值。
 
-<details>
-<summary>码蚁飞书群（企业内部成员）</summary>
+### 码蚁飞书群
 
 <p align="center">
   <a href="./scripts/windows-distribution/branding/codant.jpg">
@@ -257,9 +292,7 @@ flowchart TB
   </a>
 </p>
 
-请用飞书扫码。二维码永久有效，仅限该飞书组织的成员使用。
-
-</details>
+请用飞书扫码，邀请二维码永久有效。
 
 ## 星标趋势
 
