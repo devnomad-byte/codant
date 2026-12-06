@@ -50,6 +50,58 @@ The task tree is the group’s work record. Child cards retain both their parent
 
 Ants can also hand off specific findings through a mailbox. When collaboration tools are enabled, an agent can discover and message permitted parents, children, or siblings. A receipt distinguishes durable acceptance, delivery, and inclusion in a model request. The host keeps the original tool permissions in force throughout the handoff. [Agent collaboration tools](./packages/core/src/ant/collaboration.ts) · [Mailbox](./packages/core/src/ant/mailbox.ts)
 
+### Parent-agent delegation and the Codant swarm
+
+The left lane shows a common delegation pattern. The main agent starts work, receives child results, and decides how to follow up. In Codant, the parent also proposes subtasks. The shared task tree, the local scheduler, and agent-to-agent handoffs give the group additional ways to coordinate as the task changes.
+
+| Decision | Parent-led delegation example | Codant |
+| --- | --- | --- |
+| When work starts | The main agent selects a subagent and launches the assignment. | A parent proposes a role and a work scope. The scheduler can dispatch, queue, or reject the child after checking current capacity, file conflicts, budgets, and response thresholds. |
+| How agents hand off work | A subagent reports its findings to the main agent, which can relay them to the next participant. | The task tree ties each child to the shared goal. Authorized ants can also send a finding directly to an eligible parent, child, or sibling and query its delivery receipt. |
+| What changes the next decision | The main agent uses the results to decide what to ask a subagent to do next. | The runtime records the outcome on the parent task and can update its trail or doubt signals. It also adjusts the response threshold for that role and task type within fixed bounds. Later admission decisions read the current state. |
+
+```mermaid
+flowchart LR
+    subgraph delegated["Parent-led delegation example"]
+        direction TB
+        lead["Main agent selects and starts work"]
+        helper["Subagent runs the assignment"]
+        summary["Result returns to the main agent"]
+        lead --> helper --> summary
+        summary -->|"Main agent picks the next action"| lead
+    end
+
+    subgraph swarm["Codant swarm"]
+        direction TB
+        propose["Parent proposes scoped subtasks"]
+        tasks["Shared task tree"]
+        admit{"Scheduler reads current signals<br/>Capacity, file scope, budget, threshold"}
+        waiting["Child task waits in the queue"]
+        scout["Running scout<br/>Finds a file or test"]
+        worker["Running worker<br/>Prepares an authorized change"]
+        outcome["Child finishes or fails<br/>Outcome recorded"]
+        feedback["Parent signals and response thresholds update"]
+        propose --> tasks --> admit
+        admit -->|"Runnable"| scout
+        admit -->|"Runnable"| worker
+        admit -->|"Resources occupied"| waiting
+        waiting -->|"Re-evaluate as resources free up"| admit
+        scout -.->|"Authorized mailbox handoff"| worker
+        scout --> outcome
+        worker --> outcome
+        outcome -->|"Result recorded"| tasks
+        outcome --> feedback
+        feedback -->|"Read on later dispatch decisions"| admit
+    end
+
+    classDef state fill:#edf7f3,stroke:#438272,color:#142c26
+    classDef step fill:#edf3fc,stroke:#50719d,color:#162b49
+    class tasks,outcome,feedback state
+    class admit,waiting,scout,worker step
+```
+
+For example, a scout can send the location of a test to a running worker that is allowed to receive the message. A separate child that needs the same reserved file stays in the queue until the scheduler can re-evaluate it. When the scout finishes, its result can add a trail to the parent task, which becomes input to a later dispatch decision. [Delegation request](./packages/core/src/ant/delegate.ts) · [Live admission and queue](./packages/api/src/scout-subtasks.ts) · [Direct messaging](./packages/core/src/ant/collaboration.ts) · [Subtask feedback](./packages/api/src/scout-subtask-finalization.ts)
+
 ## Coordination design
 
 The coordination loop is visible in the running code. A worker proposes a scoped child task, the host decides when it can run, and the child’s outcome feeds back into the parent task. Each round of dispatch reads the current task state.
@@ -75,40 +127,6 @@ The **pheromone bus** stores the task cards and their coordination signals. A si
 3. **Feed the outcome back.** A finished subtask reports its outcome to the parent and can add a trail or doubt. The runtime adjusts the threshold within bounds for that role and task category. Signal influence fades over time. An unresolved alarm still prevents task completion. [Subtask finalization](./packages/api/src/scout-subtask-finalization.ts) · [Completion conditions](./packages/core/src/bus/lease-commands.ts)
 
 The parent task keeps both subtask feedback and acceptance evidence. Completion requires acceptance for the current generation, finished dependencies, settled execution, and resolution of alarms on the task and its descendants.
-
-```mermaid
-flowchart TB
-    card["Task card<br/>Goal, dependencies, current state"]
-    lease["Claim<br/>Owner, generation, expiry"]
-    signal["Pheromone signals<br/>Type, strength, expiry"]
-    evidence["Acceptance evidence<br/>Results tied to the current generation"]
-    writes["Guard task updates<br/>Require a current claim"]
-    subtask["Admitted subtask<br/>Scoped work"]
-    feedback["Subtask result<br/>Findings or failure recorded on parent"]
-    active["Active signal view<br/>Priority and bounded influence"]
-    scheduler["Scheduler<br/>Capacity and file scope<br/>Budget and response threshold"]
-    complete["Completion gate<br/>Evidence accepted, dependencies complete,<br/>execution settled, alarms resolved"]
-
-    card --> lease
-    card --> signal
-    card --> evidence
-    lease --> writes
-    signal --> active
-    active --> scheduler
-    card --> scheduler
-    scheduler -->|"Ready to run"| subtask
-    subtask --> feedback
-    feedback -->|"Trail or doubt"| signal
-    feedback -->|"Recorded outcome"| card
-    lease --> complete
-    signal -->|"Unresolved alarms"| complete
-    evidence --> complete
-
-    classDef record fill:#edf7f3,stroke:#438272,color:#142c26
-    classDef control fill:#fff1e6,stroke:#b45336,color:#3b2117
-    class card,lease,signal,evidence,active,feedback record
-    class writes,scheduler,subtask,complete control
-```
 
 ### From a task to a checked change
 

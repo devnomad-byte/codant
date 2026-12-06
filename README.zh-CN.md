@@ -50,6 +50,58 @@
 
 需要精确交接时，蚂蚁还可以直接发消息。在协作工具开放且权限允许时，智能体可以发现并联系直接父任务、直接子任务或同级成员。消息回执区分了持久受理、实际投递和进入模型请求等阶段，原有工具权限仍由宿主核验。[协作工具](./packages/core/src/ant/collaboration.ts) · [智能体邮箱](./packages/core/src/ant/mailbox.ts)
 
+### 主 Agent 委派与码蚁群智能体的区别
+
+左侧是一种常见的主 Agent 委派流程。主 Agent 派出子任务，接收结果，再决定如何继续。码蚁也由父任务提出委派，同时让共享任务树、本地调度器和成员之间的交接参与协作，让派工能随着任务状态变化。
+
+| 协作环节 | 主 Agent 主导的委派示例 | 码蚁群智能体 |
+| --- | --- | --- |
+| 谁决定什么时候开工 | 主 Agent 选定子 Agent，发起这项工作。 | 父任务提出蚁种和工作范围。调度器结合当前容量、文件占用、预算和响应阈值，决定派发、排队或拒绝。 |
+| 智能体怎么接力 | 子 Agent 把结果交回主 Agent，主 Agent 可以转交给下一个执行者。 | 所有子任务都和共同目标关联。获准的父任务、子任务和同级蚂蚁也能直接传递线索，并查询投递回执。 |
+| 一个结果怎样改变下一步 | 主 Agent 读到结果后，决定接下来交给子 Agent 做什么。 | 运行时把结果写回父任务，并可更新线索或疑虑。响应阈值也会按蚁种和任务类型在有界范围内调整，后续派工会读取当时的状态。 |
+
+```mermaid
+flowchart LR
+    subgraph delegated["主 Agent 主导的一种委派流程"]
+        direction TB
+        lead["主 Agent 选择并发起工作"]
+        helper["子 Agent 执行"]
+        summary["结果返回主 Agent"]
+        lead --> helper --> summary
+        summary -->|"主 Agent 决定下一步"| lead
+    end
+
+    subgraph swarm["码蚁群智能体"]
+        direction TB
+        propose["父任务提出范围明确的子任务"]
+        tasks["共享任务树"]
+        admit{"调度器读取当前信号<br/>容量、文件范围、预算、阈值"}
+        waiting["子任务排队"]
+        scout["已派发的侦察蚁<br/>定位代码或测试"]
+        worker["已派发的工蚁<br/>准备授权范围内的改动"]
+        outcome["子任务完成或失败<br/>分别记录结果"]
+        feedback["更新父任务信号和响应阈值"]
+        propose --> tasks --> admit
+        admit -->|"具备执行条件"| scout
+        admit -->|"具备执行条件"| worker
+        admit -->|"资源暂时被占用"| waiting
+        waiting -->|"资源释放后重新评估"| admit
+        scout -.->|"获准通过邮箱交接线索"| worker
+        scout --> outcome
+        worker --> outcome
+        outcome -->|"结果写入记录"| tasks
+        outcome --> feedback
+        feedback -->|"供后续派工读取"| admit
+    end
+
+    classDef state fill:#edf7f3,stroke:#438272,color:#142c26
+    classDef step fill:#edf3fc,stroke:#50719d,color:#162b49
+    class tasks,outcome,feedback state
+    class admit,waiting,scout,worker step
+```
+
+例如，侦察蚁可以把找到的测试位置发给正在运行且获准接收的工蚁。另一个需要改动同一份保留文件的子任务会先排队，文件释放后再由调度器评估。侦察任务完成时，还可以在父任务留下线索信号，影响后续派工。[委派请求](./packages/core/src/ant/delegate.ts) · [准入与排队](./packages/api/src/scout-subtasks.ts) · [直接通信](./packages/core/src/ant/collaboration.ts) · [子任务反馈](./packages/api/src/scout-subtask-finalization.ts)
+
 ## 核心设计
 
 在源码里，这个闭环从工蚁提出一个有明确范围的子任务开始。宿主根据当前状态决定什么时候让它运行。子任务的结果回到父任务，成为下一轮派工可以使用的信息。
@@ -75,40 +127,6 @@
 3. **成果回流到整个任务。** 子任务结束后会向父任务留下结果，并可能沉积线索或疑虑。运行时在有界范围内调整对应蚁种和任务类型的阈值。信号影响会随时间消退，未解决的告警仍会阻止任务完成。[子任务收尾](./packages/api/src/scout-subtask-finalization.ts) · [完成条件](./packages/core/src/bus/lease-commands.ts)
 
 父任务的记录里既有子任务反馈，也有验收证据。只有当前世代通过验收、依赖完成、执行已收束，且本任务及其后代的告警都已处理，任务才会完成。
-
-```mermaid
-flowchart TB
-    card["任务卡<br/>目标、依赖、当前状态"]
-    lease["认领租约<br/>负责人、世代、到期时间"]
-    signal["信息素信号<br/>类型、强度、到期时间"]
-    evidence["验收证据<br/>与本次租约世代对应的结果"]
-    writes["约束任务更新<br/>核验当前租约"]
-    subtask["获准执行的子任务<br/>按范围工作"]
-    feedback["子任务结果<br/>在父任务记录发现或失败"]
-    active["活跃信号视图<br/>优先级与有界影响"]
-    scheduler["调度<br/>容量、文件范围<br/>预算、响应阈值"]
-    complete["任务完成条件<br/>验收证据通过、依赖完成、<br/>执行已结束、告警已解决"]
-
-    card --> lease
-    card --> signal
-    card --> evidence
-    lease --> writes
-    signal --> active
-    active --> scheduler
-    card --> scheduler
-    scheduler -->|"可以执行"| subtask
-    subtask --> feedback
-    feedback -->|"线索或疑虑"| signal
-    feedback -->|"结果记录"| card
-    lease --> complete
-    signal -->|"未解决的告警"| complete
-    evidence --> complete
-
-    classDef record fill:#edf7f3,stroke:#438272,color:#142c26
-    classDef control fill:#fff1e6,stroke:#b45336,color:#3b2117
-    class card,lease,signal,evidence,active,feedback record
-    class writes,scheduler,subtask,complete control
-```
 
 ### 一次从派工到交付的改动
 
