@@ -7,12 +7,8 @@
 <p align="center"><strong>一个让蚁群协作完成代码任务的本地群智能体系统。</strong></p>
 
 <p align="center">
-  <a href="https://github.com/devnomad-byte/codant/stargazers">★ GitHub 星标 0</a>
+  <a href="https://github.com/devnomad-byte/codant/stargazers">★ 在 GitHub 上为码蚁标星</a>
 </p>
-
-<!-- 仓库公开后，把上方的星标快照文字换成实时徽章。
-<img src="https://img.shields.io/github/stars/devnomad-byte/codant?style=social" alt="GitHub 星标">
--->
 
 <p align="center">
   <a href="./README.md">English</a> · <strong>简体中文</strong>
@@ -60,45 +56,7 @@
 | 智能体怎么接力 | 子 Agent 把结果交回主 Agent，主 Agent 可以转交给下一个执行者。 | 所有子任务都和共同目标关联。获准的父任务、子任务和同级蚂蚁也能直接传递线索，并查询投递回执。 |
 | 一个结果怎样改变下一步 | 主 Agent 读到结果后，决定接下来交给子 Agent 做什么。 | 运行时把结果写回父任务，并可更新线索或疑虑。响应阈值也会按蚁种和任务类型在有界范围内调整，后续派工会读取当时的状态。 |
 
-```mermaid
-flowchart LR
-    subgraph delegated["主 Agent 主导的一种委派流程"]
-        direction TB
-        lead["主 Agent 选择并发起工作"]
-        helper["子 Agent 执行"]
-        summary["结果返回主 Agent"]
-        lead --> helper --> summary
-        summary -->|"主 Agent 决定下一步"| lead
-    end
-
-    subgraph swarm["码蚁群智能体"]
-        direction TB
-        propose["父任务提出范围明确的子任务"]
-        tasks["共享任务树"]
-        admit{"调度器读取当前信号<br/>容量、文件范围、预算、阈值"}
-        waiting["子任务排队"]
-        scout["已派发的侦察蚁<br/>定位代码或测试"]
-        worker["已派发的工蚁<br/>准备授权范围内的改动"]
-        outcome["子任务完成或失败<br/>分别记录结果"]
-        feedback["更新父任务信号和响应阈值"]
-        propose --> tasks --> admit
-        admit -->|"具备执行条件"| scout
-        admit -->|"具备执行条件"| worker
-        admit -->|"资源暂时被占用"| waiting
-        waiting -->|"资源释放后重新评估"| admit
-        scout -.->|"获准通过邮箱交接线索"| worker
-        scout --> outcome
-        worker --> outcome
-        outcome -->|"结果写入记录"| tasks
-        outcome --> feedback
-        feedback -->|"供后续派工读取"| admit
-    end
-
-    classDef state fill:#edf7f3,stroke:#438272,color:#142c26
-    classDef step fill:#edf3fc,stroke:#50719d,color:#162b49
-    class tasks,outcome,feedback state
-    class admit,waiting,scout,worker step
-```
+![主 Agent 委派与码蚁群智能体的对照，展示动态派工、蚂蚁接力和结果反馈](./assets/readme-diagrams/swarm-comparison.zh.png)
 
 例如，侦察蚁可以把找到的测试位置发给正在运行且获准接收的工蚁。另一个需要改动同一份保留文件的子任务会先排队，文件释放后再由调度器评估。侦察任务完成时，还可以在父任务留下线索信号，影响后续派工。[委派请求](./packages/core/src/ant/delegate.ts) · [准入与排队](./packages/api/src/scout-subtasks.ts) · [直接通信](./packages/core/src/ant/collaboration.ts) · [子任务反馈](./packages/api/src/scout-subtask-finalization.ts)
 
@@ -132,33 +90,7 @@ flowchart LR
 
 在带验收的改动流程中，运行时可以委派调查和编辑，再汇集候选改动。兵蚁在独立的模型上下文中审查候选，运行时把审查报告和配置的检查结果绑定到同一份候选后再验收。开发者可以在任务视图查看差异和验收证据。[任务入口](./packages/api/src/scout-task-executor.ts) · [审查和检查](./packages/api/src/scout-review.ts)
 
-```mermaid
-sequenceDiagram
-    actor U as 开发者
-    participant D as 本地后台
-    participant B as 任务看板
-    participant A as 侦察蚁与工蚁
-    participant V as 审查与检查
-
-    U->>D: 提交任务和验收要求
-    D->>B: 记录任务和范围
-    D->>A: 启动负责父任务的工蚁
-    A->>B: 认领任务
-    opt 父任务委派可独立处理的工作
-        D->>A: 执行符合条件的子任务
-        A->>B: 记录认领和进度
-        A-->>D: 交回发现或候选改动
-    end
-    D->>V: 审查候选并执行选定检查
-    alt 候选满足完成条件
-        V-->>D: 返回对应候选的验收证据
-        D->>B: 记录结果并收束任务
-        D-->>U: 显示改动和验收证据
-    else 检查失败或仍有阻塞
-        D->>B: 记录失败或阻塞
-        D-->>U: 显示待解决的事项
-    end
-```
+![从任务提交、派工到候选审查和交付证据的时序图](./assets/readme-diagrams/task-delivery.zh.png)
 
 想试一项带验收的改动，可以使用你在配置里信任的检查项。假设检查 ID 为 `import-export-tests`，在项目目录运行下面的命令。
 
@@ -231,52 +163,7 @@ pnpm codant --version
 
 一个本地后台负责接收会话输入、维护任务队列和推送事件。它通过 SQLite 持久保存共享任务状态，并组装运行时、智能体、模型客户端与沙箱。终端、SDK 和实验性的 VS Code 扩展使用同一个 API。[后台装配](./packages/api/src/default-swarm.ts) · [任务总线](./packages/core/src/bus/bus.ts) · [智能体邮箱](./packages/core/src/ant/mailbox.ts)
 
-```mermaid
-flowchart TB
-    subgraph clients["客户端"]
-        direction LR
-        cli["CLI / 终端界面<br/>输入、审批、差异"]
-        ide["SDK / VS Code 扩展"]
-    end
-
-    subgraph daemon["本地后台"]
-        rpc["JSON-RPC API<br/>会话、输入队列、事件"]
-        runner["任务运行时与调度器<br/>受理、委派、交接"]
-        registry["蚁后与注册表<br/>启动、取消、回收"]
-        ants["侦察蚁、工蚁、兵蚁、保育蚁"]
-        board["信息素总线<br/>任务关系与执行状态"]
-        mail["邮箱<br/>智能体直接通信"]
-        check["成果审查与验证<br/>候选差异、选定检查"]
-        tool["工作区工具<br/>审批与原生沙箱"]
-        disk[("本地持久化<br/>任务、会话、记忆、日志")]
-
-        rpc --> runner
-        rpc <--> disk
-        runner --> registry
-        registry --> ants
-        runner <--> board
-        ants <--> board
-        ants <--> mail
-        board <--> disk
-        runner --> check
-        check --> board
-        ants --> tool
-        ants --> disk
-    end
-
-    cli <--> rpc
-    ide <--> rpc
-    tool --> workspace["项目与隔离执行目录"]
-    ants --> models["已配置的模型端点"]
-    ants --> mcp["已授权的 MCP 工具"]
-
-    classDef control fill:#fff1e6,stroke:#b45336,color:#3b2117
-    classDef record fill:#edf7f3,stroke:#438272,color:#142c26
-    classDef toolpath fill:#edf3fc,stroke:#50719d,color:#162b49
-    class rpc,runner,registry,ants control
-    class board,mail,disk record
-    class tool,check,workspace toolpath
-```
+![码蚁架构图，展示客户端、本地后台、共享任务状态、沙箱和模型连接](./assets/readme-diagrams/runtime-architecture.zh.png)
 
 | 源码入口                                                                                                   | 职责                                         |
 | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
@@ -320,16 +207,14 @@ flowchart TB
 
 ## 星标趋势
 
-上方星标数于 2026 年 12 月 1 日核对。实时趋势图使用 GitHub 的公开星标数据。
+趋势图使用 GitHub 的公开星标数据，在仓库公开后即可读取数据。
 
-<!-- 仓库公开后显示下方的趋势图。
-<a href="https://www.star-history.com/#devnomad-byte/codant&amp;type=date">
+<a href="https://www.star-history.com/?repos=devnomad-byte%2Fcodant&amp;type=date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=devnomad-byte/codant&amp;type=date&amp;theme=dark">
-    <img src="https://api.star-history.com/svg?repos=devnomad-byte/codant&amp;type=date" alt="Codant 星标趋势图">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=devnomad-byte%2Fcodant&amp;type=date&amp;theme=dark">
+    <img src="https://api.star-history.com/chart?repos=devnomad-byte%2Fcodant&amp;type=date" alt="码蚁在 GitHub 上的星标趋势">
   </picture>
 </a>
--->
 
 ## 许可证
 

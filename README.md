@@ -7,12 +7,8 @@
 <p align="center"><strong>A local multi-agent swarm that tackles coding tasks together.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/devnomad-byte/codant/stargazers">★ 0 GitHub stars</a>
+  <a href="https://github.com/devnomad-byte/codant/stargazers">★ Star Codant on GitHub</a>
 </p>
-
-<!-- When the repository is public, replace the snapshot label above with the live badge.
-<img src="https://img.shields.io/github/stars/devnomad-byte/codant?style=social" alt="GitHub stars">
--->
 
 <p align="center">
   <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>
@@ -60,45 +56,7 @@ The left lane shows a common delegation pattern. The main agent starts work, rec
 | How agents hand off work | A subagent reports its findings to the main agent, which can relay them to the next participant. | The task tree ties each child to the shared goal. Authorized ants can also send a finding directly to an eligible parent, child, or sibling and query its delivery receipt. |
 | What changes the next decision | The main agent uses the results to decide what to ask a subagent to do next. | The runtime records the outcome on the parent task and can update its trail or doubt signals. It also adjusts the response threshold for that role and task type within fixed bounds. Later admission decisions read the current state. |
 
-```mermaid
-flowchart LR
-    subgraph delegated["Parent-led delegation example"]
-        direction TB
-        lead["Main agent selects and starts work"]
-        helper["Subagent runs the assignment"]
-        summary["Result returns to the main agent"]
-        lead --> helper --> summary
-        summary -->|"Main agent picks the next action"| lead
-    end
-
-    subgraph swarm["Codant swarm"]
-        direction TB
-        propose["Parent proposes scoped subtasks"]
-        tasks["Shared task tree"]
-        admit{"Scheduler reads current signals<br/>Capacity, file scope, budget, threshold"}
-        waiting["Child task waits in the queue"]
-        scout["Running scout<br/>Finds a file or test"]
-        worker["Running worker<br/>Prepares an authorized change"]
-        outcome["Child finishes or fails<br/>Outcome recorded"]
-        feedback["Parent signals and response thresholds update"]
-        propose --> tasks --> admit
-        admit -->|"Runnable"| scout
-        admit -->|"Runnable"| worker
-        admit -->|"Resources occupied"| waiting
-        waiting -->|"Re-evaluate as resources free up"| admit
-        scout -.->|"Authorized mailbox handoff"| worker
-        scout --> outcome
-        worker --> outcome
-        outcome -->|"Result recorded"| tasks
-        outcome --> feedback
-        feedback -->|"Read on later dispatch decisions"| admit
-    end
-
-    classDef state fill:#edf7f3,stroke:#438272,color:#142c26
-    classDef step fill:#edf3fc,stroke:#50719d,color:#162b49
-    class tasks,outcome,feedback state
-    class admit,waiting,scout,worker step
-```
+![Parent-led delegation compared with Codant's task dispatch, handoffs, and outcome feedback](./assets/readme-diagrams/swarm-comparison.en.png)
 
 For example, a scout can send the location of a test to a running worker that is allowed to receive the message. A separate child that needs the same reserved file stays in the queue until the scheduler can re-evaluate it. When the scout finishes, its result can add a trail to the parent task, which becomes input to a later dispatch decision. [Delegation request](./packages/core/src/ant/delegate.ts) · [Live admission and queue](./packages/api/src/scout-subtasks.ts) · [Direct messaging](./packages/core/src/ant/collaboration.ts) · [Subtask feedback](./packages/api/src/scout-subtask-finalization.ts)
 
@@ -132,33 +90,7 @@ The parent task keeps both subtask feedback and acceptance evidence. Completion 
 
 On the checked-change path, the runtime can delegate investigation and editing, then gather the candidate changes. A soldier reviews the candidate in a separate model context. The runtime ties the review and configured checks to that exact candidate before accepting it. The task view lets you inspect the resulting diff and the evidence behind it. [Task execution](./packages/api/src/scout-task-executor.ts) · [Review and checks](./packages/api/src/scout-review.ts)
 
-```mermaid
-sequenceDiagram
-    actor U as Developer
-    participant D as Local daemon
-    participant B as Task board
-    participant A as Scouts and workers
-    participant V as Review and checks
-
-    U->>D: Submit a task and acceptance criteria
-    D->>B: Record the task and scope
-    D->>A: Start the parent worker
-    A->>B: Claim the task
-    opt The parent delegates scoped work
-        D->>A: Run admitted subtasks
-        A->>B: Record child claims and progress
-        A-->>D: Hand back findings or candidate changes
-    end
-    D->>V: Review the candidate and run selected checks
-    alt The candidate satisfies the completion conditions
-        V-->>D: Return evidence for the exact candidate
-        D->>B: Record the result and close the task
-        D-->>U: Show the evidence and changes
-    else A check fails or a blocker remains
-        D->>B: Record the failure or blocker
-        D-->>U: Show what still needs attention
-    end
-```
+![Task delivery from submission and delegation to candidate review and completion evidence](./assets/readme-diagrams/task-delivery.en.png)
 
 For a checked change, use a check ID trusted in your own configuration. For example, with a check called `import-export-tests`, try the following in your project.
 
@@ -231,52 +163,7 @@ New AI projects appear every day, and Codant could easily pass unnoticed. I’ll
 
 One local daemon owns session input, the task queue, and event delivery. It keeps the shared task state in SQLite and assembles the runtime, agents, model clients, and sandbox. The terminal, SDK, and experimental VS Code extension use the same API. [Daemon wiring](./packages/api/src/default-swarm.ts) · [Task bus](./packages/core/src/bus/bus.ts) · [Agent mailbox](./packages/core/src/ant/mailbox.ts)
 
-```mermaid
-flowchart TB
-    subgraph clients["Client interfaces"]
-        direction LR
-        cli["CLI / TUI<br/>Input, approvals, diffs"]
-        ide["SDK / VS Code extension"]
-    end
-
-    subgraph daemon["Local daemon"]
-        rpc["JSON-RPC API<br/>Sessions, input queue, events"]
-        runner["Task runtime and scheduler<br/>Admission, delegation, handoff"]
-        registry["Queen and ant registry<br/>Start, cancel, reclaim"]
-        ants["Scout, worker, soldier, nurse"]
-        board["Pheromone bus<br/>Task graph and execution state"]
-        mail["Mailbox<br/>Direct agent messages"]
-        check["Review and verification<br/>Candidate diff, configured checks"]
-        tool["Workspace tools<br/>Approvals and native sandbox"]
-        disk[("Local storage<br/>Tasks, sessions, memory, logs")]
-
-        rpc --> runner
-        rpc <--> disk
-        runner --> registry
-        registry --> ants
-        runner <--> board
-        ants <--> board
-        ants <--> mail
-        board <--> disk
-        runner --> check
-        check --> board
-        ants --> tool
-        ants --> disk
-    end
-
-    cli <--> rpc
-    ide <--> rpc
-    tool --> workspace["Project and isolated execution directories"]
-    ants --> models["Configured model endpoints"]
-    ants --> mcp["Authorized MCP tools"]
-
-    classDef control fill:#fff1e6,stroke:#b45336,color:#3b2117
-    classDef record fill:#edf7f3,stroke:#438272,color:#142c26
-    classDef toolpath fill:#edf3fc,stroke:#50719d,color:#162b49
-    class rpc,runner,registry,ants control
-    class board,mail,disk record
-    class tool,check,workspace toolpath
-```
+![Codant architecture showing clients, daemon, shared task state, sandbox, and model connections](./assets/readme-diagrams/runtime-architecture.en.png)
 
 | Where to read                                                                                                         | What it owns                                                                         |
 | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
@@ -320,16 +207,14 @@ Scan with Feishu. The invitation QR code is permanent.
 
 ## Star history
 
-The star count above was checked on December 1, 2026. The live chart uses public GitHub star data.
+The chart uses public GitHub star data and can populate once the repository is public.
 
-<!-- Show this chart when the repository is public.
-<a href="https://www.star-history.com/#devnomad-byte/codant&amp;type=date">
+<a href="https://www.star-history.com/?repos=devnomad-byte%2Fcodant&amp;type=date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=devnomad-byte/codant&amp;type=date&amp;theme=dark">
-    <img src="https://api.star-history.com/svg?repos=devnomad-byte/codant&amp;type=date" alt="Star history chart for Codant">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=devnomad-byte%2Fcodant&amp;type=date&amp;theme=dark">
+    <img src="https://api.star-history.com/chart?repos=devnomad-byte%2Fcodant&amp;type=date" alt="GitHub star history for Codant">
   </picture>
 </a>
--->
 
 ## License
 
